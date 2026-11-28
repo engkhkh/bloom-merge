@@ -47,4 +47,16 @@ describe('Board', () => {
     const stuck = board(Array.from({ length: 25 }, (_, i) => (i === 0 ? 0 : MAX_LEVEL)));
     expect(stuck.isStuck()).toBe(true);
   });
+
+  it('weeds block cells, spread into empty neighbours, and get pulled by a merge next to them', () => {
+    const b = board([0, 0]);
+    b.weeds = new Set([12]);
+    expect(b.emptyCells()).not.toContain(12);
+    expect(b.move(0, 12)).toBe('invalid');
+    const grown = b.spreadWeeds();
+    expect(grown.length).toBe(1);
+    expect(b.neighbours(12)).toContain(grown[0]);
+    expect(b.pullWeedsAround(7)).toEqual([12]);   // 7 is above 12
+    expect(b.weeds.has(12)).toBe(false);
+  });
 });

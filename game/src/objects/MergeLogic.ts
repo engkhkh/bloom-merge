@@ -11,6 +11,8 @@ export class Board {
   blocked = new Set<number>();
   /** Cells whose plant is frozen in ice: can't be moved or merged until thawed */
   frozen = new Set<number>();
+  /** Cells overgrown with weeds: blocked until a merge next to them pulls the weed out; weeds spread */
+  weeds = new Set<number>();
   constructor(public size: number, private rng: () => number = Math.random) {
     this.cells = new Array(size * size).fill(null);
   }
@@ -18,7 +20,7 @@ export class Board {
   index(col: number, row: number) { return row * this.size + col; }
 
   emptyCells(): number[] {
-    return this.cells.flatMap((c, i) => (c === null && !this.blocked.has(i) ? [i] : []));
+    return this.cells.flatMap((c, i) => (c === null && !this.blocked.has(i) && !this.weeds.has(i) ? [i] : []));
   }
 
   /** Put a seed in a random empty cell. Returns the cell index, or -1 if full. */
@@ -36,7 +38,7 @@ export class Board {
    * Empty cell => simple move.
    */
   move(from: number, to: number): 'merge' | 'move' | 'invalid' {
-    if (from === to || this.blocked.has(to) || this.blocked.has(from) || this.frozen.has(from) || this.frozen.has(to)) return 'invalid';
+    if (from === to || this.blocked.has(to) || this.blocked.has(from) || this.frozen.has(from) || this.frozen.has(to) || this.weeds.has(to)) return 'invalid';
     const a = this.cells[from];
     const b = this.cells[to];
     if (a === null) return 'invalid';
@@ -79,6 +81,35 @@ export class Board {
   isStuck(): boolean {
     if (this.emptyCells().length > 0) return false;
     return this.findPair() === null;
+  }
+
+  /** Orthogonal neighbours of a cell */
+  neighbours(i: number): number[] {
+    const c = i % this.size, r = Math.floor(i / this.size);
+    const out: number[] = [];
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nc = c + dc, nr = r + dr;
+      if (nc >= 0 && nr >= 0 && nc < this.size && nr < this.size) out.push(this.index(nc, nr));
+    }
+    return out;
+  }
+
+  /** Pull out weeds next to a merge. Returns the cleared cells. */
+  pullWeedsAround(i: number): number[] {
+    return this.neighbours(i).filter(n => this.weeds.delete(n));
+  }
+
+  /** Each weed spreads into one random empty neighbouring cell. Returns the new weed cells. */
+  spreadWeeds(): number[] {
+    const grown: number[] = [];
+    for (const w of [...this.weeds]) {
+      const opts = this.neighbours(w).filter(n => this.cells[n] === null && !this.blocked.has(n) && !this.weeds.has(n));
+      if (!opts.length) continue;
+      const n = opts[Math.floor(this.rng() * opts.length)];
+      this.weeds.add(n);
+      grown.push(n);
+    }
+    return grown;
   }
 
   /** Thaw frozen plants next to (up/down/left/right of) a cell. Returns the thawed cells. */

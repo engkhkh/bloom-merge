@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.1
+- **World 4: Weedy Orchard** (levels 31–40). Weeds 🌿 take up cells and spread to an empty neighbouring cell every few moves (`weedEvery` in `levels.ts`). A merge right next to a weed pulls it out. Undo restores weeds too.
+
 ### Added in version 0.15
 - **📖 Story with Granny Salma** (the "story" gap from the competitor comparison, kept short and gentle). She introduces each world before levels 1, 11 and 21, and celebrates after levels 10, 20 and 30. Each chapter shows once, and you can replay them with **📖 Story** on the Album screen. It's in English and Arabic.
 - 56 tests (adds: every story page has both languages, and every world has a start and an end)

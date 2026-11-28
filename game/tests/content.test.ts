@@ -21,7 +21,9 @@ describe('Levels', () => {
   it('have unique ids 1..N and valid cells', () => {
     expect(LEVELS.map(l => l.id)).toEqual(LEVELS.map((_, i) => i + 1));
     for (const l of LEVELS) {
-      for (const c of [...(l.rocks ?? []), ...(l.ice ?? []).map(i => i[0])]) expect(c >= 0 && c < 25).toBe(true);
+      const cells = [...(l.rocks ?? []), ...(l.ice ?? []).map(i => i[0]), ...(l.weeds ?? [])];
+      for (const c of cells) expect(c >= 0 && c < 25).toBe(true);
+      expect(new Set(cells).size).toBe(cells.length); // no two obstacles on one cell
       expect(l.goalLevel).toBeLessThanOrEqual(MAX_LEVEL);
       for (const [, lv] of l.ice ?? []) expect(lv).toBeLessThan(l.goalLevel); // ice never gives the goal for free
     }
@@ -36,15 +38,16 @@ describe('Levels', () => {
     const b = new Board(5, rng);
     b.blocked = new Set(l.rocks ?? []);
     for (const [c, lv] of l.ice ?? []) { b.cells[c] = lv; b.frozen.add(c); }
+    b.weeds = new Set(l.weeds ?? []);
     for (let i = 0; i < l.startSeeds; i++) b.spawn(0);
     for (let m = 0; m < l.moves; m++) {
       let done = false;
       for (let lv = l.goalLevel - 1; lv >= 0 && !done; lv--) {
         const idx = b.cells.flatMap((c, i) => (c === lv && !b.frozen.has(i) ? [i] : []));
         if (idx.length < 2) continue;
-        const to = idx.find(i => neighbours(i).some(n => b.frozen.has(n))) ?? idx[1];
+        const to = idx.find(i => neighbours(i).some(n => b.frozen.has(n) || b.weeds.has(n))) ?? idx[1];
         const from = idx.find(i => i !== to)!;
-        b.move(from, to); b.thawAround(to); b.spawn(0); if (rng() < 0.5) b.spawn(0);
+        b.move(from, to); b.thawAround(to); b.pullWeedsAround(to); b.spawn(0); if (rng() < 0.5) b.spawn(0);
         done = true;
       }
       if (!done) {
@@ -53,6 +56,7 @@ describe('Levels', () => {
         if (!empty.length || from < 0) return false;
         b.move(from, empty[0]); b.spawn(0);
       }
+      if (b.weeds.size && (m + 1) % (l.weedEvery ?? 4) === 0) b.spreadWeeds();
       if (b.count(l.goalLevel) >= l.goalCount) return true;
       if (b.isStuck()) return false;
     }

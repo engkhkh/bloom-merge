@@ -21,7 +21,7 @@ const GAP = 8;
 
 type Tile = Phaser.GameObjects.Container;
 
-interface Snapshot { cells: (number | null)[]; frozen: number[]; score: number; movesLeft: number; }
+interface Snapshot { cells: (number | null)[]; frozen: number[]; weeds: number[]; movesMade: number; score: number; movesLeft: number; }
 
 export class GameScene extends Phaser.Scene {
   private board!: Board;
@@ -39,6 +39,8 @@ export class GameScene extends Phaser.Scene {
   private waterBtn?: Phaser.GameObjects.Text;
   private waterArmed = false;
   private streak = 0;
+  private movesMade = 0;
+  private weedSprites = new Map<number, Phaser.GameObjects.Text>();
   private goalText!: Phaser.GameObjects.Text;
   private finished = false;
   private daily = false;
@@ -126,6 +128,11 @@ export class GameScene extends Phaser.Scene {
     // Rocks block cells (World 2 levels)
     this.board.blocked = new Set(this.level.rocks ?? []);
     this.board.blocked.forEach(i => { const { x, y } = this.cellPos(i); drawRock(this, x, y, CELL); });
+    // Weeds (World 4 levels)
+    this.movesMade = 0;
+    this.weedSprites = new Map();
+    this.board.weeds = new Set(this.level.weeds ?? []);
+    this.board.weeds.forEach(i => this.drawWeed(i, false));
     // Frozen plants (World 3 levels)
     for (const [cell, lvl] of this.level.ice ?? []) { this.board.cells[cell] = lvl; this.board.frozen.add(cell); }
 
@@ -161,8 +168,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.level.id === 11 || this.level.id === 21) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.level.id === 11 || this.level.id === 21 || this.level.id === 31) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 }
       })).setOrigin(0.5).setDepth(25);
       this.tweens.add({ targets: tip, alpha: 0, delay: 4000, duration: 600, onComplete: () => tip.destroy() });
@@ -291,6 +298,7 @@ export class GameScene extends Phaser.Scene {
       this.burst(to, lvl);
       this.floatText(to, combo ? `+${pts}  ${t().comboX2}` : `+${pts}`);
       this.board.thawAround(to).forEach(n => this.thaw(n));
+      this.board.pullWeedsAround(to).forEach(n => this.pullWeed(n));
       this.questDone(track('merge'));
       if (lvl === 3) this.questDone(track('grow3'));
       if (lvl >= 4) this.questDone(track('grow4'));
@@ -306,6 +314,11 @@ export class GameScene extends Phaser.Scene {
     }
 
     if (!this.kidMode) this.movesLeft--;
+    // Weeds spread every few moves
+    this.movesMade++;
+    if (this.board.weeds.size && this.movesMade % (this.level.weedEvery ?? 4) === 0) {
+      this.board.spreadWeeds().forEach(n => this.drawWeed(n, true));
+    }
     if (this.family) this.turn++;
     this.spawnTile();
     if (result === 'merge' && this.rng() < 0.5) this.spawnTile();
@@ -501,7 +514,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private snapshot(): Snapshot {
-    return { cells: [...this.board.cells], frozen: [...this.board.frozen], score: this.score, movesLeft: this.movesLeft };
+    return { cells: [...this.board.cells], frozen: [...this.board.frozen], weeds: [...this.board.weeds], movesMade: this.movesMade, score: this.score, movesLeft: this.movesLeft };
   }
 
   /** Take back the last move: restores the board, score and moves */
@@ -512,6 +525,11 @@ export class GameScene extends Phaser.Scene {
     this.stopHint();
     this.board.cells = [...snap.cells];
     this.board.frozen = new Set(snap.frozen);
+    this.board.weeds = new Set(snap.weeds);
+    this.movesMade = snap.movesMade;
+    this.weedSprites.forEach(w => w.destroy());
+    this.weedSprites.clear();
+    this.board.weeds.forEach(i => this.drawWeed(i, false));
     this.score = snap.score;
     this.movesLeft = snap.movesLeft;
     for (let i = 0; i < this.tiles.length; i++) this.makeTile(i);
@@ -550,6 +568,7 @@ export class GameScene extends Phaser.Scene {
     }
     this.toast(recordMerge(lvl));
     this.board.thawAround(i).forEach(n => this.thaw(n));
+    this.board.pullWeedsAround(i).forEach(n => this.pullWeed(n));
     if (lvl === 3) this.questDone(track('grow3'));
     if (lvl >= 4) this.questDone(track('grow4'));
     this.lastAction = this.time.now;
@@ -574,5 +593,28 @@ export class GameScene extends Phaser.Scene {
     if (!beat || seen(beat.id)) { next(); return; }
     markSeen(beat.id);
     showStory(this, beat, next);
+  }
+
+  private drawWeed(i: number, grow: boolean) {
+    this.weedSprites.get(i)?.destroy();
+    const { x, y } = this.cellPos(i);
+    const w = this.add.text(x, y + 4, '🌿', { fontSize: '58px' }).setOrigin(0.5).setDepth(-2);
+    this.weedSprites.set(i, w);
+    if (grow) {
+      w.setScale(0);
+      this.tweens.add({ targets: w, scale: 1, duration: 400, ease: 'Back.Out' });
+    }
+    if (motionOK()) this.tweens.add({ targets: w, angle: { from: -6, to: 6 }, duration: 1300 + (i % 5) * 150, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+  }
+
+  /** A merge next to a weed pulls it out: it hops up and fades */
+  private pullWeed(i: number) {
+    const w = this.weedSprites.get(i);
+    this.weedSprites.delete(i);
+    if (!w) return;
+    this.tweens.killTweensOf(w);
+    w.setDepth(15);
+    this.tweens.add({ targets: w, y: w.y - 70, angle: 40, alpha: 0, duration: 550, ease: 'Quad.Out', onComplete: () => w.destroy() });
+    Sfx.pick();
   }
 }

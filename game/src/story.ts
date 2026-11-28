@@ -40,8 +40,18 @@ export const STORY: Beat[] = [
   { id: 'w3-end', when: 'after', level: 30, emoji: '🍎', pages: [
     { en: 'The ice is gone and the apple trees are blooming! You did it!',
       ar: 'ذاب الجليد وأزهرت أشجار التفاح! لقد نجحت!' },
-    { en: 'My whole garden is alive again, thanks to you. Come and visit My Garden any time. 💚',
-      ar: 'حديقتي كلها عادت للحياة بفضلك. تعال وزر حديقتي في أي وقت. 💚' }
+    { en: 'My whole garden is alive again, thanks to you… but wait, what is growing in the old orchard?',
+      ar: 'حديقتي كلها عادت للحياة بفضلك… لكن انتظر، ما الذي ينمو في البستان القديم؟' }
+  ] },
+  { id: 'w4-start', when: 'before', level: 31, emoji: '🌿', pages: [
+    { en: 'Weeds! They spread a little every few moves. Grow your plants right next to them to pull them out.',
+      ar: 'أعشاب ضارة! تنتشر قليلًا كل بضع حركات. ازرع نباتاتك بجانبها مباشرة لتقتلعها.' }
+  ] },
+  { id: 'w4-end', when: 'after', level: 40, emoji: '👵', pages: [
+    { en: 'Not a single weed left, and the orchard is full of apples! You are a true master gardener.',
+      ar: 'لم تبق عشبة واحدة، والبستان مليء بالتفاح! أنت بستاني ماهر حقًا.' },
+    { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
+      ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }
 ];
 

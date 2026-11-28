@@ -6,6 +6,8 @@ export interface Level {
   startSeeds: number;
   rocks?: number[];    // blocked cells (0–24, row by row)
   ice?: [number, number][]; // frozen plants: [cell, plant level]
+  weeds?: number[];     // cells starting with weeds
+  weedEvery?: number;   // weeds spread after this many moves (default 4)
 }
 
 export const LEVELS: Level[] = [
@@ -40,7 +42,18 @@ export const LEVELS: Level[] = [
   { id: 27, goalLevel: 4, goalCount: 2, moves: 55, startSeeds: 8, rocks: [6, 8, 16, 18], ice: [[12, 3]] },
   { id: 28, goalLevel: 5, goalCount: 1, moves: 28, startSeeds: 10, ice: [[0, 3], [4, 3], [20, 2], [24, 2]] },
   { id: 29, goalLevel: 4, goalCount: 3, moves: 70, startSeeds: 10, rocks: [12], ice: [[7, 3], [11, 3], [13, 1], [17, 1]] },
-  { id: 30, goalLevel: 5, goalCount: 2, moves: 100, startSeeds: 10, rocks: [0, 4, 20, 24], ice: [[6, 3], [8, 3], [16, 2], [18, 2]] }
+  { id: 30, goalLevel: 5, goalCount: 2, moves: 100, startSeeds: 10, rocks: [0, 4, 20, 24], ice: [[6, 3], [8, 3], [16, 2], [18, 2]] },
+  // World 4: Weedy Orchard – weeds spread every few moves; merge next to a weed to pull it out
+  { id: 31, goalLevel: 2, goalCount: 2, moves: 12, startSeeds: 8, weeds: [12], weedEvery: 5 },
+  { id: 32, goalLevel: 3, goalCount: 1, moves: 14, startSeeds: 8, weeds: [0, 24], weedEvery: 5 },
+  { id: 33, goalLevel: 3, goalCount: 2, moves: 21, startSeeds: 8, weeds: [6, 18], weedEvery: 4 },
+  { id: 34, goalLevel: 4, goalCount: 1, moves: 22, startSeeds: 10, weeds: [2, 22], weedEvery: 4 },
+  { id: 35, goalLevel: 3, goalCount: 3, moves: 31, startSeeds: 8, rocks: [12], weeds: [0, 4, 20, 24], weedEvery: 5 },
+  { id: 36, goalLevel: 4, goalCount: 1, moves: 22, startSeeds: 10, weeds: [7, 17], weedEvery: 3 },
+  { id: 37, goalLevel: 4, goalCount: 2, moves: 45, startSeeds: 10, rocks: [6, 8], weeds: [16, 18, 12], weedEvery: 4 },
+  { id: 38, goalLevel: 5, goalCount: 1, moves: 46, startSeeds: 10, weeds: [0, 4, 20, 24], weedEvery: 4 },
+  { id: 39, goalLevel: 4, goalCount: 3, moves: 67, startSeeds: 10, rocks: [12], weeds: [2, 10, 14, 22], weedEvery: 4 },
+  { id: 40, goalLevel: 5, goalCount: 2, moves: 93, startSeeds: 10, rocks: [0, 4], weeds: [20, 24, 12], weedEvery: 3 }
 ];
 
 export const LEVELS_PER_WORLD = 10;

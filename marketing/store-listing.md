@@ -18,13 +18,13 @@ Grow a beautiful garden one merge at a time! 🌱
 Drag two matching plants together and watch them grow:
 🌰 Seed → 🌱 Sprout → 🌷 Tulip → 🌻 Sunflower → 🌳 Tree → 🍎 Apple Tree
 
-Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, and thaw the plants frozen in her icy pond.
+Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, thaw the plants frozen in her icy pond, and clear the weeds from her orchard.
 
 Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandparents. Each level takes only a few minutes, so it is perfect for a short break.
 
 **Features**
 • Simple drag-and-drop play that anyone can learn in seconds
-• 30 levels in 3 worlds: Sunny Meadow, Rocky Garden and Frozen Pond
+• 40 levels in 4 worlds: Sunny Meadow, Rocky Garden, Frozen Pond and Weedy Orchard
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
@@ -60,13 +60,13 @@ Plant your first seed today! 🌻
 اسحب نبتتين متشابهتين معًا وشاهدهما تكبران:
 🌰 بذرة ← 🌱 برعم ← 🌷 توليب ← 🌻 عباد الشمس ← 🌳 شجرة ← 🍎 شجرة تفاح
 
-حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة.
+حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة، وتقتلع الأعشاب من بستانها.
 
 حديقة الدمج لعبة ألغاز مريحة للجميع: الأطفال والآباء والأجداد. كل مرحلة تأخذ دقائق قليلة فقط، فهي مثالية لاستراحة قصيرة.
 
 **المميزات**
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 30 مرحلة في 3 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة
+• 40 مرحلة في 4 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه

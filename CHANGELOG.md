@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (28 Nov 2026) – World 4: Weedy Orchard
+- 10 new levels (31–40) with **weeds 🌿**: they block cells and spread into a neighbouring cell every few moves. Merge right next to a weed to pull it out.
+- Two new story chapters with Granny Salma (before level 31, after level 40)
+- 67 automated tests. The simulated player now handles weeds and wins all 40 levels.
+
 ## 1.0.0 (26 Nov 2026) – first full release
 - New store screenshots (8, English and Arabic), feature graphic and store text covering every feature
 - Website: **⬇ Get the app** button: offers to install the game (PWA) or opens the Windows/Android downloads
