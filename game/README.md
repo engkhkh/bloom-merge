@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.2
+- **∞ Zen Garden:** an endless mode with no goal and no move limit; the game ends when the board is full and nothing can merge. Two Apple Trees can be **harvested** (+2000) to make room (`Board.harvest`). Extra seeds become more likely the longer you play. The best score is saved (`save.zenBest`). Undo and 💧 work here.
+
 ### Added in version 1.1
 - **World 4: Weedy Orchard** (levels 31–40). Weeds 🌿 take up cells and spread to an empty neighbouring cell every few moves (`weedEvery` in `levels.ts`). A merge right next to a weed pulls it out. Undo restores weeds too.
 

@@ -13,6 +13,8 @@ export class Board {
   frozen = new Set<number>();
   /** Cells overgrown with weeds: blocked until a merge next to them pulls the weed out; weeds spread */
   weeds = new Set<number>();
+  /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
+  harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
     this.cells = new Array(size * size).fill(null);
   }
@@ -37,7 +39,7 @@ export class Board {
    * Same item  => merge into the next level.
    * Empty cell => simple move.
    */
-  move(from: number, to: number): 'merge' | 'move' | 'invalid' {
+  move(from: number, to: number): 'merge' | 'move' | 'harvest' | 'invalid' {
     if (from === to || this.blocked.has(to) || this.blocked.has(from) || this.frozen.has(from) || this.frozen.has(to) || this.weeds.has(to)) return 'invalid';
     const a = this.cells[from];
     const b = this.cells[to];
@@ -46,6 +48,11 @@ export class Board {
       this.cells[to] = a;
       this.cells[from] = null;
       return 'move';
+    }
+    if (a === b && a === MAX_LEVEL && this.harvest) {
+      this.cells[to] = null;
+      this.cells[from] = null;
+      return 'harvest';
     }
     if (a === b && a < MAX_LEVEL) {
       this.cells[to] = a + 1;
@@ -70,7 +77,7 @@ export class Board {
     const seen = new Map<number, number>();
     for (let i = 0; i < this.cells.length; i++) {
       const c = this.cells[i];
-      if (c === null || c === MAX_LEVEL || this.frozen.has(i)) continue;
+      if (c === null || (c === MAX_LEVEL && !this.harvest) || this.frozen.has(i)) continue;
       if (seen.has(c)) return [seen.get(c)!, i];
       seen.set(c, i);
     }

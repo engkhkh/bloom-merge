@@ -112,12 +112,13 @@ export class MenuScene extends Phaser.Scene {
     button(this, w / 2 - fx * 116, 638, s.garden, () => this.scene.start('Garden'), 108, 0x2f9a6a);
 
     // Settings
-    button(this, w / 2 - fx * 88, 712, s.editor, () => this.scene.start('Editor'), 164, 0x8e5bd6);
-    const kid = button(this, w / 2 + fx * 88, 712, s.kidMode(data.kidMode), () => {
+    button(this, w / 2 - fx * 116, 712, s.editor, () => this.scene.start('Editor'), 108, 0x8e5bd6);
+    button(this, w / 2, 712, s.zen, () => { startMusic(); this.scene.start('Game', { levelId: -3, zen: true }); }, 108, 0x2f9a6a);
+    const kid = button(this, w / 2 + fx * 116, 712, s.kidMode(data.kidMode), () => {
       const d = load(); d.kidMode = !d.kidMode; save(d);
       kid.text.setText(s.kidMode(d.kidMode)).setScale(1);
-      if (kid.text.width > 140) kid.text.setScale(140 / kid.text.width);
-    }, 164, 0x4e8a46);
+      if (kid.text.width > 90) kid.text.setScale(90 / kid.text.width);
+    }, 108, 0x4e8a46);
 
     button(this, w / 2, 786, s.settings, () => this.scene.start('Settings'), 340, 0x3f7fbf);
 

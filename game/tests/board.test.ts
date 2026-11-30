@@ -60,3 +60,19 @@ describe('Board', () => {
     expect(b.weeds.has(12)).toBe(false);
   });
 });
+
+describe('Zen Garden harvest', () => {
+  it('only harvests two Apple Trees when harvesting is on', () => {
+    const off = new Board(5, () => 0);
+    off.cells[0] = MAX_LEVEL; off.cells[1] = MAX_LEVEL;
+    expect(off.move(0, 1)).toBe('invalid');
+    expect(off.findPair()).toBeNull();
+    const on = new Board(5, () => 0);
+    on.harvest = true;
+    on.cells[0] = MAX_LEVEL; on.cells[1] = MAX_LEVEL;
+    expect(on.findPair()).toEqual([0, 1]);
+    expect(on.move(0, 1)).toBe('harvest');
+    expect(on.cells[0]).toBeNull();
+    expect(on.cells[1]).toBeNull();
+  });
+});

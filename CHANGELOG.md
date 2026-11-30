@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (30 Nov 2026) – ∞ Zen Garden
+- New endless mode, like 2048 or Triple Town: no goal and no move limit, play until the garden is full. The game gets busier over time (more extra seeds).
+- **Harvest:** in Zen, merge two Apple Trees to clear them for +2000 points
+- The best score is saved and shown at the top
+- Menu row 4 is now Create · Zen · Kid Mode
+- 68 tests
+
 ## 1.1.0 (28 Nov 2026) – World 4: Weedy Orchard
 - 10 new levels (31–40) with **weeds 🌿**: they block cells and spread into a neighbouring cell every few moves. Merge right next to a weed to pull it out.
 - Two new story chapters with Granny Salma (before level 31, after level 40)

@@ -46,6 +46,7 @@ export class GameScene extends Phaser.Scene {
   private daily = false;
   private rng: () => number = Math.random;
   private custom: Custom | null = null;
+  private zen = false;          // ∞ Zen Garden: endless, play until the board is full
   private family = 0;          // number of players in Family Garden (0 = normal game)
   private turn = 0;
   private pScores: number[] = [];
@@ -57,7 +58,8 @@ export class GameScene extends Phaser.Scene {
 
   constructor() { super('Game'); }
 
-  init(data: { levelId: number; daily?: boolean; family?: number; custom?: Custom }) {
+  init(data: { levelId: number; daily?: boolean; family?: number; custom?: Custom; zen?: boolean }) {
+    this.zen = !!data.zen;
     this.daily = !!data.daily;
     this.custom = data.custom ?? null;
     this.family = data.family ?? 0;
@@ -65,13 +67,15 @@ export class GameScene extends Phaser.Scene {
     this.pScores = new Array(this.family).fill(0);
     this.toastQueue = [];
     this.toasting = false;
-    this.level = this.family
+    this.level = this.zen
+      ? { id: -3, goalLevel: 99, goalCount: 1, moves: Infinity, startSeeds: 6 }
+      : this.family
       ? { id: -1, goalLevel: 5, goalCount: 99, moves: this.family * 10, startSeeds: 10 }
       : this.custom ? toLevel(this.custom)
       : this.daily ? dailyLevel() : LEVELS.find(l => l.id === data.levelId) ?? LEVELS[0];
     // The daily puzzle is the same for everyone, so it uses a seeded generator and no Kid Mode
     this.rng = this.custom ? seededRandom(this.custom.seed) : this.daily ? seededRandom(dailySeed()) : Math.random;
-    this.kidMode = this.daily || this.family ? false : load().kidMode;
+    this.kidMode = this.daily || this.family || this.zen ? false : load().kidMode;
     this.movesLeft = this.level.moves;
     this.score = 0;
     this.finished = false;
@@ -81,6 +85,7 @@ export class GameScene extends Phaser.Scene {
     const w = this.scale.width;
     drawBackground(this);
     this.board = new Board(SIZE, this.rng);
+    this.board.harvest = this.zen;
     const boardPx = SIZE * CELL + (SIZE - 1) * GAP;
     this.originX = (w - boardPx) / 2;
     this.originY = 270;
@@ -92,7 +97,7 @@ export class GameScene extends Phaser.Scene {
     const back = this.add.text(isRTL() ? w - 24 : 24, 18, s.menu, ts(24, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 5 }))
       .setOrigin(isRTL() ? 1 : 0, 0);
     back.setInteractive({ useHandCursor: true }).on('pointerup', () => this.scene.start('Menu'));
-    this.add.text(w / 2, 36, this.family ? s.familyTitle : this.custom ? s.customTitle : this.daily ? s.dailyTitle : s.level(this.level.id), ts(34, '#ffffff', {
+    this.add.text(w / 2, 36, this.zen ? s.zenTitle : this.family ? s.familyTitle : this.custom ? s.customTitle : this.daily ? s.dailyTitle : s.level(this.level.id), ts(34, '#ffffff', {
       fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 7
     })).setOrigin(0.5);
     this.goalText = this.add.text(w / 2, 112, '', ts(28, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5);
@@ -168,8 +173,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.level.id === 11 || this.level.id === 21 || this.level.id === 31) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || this.level.id === 11 || this.level.id === 21 || this.level.id === 31) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 }
       })).setOrigin(0.5).setDepth(25);
       this.tweens.add({ targets: tip, alpha: 0, delay: 4000, duration: 600, onComplete: () => tip.destroy() });
@@ -284,6 +289,16 @@ export class GameScene extends Phaser.Scene {
     this.tiles[from] = null;
     this.makeTile(to);
 
+    if (result === 'harvest') {
+      this.streak++;
+      this.score += 2000;
+      this.makeTile(from);
+      this.makeTile(to);
+      this.burst(to, 5);
+      this.floatText(to, t().harvested);
+      Sfx.win();
+      buzz(60);
+    }
     if (result === 'merge') {
       const lvl = this.board.cells[to]!;
       this.streak++;
@@ -308,7 +323,7 @@ export class GameScene extends Phaser.Scene {
         addDrops(1);
         this.banner(t().streakReward);
       }
-    } else {
+    } else if (result === 'move') {
       this.streak = 0;
       Sfx.drop();
     }
@@ -321,7 +336,9 @@ export class GameScene extends Phaser.Scene {
     }
     if (this.family) this.turn++;
     this.spawnTile();
-    if (result === 'merge' && this.rng() < 0.5) this.spawnTile();
+    // Zen Garden gets busier over time: extra seeds become more likely
+    const extra = this.zen ? Math.min(0.85, 0.35 + this.movesMade / 200) : 0.5;
+    if ((result === 'merge' || result === 'harvest') && this.rng() < extra) this.spawnTile();
     this.updateHud();
     this.checkEnd();
   }
@@ -359,7 +376,8 @@ export class GameScene extends Phaser.Scene {
       return;
     }
     const have = Math.min(this.board.count(this.level.goalLevel), this.level.goalCount);
-    this.goalText.setText(s.goal(ITEMS[this.level.goalLevel], s.items[this.level.goalLevel], have, this.level.goalCount));
+    if (this.zen) this.goalText.setText(s.zenBest(Math.max(load().zenBest ?? 0, this.score)));
+    else this.goalText.setText(s.goal(ITEMS[this.level.goalLevel], s.items[this.level.goalLevel], have, this.level.goalCount));
     if (this.waterBtn) {
       const n = drops();
       this.waterBtn.setText(`💧 ${n}`).setAlpha(n > 0 ? 1 : 0.45)
@@ -369,12 +387,16 @@ export class GameScene extends Phaser.Scene {
       const n = this.undosLeft === Infinity ? '∞' : String(this.undosLeft);
       this.undoBtn.setText(`↶ ${n}`).setAlpha(this.history.length && this.undosLeft > 0 ? 1 : 0.45);
     }
-    const moves = s.moves(this.kidMode ? '∞' : String(this.movesLeft));
+    const moves = s.moves(this.kidMode || this.zen ? '∞' : String(this.movesLeft));
     this.hud.setText(`${moves}      ${s.score(this.score)}`);
-    if (!this.kidMode && this.movesLeft <= 5) this.hud.setColor('#c0392b');
+    if (!this.kidMode && !this.zen && this.movesLeft <= 5) this.hud.setColor('#c0392b');
   }
 
   private checkEnd() {
+    if (this.zen) {
+      if (this.board.isStuck()) this.finishZen();
+      return;
+    }
     if (this.family) {
       if (this.movesLeft <= 0 || this.board.isStuck()) this.finishFamily();
       return;
@@ -616,5 +638,31 @@ export class GameScene extends Phaser.Scene {
     w.setDepth(15);
     this.tweens.add({ targets: w, y: w.y - 70, angle: 40, alpha: 0, duration: 550, ease: 'Quad.Out', onComplete: () => w.destroy() });
     Sfx.pick();
+  }
+
+  /** Zen Garden is over when the board is full and nothing can merge */
+  private finishZen() {
+    this.finished = true;
+    const s = t();
+    const w = this.scale.width, h = this.scale.height;
+    const d = load();
+    const best = d.zenBest ?? 0;
+    const isBest = this.score > best;
+    if (isBest) { d.zenBest = this.score; save(d); }
+    Sfx.lose();
+    this.time.delayedCall(450, () => {
+      this.add.rectangle(w / 2, h / 2, w, h, 0x000000, 0.45).setDepth(20).setInteractive();
+      const card = this.add.graphics().setDepth(21);
+      card.fillStyle(0xfff7d6, 1); card.fillRoundedRect(w / 2 - 220, h / 2 - 200, 440, 400, 30);
+      card.lineStyle(6, 0x2f9a6a, 1); card.strokeRoundedRect(w / 2 - 220, h / 2 - 200, 440, 400, 30);
+      this.add.text(w / 2, h / 2 - 150, s.zenOver, ts(30, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
+      this.add.text(w / 2, h / 2 - 90, s.score(this.score), ts(34, '#5a3b22', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
+      this.add.text(w / 2, h / 2 - 40, isBest ? s.newBest : s.zenBest(best), ts(22, isBest ? '#c97a00' : '#5a3b22', { fontStyle: 'bold' }))
+        .setOrigin(0.5).setDepth(22);
+      const b1 = button(this, w / 2, h / 2 + 60, s.playAgain, () => this.scene.restart({ levelId: -3, zen: true }), 280, 0xe0762b);
+      b1.container.setDepth(22);
+      const b2 = button(this, w / 2, h / 2 + 135, s.menuBtn, () => this.scene.start('Menu'), 280);
+      b2.container.setDepth(22);
+    });
   }
 }

@@ -25,6 +25,7 @@ export interface SaveData {
   drops?: number;                       // Magic Water boosters
   quests?: { date: string; progress: Record<string, number>; claimed: string[] };
   story?: string[];                     // story beats already shown
+  zenBest?: number;                     // Zen Garden high score
 }
 
 export function load(): SaveData {
