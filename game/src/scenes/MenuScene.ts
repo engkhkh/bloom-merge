@@ -17,6 +17,9 @@ import { dailyStatus } from '../daily';
 export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
 
+  /** { fresh: true } after loading or resetting progress: jump to the current world again */
+  init(data: { fresh?: boolean }) { if (data?.fresh) menuPage = null; }
+
   create() {
     const data = load();
     const s = t();

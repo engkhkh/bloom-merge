@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.3
+- **🔁 Transfer progress** (Settings → Transfer): a `BLOOM1.…` code holds all your progress (`src/transfer.ts`). Copy it on one device and paste it on another; loading replaces that device's progress. It works across the website, Android and Windows without accounts.
+
 ### Added in version 1.2
 - **∞ Zen Garden:** an endless mode with no goal and no move limit; the game ends when the board is full and nothing can merge. Two Apple Trees can be **harvested** (+2000) to make room (`Board.harvest`). Extra seeds become more likely the longer you play. The best score is saved (`save.zenBest`). Undo and 💧 work here.
 

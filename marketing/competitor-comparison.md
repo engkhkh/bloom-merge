@@ -16,7 +16,7 @@ Games compared: **Triple Town** (Spry Fox, the original merge game), **Merge Dra
 | Energy timers / paid currency | All of them; reviews complain about energy | none (by design) | **none (kept on purpose: family-friendly, no pressure)** |
 | Ads / in-app purchases | All of them | none | none |
 | Story / characters | Merge Gardens, Merge Mansion | none | **v0.15: Granny Salma, 6 short chapters across the 3 worlds** |
-| Cross-device sync | Merge Gardens via account | none | not added (would need accounts and personal data) |
+| Cross-device sync | Merge Gardens via account | none | **v1.3: transfer code, no account and no server** |
 
 ## Deliberately not copied
 - **Energy, timers and gem shops:** the main complaint in app-store reviews of these games, and against the promise in our privacy policy and store listing.

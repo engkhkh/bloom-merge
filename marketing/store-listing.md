@@ -35,6 +35,7 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
 • 🧸 Kid Mode: no move limit, no pressure, just play
 • ↶ Undo, hints and a gentle tutorial
+• 🔁 Move your progress to another device with a code, no account needed
 • ♿ Colour-blind markers, reduce motion, sound and vibration switches
 • English and Arabic
 • Plays offline. No ads, no in-app purchases, no energy timers, no accounts, no data collected
@@ -78,6 +79,7 @@ Plant your first seed today! 🌻
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد
 • 🧸 وضع الأطفال: بدون حد للحركات وبدون ضغط
 • ↶ تراجع وتلميحات ودرس تعليمي لطيف
+• 🔁 انقل تقدمك إلى جهاز آخر برمز، بدون حساب
 • ♿ علامات لعمى الألوان، وتقليل الحركة، ومفاتيح للصوت والاهتزاز
 • اللغة العربية والإنجليزية
 • تعمل بدون إنترنت. بدون إعلانات، بدون مشتريات، بدون مؤقتات طاقة، بدون حسابات، ولا نجمع أي بيانات

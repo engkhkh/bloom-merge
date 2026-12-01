@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 (1 Dec 2026) – Move your progress
+- **🔁 Transfer** in Settings: copy a progress code on one device (website, phone or Windows) and load it on another. No account, nothing sent to a server. A checksum rejects cut-off or changed codes.
+- After loading or resetting, the menu jumps to your current world
+- 72 tests
+
 ## 1.2.0 (30 Nov 2026) – ∞ Zen Garden
 - New endless mode, like 2048 or Triple Town: no goal and no move limit, play until the garden is full. The game gets busier over time (more extra seeds).
 - **Harvest:** in Zen, merge two Apple Trees to clear them for +2000 points
