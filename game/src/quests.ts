@@ -65,6 +65,7 @@ export function claim(q: Quest): number {
   if ((d.quests!.progress[q.id] ?? 0) < q.target || d.quests!.claimed.includes(q.id)) return 0;
   d.quests!.claimed.push(q.id);
   d.drops = (d.drops ?? 2) + q.reward;
+  d.trophyStats = { ...(d.trophyStats ?? {}), quests: (d.trophyStats?.quests ?? 0) + 1 };
   save(d);
   return q.reward;
 }

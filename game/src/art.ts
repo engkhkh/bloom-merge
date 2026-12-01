@@ -261,3 +261,17 @@ export function showStory(scene: Phaser.Scene, beat: Beat, onDone: () => void) {
     onDone();
   });
 }
+
+/** Gold banners announcing newly earned trophies, one after another */
+export function trophyToast(scene: Phaser.Scene, list: { icon: string; en: string; ar: string }[], i = 0) {
+  if (i >= list.length) return;
+  const w = scene.scale.width;
+  const t = list[i];
+  const label = (isRTL() ? `🏆 كأس جديد: ${t.ar} ${t.icon}` : `🏆 Trophy: ${t.icon} ${t.en}`) + '  +1 💧';
+  const b = scene.add.text(w / 2, -40, label, ts(20, '#5a3b22', {
+    fontStyle: 'bold', backgroundColor: '#ffd84a', padding: { x: 16, y: 8 }
+  })).setOrigin(0.5).setDepth(90);
+  if (b.width > w - 30) b.setScale((w - 30) / b.width);
+  scene.tweens.add({ targets: b, y: 130, duration: 420, ease: 'Back.Out', hold: 2000, yoyo: true,
+    onComplete: () => { b.destroy(); trophyToast(scene, list, i + 1); } });
+}

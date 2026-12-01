@@ -4,7 +4,7 @@ import { LEVELS, LEVELS_PER_WORLD } from '../levels';
 let menuPage: number | null = null; // which world page the menu shows
 import { ITEMS } from '../objects/MergeLogic';
 import { load, save } from '../save';
-import { drawBackground, button, ts } from '../art';
+import { drawBackground, button, ts, trophyToast } from '../art';
 import { startMusic } from '../audio';
 import { t, toggleLang, isRTL } from '../i18n';
 import { unlockedIds } from '../album';
@@ -12,6 +12,7 @@ import { season, cyclePreview, SEASON_ICON } from '../season';
 import { motionOK } from '../settings';
 import { unclaimedCount } from '../quests';
 import { isWeb, getTheApp } from '../platform';
+import { checkTrophies, TROPHIES } from '../trophies';
 import { dailyStatus } from '../daily';
 
 export class MenuScene extends Phaser.Scene {
@@ -37,6 +38,15 @@ export class MenuScene extends Phaser.Scene {
       stroke: '#2f5d2a', strokeThickness: 5, rtl: false
     })).setOrigin(1, 0).setInteractive({ useHandCursor: true });
     badge.on('pointerup', () => { cyclePreview(); this.scene.restart(); });
+
+    // Trophies (under the season badge); also catches trophies already earned by past progress
+    const got = checkTrophies();
+    const earned = (load().trophies ?? []).length;
+    const tb = this.add.text(w - 16, 50, `🏆 ${earned}/${TROPHIES.length}`, ts(20, '#ffffff', {
+      stroke: '#2f5d2a', strokeThickness: 5, rtl: false
+    })).setOrigin(1, 0).setInteractive({ useHandCursor: true });
+    tb.on('pointerup', () => this.scene.start('Trophies'));
+    trophyToast(this, got);
 
     // Title with bounce
     const title = this.add.text(w / 2, 82, s.title, ts(58, '#ffffff', {

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { drawBackground, button, ts } from '../art';
+import { drawBackground, button, ts, trophyToast } from '../art';
+import { checkTrophies } from '../trophies';
 import { t, lang, isRTL } from '../i18n';
 import { todayQuests, questProgress, isClaimed, claim, drops } from '../quests';
 import { Sfx, buzz } from '../audio';
@@ -52,6 +53,7 @@ export class QuestsScene extends Phaser.Scene {
       }
     });
 
+    trophyToast(this, checkTrophies());
     this.add.text(w / 2, 680, s.questsHint, ts(18, '#2f5d2a', {
       align: 'center', wordWrap: { width: w - 80 }, backgroundColor: '#ffffffcc', padding: { x: 12, y: 8 }
     })).setOrigin(0.5);

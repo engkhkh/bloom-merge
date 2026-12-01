@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Board, ITEMS } from '../objects/MergeLogic';
 import { LEVELS, Level } from '../levels';
 import { load, save } from '../save';
-import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, button, ts, FONT, showStory } from '../art';
+import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
 import { Sfx, buzz } from '../audio';
 import { motionOK } from '../settings';
 import { t, isRTL, lang } from '../i18n';
@@ -11,6 +11,7 @@ import { recordMerge, updateStats, Visitor } from '../album';
 import { Custom, toLevel } from '../custom';
 import { track, drops, addDrops, Quest } from '../quests';
 import { beatFor, seen, markSeen, Beat } from '../story';
+import { checkTrophies, recordCombo, bumpTrophyStat } from '../trophies';
 
 const HEARTS = ['❤️', '💙', '💛', '💚'];
 const P_COLORS = ['#d63b3b', '#2f6fd6', '#c99700', '#2f9a3a'];
@@ -291,6 +292,7 @@ export class GameScene extends Phaser.Scene {
 
     if (result === 'harvest') {
       this.streak++;
+      bumpTrophyStat('harvests');
       this.score += 2000;
       this.makeTile(from);
       this.makeTile(to);
@@ -302,6 +304,7 @@ export class GameScene extends Phaser.Scene {
     if (result === 'merge') {
       const lvl = this.board.cells[to]!;
       this.streak++;
+      recordCombo(this.streak);
       const combo = this.streak >= 3;
       const pts = 10 * (lvl + 1) * (lvl + 1) * (combo ? 2 : 1);
       this.score += pts;
@@ -432,6 +435,7 @@ export class GameScene extends Phaser.Scene {
       Sfx.lose();
     }
     if (this.daily) { newBest = recordDaily(this.score, won); this.toast(dailyAlbum(won)); }
+    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
 
     // Chapter ending story (levels 10, 20, 30), then the result card
     const story = won && !this.daily && !this.custom ? beatFor('after', this.level.id) : undefined;
@@ -494,6 +498,7 @@ export class GameScene extends Phaser.Scene {
 
   private finishFamily() {
     this.finished = true;
+    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
     const s = t();
     const w = this.scale.width;
     const h = this.scale.height;
@@ -643,6 +648,7 @@ export class GameScene extends Phaser.Scene {
   /** Zen Garden is over when the board is full and nothing can merge */
   private finishZen() {
     this.finished = true;
+    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
     const s = t();
     const w = this.scale.width, h = this.scale.height;
     const d = load();

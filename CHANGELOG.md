@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (1 Dec 2026) – Trophies
+- **🏆 18 trophies** across every mode: merges, Apple Trees, finishing each world, 3-star levels, Zen scores and harvests, 10-merge combos, Daily streaks, quests, My Garden and the Album
+- Each trophy gives **+1 💧** the first time, with a gold banner. Trophies you already earned before this update are awarded when you open the game.
+- **🏆 n/18** button on the menu (under the season badge) opens the Trophies screen with progress bars
+- 76 tests
+
 ## 1.3.0 (1 Dec 2026) – Move your progress
 - **🔁 Transfer** in Settings: copy a progress code on one device (website, phone or Windows) and load it on another. No account, nothing sent to a server. A checksum rejects cut-off or changed codes.
 - After loading or resetting, the menu jumps to your current world

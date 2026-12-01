@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
-import { drawBackground, ts } from '../art';
+import { drawBackground, ts, trophyToast } from '../art';
 import { t, lang, isRTL } from '../i18n';
 import { ITEMS } from '../objects/MergeLogic';
 import { DECOR_LEVELS, MAX_PLACED, Placed, available, placed, savePlaced } from '../garden';
 import { VISITORS, unlockedIds } from '../album';
 import { Sfx, buzz } from '../audio';
 import { track } from '../quests';
+import { checkTrophies } from '../trophies';
 
 const LAWN_TOP = 250;
 const LAWN_BOTTOM = 720;
@@ -93,6 +94,7 @@ export class GardenScene extends Phaser.Scene {
     Sfx.merge(p.l);
     buzz(12);
     track('plant');
+    trophyToast(this, checkTrophies());
     this.refreshTray();
   }
 

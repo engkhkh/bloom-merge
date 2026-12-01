@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.4
+- **🏆 Trophies** (`src/trophies.ts`, `TrophiesScene`): 18 goals computed from your save. `checkTrophies()` runs on the menu and at the end of every game, quest or planting; each new trophy gives +1 💧. Extra counters live in `save.trophyStats` (harvests, quests, bestCombo).
+
 ### Added in version 1.3
 - **🔁 Transfer progress** (Settings → Transfer): a `BLOOM1.…` code holds all your progress (`src/transfer.ts`). Copy it on one device and paste it on another; loading replaces that device's progress. It works across the website, Android and Windows without accounts.
 
