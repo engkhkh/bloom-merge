@@ -213,6 +213,7 @@ export function drawRock(scene: Phaser.Scene, cx: number, cy: number, s: number)
   g.fillStyle(0x9aa2ab, 1); g.fillEllipse(cx - s * 0.12, cy - s * 0.04, s * 0.42, s * 0.3);
   g.fillStyle(0xc2c8ce, 1); g.fillEllipse(cx - s * 0.18, cy - s * 0.1, s * 0.16, s * 0.09);
   g.fillStyle(0x6aa84f, 1); g.fillEllipse(cx + s * 0.2, cy - s * 0.04, s * 0.14, s * 0.07); // moss
+  return g;
 }
 
 /** Ice block drawn over a frozen plant */

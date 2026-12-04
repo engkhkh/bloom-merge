@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 (4 Dec 2026) – Obstacles in the Level Editor
+- **🧱 Obstacles** button in the Level Editor: tap squares to place rocks, weeds or frozen sprouts
+- The obstacles are part of the share code (`BM-…-<25-letter map>`), so friends get the same challenge. Old codes without obstacles still work and stay short.
+- Obstacles raise the difficulty shown in the editor; at least 8 squares always stay open
+- 79 tests
+
 ## 1.4.0 (1 Dec 2026) – Trophies
 - **🏆 18 trophies** across every mode: merges, Apple Trees, finishing each world, 3-star levels, Zen scores and harvests, 10-merge combos, Daily streaks, quests, My Garden and the Album
 - Each trophy gives **+1 💧** the first time, with a gold banner. Trophies you already earned before this update are awarded when you open the game.

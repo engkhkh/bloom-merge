@@ -40,3 +40,30 @@ describe('Seasons', () => {
     expect(at('2027-03-10')).toBe('eid');
   });
 });
+
+describe('Level Editor obstacles', () => {
+  const tiles = '....R' + '..W..' + '..I..' + '.....' + 'R....';
+  it('round-trips obstacles in the share code', async () => {
+    const { toCode, fromCode, toLevel } = await import('../src/custom');
+    const c = { goalLevel: 4, goalCount: 1, moves: 60, startSeeds: 8, seed: 77, tiles };
+    const code = toCode(c);
+    expect(code).toBe(`BM-4-1-60-8-77-${tiles}`);
+    expect(fromCode(code.toLowerCase())).toEqual(c);
+    const l = toLevel(c);
+    expect(l.rocks).toEqual([4, 20]);
+    expect(l.weeds).toEqual([7]);
+    expect(l.ice).toEqual([[12, 1]]);
+  });
+  it('old codes without obstacles still work and stay short', async () => {
+    const { toCode, fromCode } = await import('../src/custom');
+    expect(fromCode('BM-3-2-40-8-1036')).toEqual({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036 });
+    expect(toCode({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036, tiles: '.'.repeat(25) })).toBe('BM-3-2-40-8-1036');
+  });
+  it('cycles a tile: empty → rock → weed → ice → empty', async () => {
+    const { cycleTile } = await import('../src/custom');
+    let t = '.'.repeat(25);
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
+    expect(seen).toEqual(['R', 'W', 'I', '.']);
+  });
+});

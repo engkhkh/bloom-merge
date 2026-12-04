@@ -2,8 +2,9 @@ import Phaser from 'phaser';
 import { drawBackground, button, ts } from '../art';
 import { t, isRTL } from '../i18n';
 import { ITEMS } from '../objects/MergeLogic';
-import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty } from '../custom';
-import { startMusic } from '../audio';
+import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES } from '../custom';
+import { drawRock, drawIce } from '../art';
+import { startMusic, Sfx } from '../audio';
 
 const DIFF_COLORS = ['#2f9a3a', '#c99700', '#e0762b', '#c0392b'];
 
@@ -69,8 +70,9 @@ export class EditorScene extends Phaser.Scene {
       startMusic();
       this.scene.start('Game', { levelId: -2, custom: this.c });
     }, 340, 0xe0762b);
-    button(this, w / 2 - 88, 738, s.edCopy, () => this.copy(), 164, 0x3f7fbf);
-    button(this, w / 2 + 88, 738, s.edNewBoard, () => { this.c.seed = newSeed(); this.refresh(); }, 164, 0x8e5bd6);
+    button(this, w / 2 - 116, 738, s.edCopy, () => this.copy(), 108, 0x3f7fbf);
+    button(this, w / 2, 738, s.edNewBoard, () => { this.c.seed = newSeed(); this.refresh(); }, 108, 0x8e5bd6);
+    button(this, w / 2 + 116, 738, s.edObstacles, () => this.openObstacles(), 108, 0x6b737b);
     button(this, w / 2, 812, s.edEnter, () => this.openInput(), 340, 0xd6457a);
 
     this.refresh();
@@ -80,7 +82,8 @@ export class EditorScene extends Phaser.Scene {
     const s = t();
     const d = difficulty(this.c);
     this.diffText.setText(`${s.edDifficulty}: ${s.edLevels[d]}`).setColor(DIFF_COLORS[d]);
-    this.codeText.setText(toCode(this.c));
+    this.codeText.setText(toCode(this.c)).setScale(1);
+    if (this.codeText.width > this.scale.width - 40) this.codeText.setScale((this.scale.width - 40) / this.codeText.width);
   }
 
   private copy() {
@@ -129,5 +132,59 @@ export class EditorScene extends Phaser.Scene {
   private closeInput() {
     this.codeInput?.remove();
     this.codeInput = undefined;
+  }
+
+  /** Paint rocks, weeds and ice on a 5×5 map: tap a cell to cycle empty → rock → weed → ice */
+  private openObstacles() {
+    const s = t();
+    const w = this.scale.width, h = this.scale.height;
+    const objs: Phaser.GameObjects.GameObject[] = [];
+    objs.push(this.add.rectangle(w / 2, h / 2, w, h, 0x000000, 0.5).setDepth(40).setInteractive());
+    const card = this.add.graphics().setDepth(41);
+    card.fillStyle(0xfff7d6, 1); card.fillRoundedRect(24, 110, w - 48, 700, 28);
+    card.lineStyle(6, 0x6b737b, 1); card.strokeRoundedRect(24, 110, w - 48, 700, 28);
+    objs.push(card);
+    objs.push(this.add.text(w / 2, 150, s.edObstaclesTitle, ts(28, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(42));
+    objs.push(this.add.text(w / 2, 196, s.edObstaclesHelp, ts(16, '#5a3b22', { align: 'center', wordWrap: { width: w - 100 } })).setOrigin(0.5).setDepth(42));
+
+    const cell = 80, gap = 6, size = 5 * cell + 4 * gap;
+    const x0 = (w - size) / 2, y0 = 240;
+    let tiles = this.c.tiles ?? EMPTY_TILES;
+    const layer: Phaser.GameObjects.GameObject[] = [];
+    const draw = () => {
+      layer.forEach(o => o.destroy()); layer.length = 0;
+      for (let i = 0; i < 25; i++) {
+        const cx = x0 + (i % 5) * (cell + gap) + cell / 2;
+        const cy = y0 + Math.floor(i / 5) * (cell + gap) + cell / 2;
+        const g = this.add.graphics().setDepth(42);
+        g.fillStyle(0x7a5232, 1); g.fillRoundedRect(cx - cell / 2, cy - cell / 2, cell, cell, 12);
+        layer.push(g);
+        const tile = tiles[i];
+        if (tile === 'R') { const r = drawRock(this, cx, cy, cell); r.setDepth(43); layer.push(r); }
+        if (tile === 'W') layer.push(this.add.text(cx, cy + 3, '🌿', { fontSize: '46px' }).setOrigin(0.5).setDepth(43));
+        if (tile === 'I') {
+          const c = this.add.container(cx, cy).setDepth(43);
+          c.add(this.add.text(0, 0, '🌱', { fontSize: '40px' }).setOrigin(0.5));
+          c.add(drawIce(this, cell));
+          layer.push(c);
+        }
+        const hit = this.add.rectangle(cx, cy, cell, cell, 0xffffff, 0.001).setDepth(44).setInteractive({ useHandCursor: true });
+        hit.on('pointerup', () => {
+          const next = cycleTile(tiles, i);
+          // keep at least 8 open cells so the puzzle can be played
+          if ([...next].filter(x => x === '.').length < 8) { Sfx.bad(); return; }
+          tiles = next; Sfx.pick(); draw();
+        });
+        layer.push(hit);
+      }
+    };
+    draw();
+    const done = button(this, w / 2 + 92, 750, s.edDone, () => {
+      this.c.tiles = /[RWI]/.test(tiles) ? tiles : undefined;
+      layer.forEach(o => o.destroy()); objs.forEach(o => o.destroy());
+      this.refresh();
+    }, 170, 0x4e8a46);
+    const clear = button(this, w / 2 - 92, 750, s.edClear, () => { tiles = EMPTY_TILES; draw(); }, 170, 0x7d8f79);
+    [done, clear].forEach(b => { b.container.setDepth(45); objs.push(b.container); });
   }
 }

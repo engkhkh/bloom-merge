@@ -32,7 +32,7 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 • 🏡 My Garden: decorate your own garden with everything you grow
 • 📖 Garden Album: 12 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
-• ✏️ Level Editor: make your own puzzles and share them with a code
+• ✏️ Level Editor: make your own puzzles, with rocks, weeds and ice, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
 • 🧸 Kid Mode: no move limit, no pressure, just play
 • ↶ Undo, hints and a gentle tutorial
@@ -77,7 +77,7 @@ Plant your first seed today! 🌻
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
 • 📖 ألبوم الحديقة: 12 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
-• ✏️ محرر المراحل: صمم ألغازك وشاركها برمز
+• ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد
 • 🧸 وضع الأطفال: بدون حد للحركات وبدون ضغط
 • ↶ تراجع وتلميحات ودرس تعليمي لطيف
