@@ -1,0 +1,35 @@
+// "What's new" card shown once to returning players after an update (newest first; only [0] is shown)
+import { load, save } from './save';
+
+export interface News { version: string; en: string[]; ar: string[]; }
+
+export const NEWS: News[] = [
+  {
+    version: '1.8.0',
+    en: [
+      '🐹 World 5: Busy Burrow. Box in the hamsters!',
+      '📤 Share your Daily and Zen results with friends',
+      '🧱 Put rocks, weeds and ice in your own puzzles',
+      '⭐ Star totals for every world'
+    ],
+    ar: [
+      '🐹 العالم 5: الجحر المزدحم. حاصر الهامستر!',
+      '📤 شارك نتائج تحدي اليوم والحديقة الهادئة مع أصدقائك',
+      '🧱 ضع الصخور والأعشاب والجليد في ألغازك',
+      '⭐ مجموع النجوم لكل عالم'
+    ]
+  }
+];
+
+export const CURRENT = NEWS[0].version;
+
+/** The news to show now, or null. New players never see it (it is all new to them). */
+export function pendingNews(): News | null {
+  const d = load();
+  if (d.seenVersion === CURRENT) return null;
+  const returning = (d.unlocked ?? 1) > 1 || Object.keys(d.stars ?? {}).length > 0 || (d.stats?.merges ?? 0) > 0;
+  if (!returning) { markNewsSeen(); return null; }
+  return NEWS[0];
+}
+
+export function markNewsSeen() { const d = load(); d.seenVersion = CURRENT; save(d); }

@@ -84,6 +84,10 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.8
+- **What's new** (`src/whatsnew.ts`): add an entry at the top of `NEWS` for every new version. A test fails if it doesn't match `package.json`.
+- World star totals on the menu; Arabic Android app name in `android/app/src/main/res/values-ar/strings.xml`
+
 ### Added in version 1.7
 - **📤 Share results** (`src/share.ts`): `dailyText()` / `zenText()` build the message; `shareText()` uses the native share sheet (`@capacitor/share`) in the apps, `navigator.share` in browsers that have it, otherwise the clipboard.
 

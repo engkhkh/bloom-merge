@@ -6,13 +6,14 @@ import { ITEMS } from '../objects/MergeLogic';
 import { load, save } from '../save';
 import { drawBackground, button, ts, trophyToast } from '../art';
 import { startMusic } from '../audio';
-import { t, toggleLang, isRTL } from '../i18n';
+import { t, toggleLang, isRTL, lang } from '../i18n';
 import { unlockedIds } from '../album';
 import { season, cyclePreview, SEASON_ICON } from '../season';
 import { motionOK } from '../settings';
 import { unclaimedCount } from '../quests';
 import { isWeb, getTheApp } from '../platform';
 import { checkTrophies, TROPHIES } from '../trophies';
+import { pendingNews, markNewsSeen } from '../whatsnew';
 import { dailyStatus } from '../daily';
 
 export class MenuScene extends Phaser.Scene {
@@ -59,7 +60,9 @@ export class MenuScene extends Phaser.Scene {
     const worlds = Math.ceil(LEVELS.length / LEVELS_PER_WORLD);
     if (menuPage === null) menuPage = Math.min(worlds - 1, Math.floor((Math.min(data.unlocked, LEVELS.length) - 1) / LEVELS_PER_WORLD));
     const page = menuPage;
-    this.add.text(w / 2, 196, s.world(page + 1, s.worldNames[page] ?? ''), ts(22, '#ffffff', {
+    const worldLevels = LEVELS.slice(page * LEVELS_PER_WORLD, (page + 1) * LEVELS_PER_WORLD);
+    const worldStars = worldLevels.reduce((n, l) => n + (data.stars[l.id] ?? 0), 0);
+    this.add.text(w / 2, 196, `${s.world(page + 1, s.worldNames[page] ?? '')}  ·  ⭐ ${worldStars}/${worldLevels.length * 3}`, ts(22, '#ffffff', {
       fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 5
     })).setOrigin(0.5);
     const arrow = (dir: number, x: number) => {
@@ -145,6 +148,31 @@ export class MenuScene extends Phaser.Scene {
     } else {
       this.add.text(w / 2, 852, s.kidHint, ts(17, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 4 })).setOrigin(0.5);
     }
+
+    this.showNews();
+  }
+
+  /** "What's new" card for returning players after an update */
+  private showNews() {
+    const news = pendingNews();
+    if (!news) return;
+    const s = t();
+    const w = this.scale.width, h = this.scale.height;
+    const items = lang() === 'ar' ? news.ar : news.en;
+    const objs: Phaser.GameObjects.GameObject[] = [];
+    objs.push(this.add.rectangle(w / 2, h / 2, w, h, 0x000000, 0.5).setDepth(60).setInteractive());
+    const card = this.add.graphics().setDepth(61);
+    card.fillStyle(0xfff7d6, 1); card.fillRoundedRect(30, 200, w - 60, 470, 28);
+    card.lineStyle(6, 0xe0a526, 1); card.strokeRoundedRect(30, 200, w - 60, 470, 28);
+    objs.push(card);
+    objs.push(this.add.text(w / 2, 250, s.whatsNew(news.version), ts(30, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(62));
+    items.forEach((line, i) => {
+      objs.push(this.add.text(isRTL() ? w - 60 : 60, 300 + i * 66, line, ts(20, '#5a3b22', { wordWrap: { width: w - 120 } }))
+        .setOrigin(isRTL() ? 1 : 0, 0).setDepth(62));
+    });
+    const ok = button(this, w / 2, 620, s.letsPlay, () => { markNewsSeen(); objs.forEach(o => o.destroy()); }, 260, 0xe0762b);
+    ok.container.setDepth(62);
+    objs.push(ok.container);
   }
 
   /** Pop-up to pick 2, 3 or 4 players for Family Garden */

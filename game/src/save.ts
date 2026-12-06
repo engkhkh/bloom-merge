@@ -27,6 +27,7 @@ export interface SaveData {
   story?: string[];                     // story beats already shown
   zenBest?: number;                     // Zen Garden high score
   trophies?: string[];                  // earned trophy ids
+  seenVersion?: string;                 // last "What's new" shown
   trophyStats?: { harvests?: number; quests?: number; bestCombo?: number; trapped?: number };
 }
 

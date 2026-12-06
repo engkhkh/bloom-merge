@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 (6 Dec 2026) – Polish for players
+- **"What's new" card:** returning players see the highlights once after updating (new players skip it)
+- **⭐ Star totals** for each world on the level screen (e.g. "⭐ 8/30")
+- **Arabic app name on Android:** phones set to Arabic show "حديقة الدمج" under the icon
+- 97 tests (one checks that the What's-new card matches the app version)
+
 ## 1.7.0 (6 Dec 2026) – Share your results
 - **📤 Share** button on Daily Challenge and Zen Garden results, Wordle-style: stars, score, streak (or the plants you grew in Zen) and a link to the game, in English or Arabic
 - Phones open their share sheet (WhatsApp, Messages and so on via the Capacitor Share plugin); elsewhere the message is copied
