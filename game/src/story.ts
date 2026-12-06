@@ -50,6 +50,16 @@ export const STORY: Beat[] = [
   { id: 'w4-end', when: 'after', level: 40, emoji: '👵', pages: [
     { en: 'Not a single weed left, and the orchard is full of apples! You are a true master gardener.',
       ar: 'لم تبق عشبة واحدة، والبستان مليء بالتفاح! أنت بستاني ماهر حقًا.' },
+    { en: 'Wait… do you hear that? Something is digging little tunnels under the garden!',
+      ar: 'انتظر… هل تسمع ذلك؟ شيء ما يحفر أنفاقًا صغيرة تحت الحديقة!' }
+  ] },
+  { id: 'w5-start', when: 'before', level: 41, emoji: '🐹', pages: [
+    { en: 'Hamsters! They are sweet, but they hop all over my seedbeds. Box one in and it will curl up for a nap… and leave a sprout as thanks.',
+      ar: 'هامستر! إنها لطيفة لكنها تقفز فوق أحواض البذور. حاصر واحدًا فينام… ويترك برعمًا شكرًا لك.' }
+  ] },
+  { id: 'w5-end', when: 'after', level: 50, emoji: '👵', pages: [
+    { en: 'The hamsters have a cosy home now, and the garden is in full bloom. You really are a master gardener!',
+      ar: 'أصبح للهامستر بيت دافئ، والحديقة مزهرة بالكامل. أنت حقًا بستاني ماهر!' },
     { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
       ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }

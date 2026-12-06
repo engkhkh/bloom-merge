@@ -13,6 +13,8 @@ export class Board {
   frozen = new Set<number>();
   /** Cells overgrown with weeds: blocked until a merge next to them pulls the weed out; weeds spread */
   weeds = new Set<number>();
+  /** Cells with a wandering hamster: blocked; hamsters step to a free neighbour after every move */
+  critters = new Set<number>();
   /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
   harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
@@ -22,7 +24,7 @@ export class Board {
   index(col: number, row: number) { return row * this.size + col; }
 
   emptyCells(): number[] {
-    return this.cells.flatMap((c, i) => (c === null && !this.blocked.has(i) && !this.weeds.has(i) ? [i] : []));
+    return this.cells.flatMap((c, i) => (c === null && !this.blocked.has(i) && !this.weeds.has(i) && !this.critters.has(i) ? [i] : []));
   }
 
   /** Put a seed in a random empty cell. Returns the cell index, or -1 if full. */
@@ -40,7 +42,7 @@ export class Board {
    * Empty cell => simple move.
    */
   move(from: number, to: number): 'merge' | 'move' | 'harvest' | 'invalid' {
-    if (from === to || this.blocked.has(to) || this.blocked.has(from) || this.frozen.has(from) || this.frozen.has(to) || this.weeds.has(to)) return 'invalid';
+    if (from === to || this.blocked.has(to) || this.blocked.has(from) || this.frozen.has(from) || this.frozen.has(to) || this.weeds.has(to) || this.critters.has(to)) return 'invalid';
     const a = this.cells[from];
     const b = this.cells[to];
     if (a === null) return 'invalid';
@@ -117,6 +119,29 @@ export class Board {
       grown.push(n);
     }
     return grown;
+  }
+
+  /**
+   * Every hamster steps to a random free neighbour. A hamster with nowhere to go is trapped:
+   * it curls up and leaves a sprout behind. Returns the steps and the trapped cells.
+   */
+  moveCritters(): { steps: [number, number][]; trapped: number[] } {
+    const steps: [number, number][] = [];
+    const trapped: number[] = [];
+    for (const h of [...this.critters]) {
+      const free = this.neighbours(h).filter(n =>
+        this.cells[n] === null && !this.blocked.has(n) && !this.weeds.has(n) && !this.critters.has(n));
+      this.critters.delete(h);
+      if (free.length) {
+        const n = free[Math.floor(this.rng() * free.length)];
+        this.critters.add(n);
+        steps.push([h, n]);
+      } else {
+        this.cells[h] = 1; // a sprout gift
+        trapped.push(h);
+      }
+    }
+    return { steps, trapped };
   }
 
   /** Thaw frozen plants next to (up/down/left/right of) a cell. Returns the thawed cells. */

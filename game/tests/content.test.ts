@@ -21,7 +21,7 @@ describe('Levels', () => {
   it('have unique ids 1..N and valid cells', () => {
     expect(LEVELS.map(l => l.id)).toEqual(LEVELS.map((_, i) => i + 1));
     for (const l of LEVELS) {
-      const cells = [...(l.rocks ?? []), ...(l.ice ?? []).map(i => i[0]), ...(l.weeds ?? [])];
+      const cells = [...(l.rocks ?? []), ...(l.ice ?? []).map(i => i[0]), ...(l.weeds ?? []), ...(l.critters ?? [])];
       for (const c of cells) expect(c >= 0 && c < 25).toBe(true);
       expect(new Set(cells).size).toBe(cells.length); // no two obstacles on one cell
       expect(l.goalLevel).toBeLessThanOrEqual(MAX_LEVEL);
@@ -39,6 +39,7 @@ describe('Levels', () => {
     b.blocked = new Set(l.rocks ?? []);
     for (const [c, lv] of l.ice ?? []) { b.cells[c] = lv; b.frozen.add(c); }
     b.weeds = new Set(l.weeds ?? []);
+    b.critters = new Set(l.critters ?? []);
     for (let i = 0; i < l.startSeeds; i++) b.spawn(0);
     for (let m = 0; m < l.moves; m++) {
       let done = false;
@@ -57,6 +58,7 @@ describe('Levels', () => {
         b.move(from, empty[0]); b.spawn(0);
       }
       if (b.weeds.size && (m + 1) % (l.weedEvery ?? 4) === 0) b.spreadWeeds();
+      if (b.critters.size) b.moveCritters();
       if (b.count(l.goalLevel) >= l.goalCount) return true;
       if (b.isStuck()) return false;
     }

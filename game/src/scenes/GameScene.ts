@@ -22,7 +22,7 @@ const GAP = 8;
 
 type Tile = Phaser.GameObjects.Container;
 
-interface Snapshot { cells: (number | null)[]; frozen: number[]; weeds: number[]; movesMade: number; score: number; movesLeft: number; }
+interface Snapshot { cells: (number | null)[]; frozen: number[]; weeds: number[]; critters: number[]; movesMade: number; score: number; movesLeft: number; }
 
 export class GameScene extends Phaser.Scene {
   private board!: Board;
@@ -42,6 +42,7 @@ export class GameScene extends Phaser.Scene {
   private streak = 0;
   private movesMade = 0;
   private weedSprites = new Map<number, Phaser.GameObjects.Text>();
+  private critterSprites = new Map<number, Phaser.GameObjects.Text>();
   private goalText!: Phaser.GameObjects.Text;
   private finished = false;
   private daily = false;
@@ -139,6 +140,10 @@ export class GameScene extends Phaser.Scene {
     this.weedSprites = new Map();
     this.board.weeds = new Set(this.level.weeds ?? []);
     this.board.weeds.forEach(i => this.drawWeed(i, false));
+    // Hamsters (World 5 levels)
+    this.critterSprites = new Map();
+    this.board.critters = new Set(this.level.critters ?? []);
+    this.board.critters.forEach(i => this.drawCritter(i));
     // Frozen plants (World 3 levels)
     for (const [cell, lvl] of this.level.ice ?? []) { this.board.cells[cell] = lvl; this.board.frozen.add(cell); }
 
@@ -174,8 +179,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || this.level.id === 11 || this.level.id === 21 || this.level.id === 31) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || [11, 21, 31, 41].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 }
       })).setOrigin(0.5).setDepth(25);
       this.tweens.add({ targets: tip, alpha: 0, delay: 4000, duration: 600, onComplete: () => tip.destroy() });
@@ -337,6 +342,7 @@ export class GameScene extends Phaser.Scene {
     if (this.board.weeds.size && this.movesMade % (this.level.weedEvery ?? 4) === 0) {
       this.board.spreadWeeds().forEach(n => this.drawWeed(n, true));
     }
+    if (this.board.critters.size) this.time.delayedCall(260, () => this.stepCritters());
     if (this.family) this.turn++;
     this.spawnTile();
     // Zen Garden gets busier over time: extra seeds become more likely
@@ -541,7 +547,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private snapshot(): Snapshot {
-    return { cells: [...this.board.cells], frozen: [...this.board.frozen], weeds: [...this.board.weeds], movesMade: this.movesMade, score: this.score, movesLeft: this.movesLeft };
+    return { cells: [...this.board.cells], frozen: [...this.board.frozen], weeds: [...this.board.weeds], critters: [...this.board.critters], movesMade: this.movesMade, score: this.score, movesLeft: this.movesLeft };
   }
 
   /** Take back the last move: restores the board, score and moves */
@@ -557,6 +563,10 @@ export class GameScene extends Phaser.Scene {
     this.weedSprites.forEach(w => w.destroy());
     this.weedSprites.clear();
     this.board.weeds.forEach(i => this.drawWeed(i, false));
+    this.board.critters = new Set(snap.critters ?? []);
+    this.critterSprites.forEach(c => c.destroy());
+    this.critterSprites.clear();
+    this.board.critters.forEach(i => this.drawCritter(i));
     this.score = snap.score;
     this.movesLeft = snap.movesLeft;
     for (let i = 0; i < this.tiles.length; i++) this.makeTile(i);
@@ -670,5 +680,42 @@ export class GameScene extends Phaser.Scene {
       const b2 = button(this, w / 2, h / 2 + 135, s.menuBtn, () => this.scene.start('Menu'), 280);
       b2.container.setDepth(22);
     });
+  }
+
+  private drawCritter(i: number) {
+    this.critterSprites.get(i)?.destroy();
+    const { x, y } = this.cellPos(i);
+    const c = this.add.text(x, y, '🐹', { fontSize: '54px' }).setOrigin(0.5, 0.55).setDepth(5);
+    this.critterSprites.set(i, c);
+  }
+
+  /** After each move every hamster hops to a free neighbour; boxed-in hamsters leave a sprout */
+  private stepCritters() {
+    if (this.finished) return;
+    const { steps, trapped } = this.board.moveCritters();
+    const moved = new Map<number, Phaser.GameObjects.Text>();
+    for (const [from, to] of steps) {
+      const c = this.critterSprites.get(from);
+      this.critterSprites.delete(from);
+      if (!c) continue;
+      const p = this.cellPos(to);
+      c.setFlipX(p.x < c.x);
+      this.tweens.add({ targets: c, x: p.x, duration: 260, ease: 'Sine.InOut' });
+      this.tweens.add({ targets: c, y: p.y - 24, duration: 130, yoyo: true, ease: 'Quad.Out', onComplete: () => c.setY(p.y) });
+      moved.set(to, c);
+    }
+    for (const h of trapped) {
+      const c = this.critterSprites.get(h);
+      this.critterSprites.delete(h);
+      if (c) this.tweens.add({ targets: c, scale: 0, angle: 360, duration: 400, onComplete: () => c.destroy() });
+      this.time.delayedCall(300, () => this.makeTile(h));
+      this.score += 100;
+      this.floatText(h, t().trappedMsg);
+      bumpTrophyStat('trapped');
+      Sfx.merge(1);
+    }
+    moved.forEach((c, i) => this.critterSprites.set(i, c));
+    this.updateHud();
+    if (trapped.length) this.checkEnd();
   }
 }

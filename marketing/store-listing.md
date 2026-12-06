@@ -18,15 +18,15 @@ Grow a beautiful garden one merge at a time! 🌱
 Drag two matching plants together and watch them grow:
 🌰 Seed → 🌱 Sprout → 🌷 Tulip → 🌻 Sunflower → 🌳 Tree → 🍎 Apple Tree
 
-Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, thaw the plants frozen in her icy pond, and clear the weeds from her orchard.
+Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, thaw the plants frozen in her icy pond, clear the weeds from her orchard, and make friends with the hamsters in her burrow.
 
 Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandparents. Each level takes only a few minutes, so it is perfect for a short break.
 
 **Features**
 • Simple drag-and-drop play that anyone can learn in seconds
-• 40 levels in 4 worlds: Sunny Meadow, Rocky Garden, Frozen Pond and Weedy Orchard
+• 50 levels in 5 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard and Busy Burrow
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 18 trophies to earn
+• 🏆 20 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
@@ -63,15 +63,15 @@ Plant your first seed today! 🌻
 اسحب نبتتين متشابهتين معًا وشاهدهما تكبران:
 🌰 بذرة ← 🌱 برعم ← 🌷 توليب ← 🌻 عباد الشمس ← 🌳 شجرة ← 🍎 شجرة تفاح
 
-حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة، وتقتلع الأعشاب من بستانها.
+حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة، وتقتلع الأعشاب من بستانها، وتصادق الهامستر في جحرها.
 
 حديقة الدمج لعبة ألغاز مريحة للجميع: الأطفال والآباء والأجداد. كل مرحلة تأخذ دقائق قليلة فقط، فهي مثالية لاستراحة قصيرة.
 
 **المميزات**
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 40 مرحلة في 4 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي
+• 50 مرحلة في 5 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 18 كأسًا لتجمعها
+• 🏆 20 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه

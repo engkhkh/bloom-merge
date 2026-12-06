@@ -8,6 +8,7 @@ export interface Level {
   ice?: [number, number][]; // frozen plants: [cell, plant level]
   weeds?: number[];     // cells starting with weeds
   weedEvery?: number;   // weeds spread after this many moves (default 4)
+  critters?: number[];  // cells starting with a wandering hamster
 }
 
 export const LEVELS: Level[] = [
@@ -53,7 +54,18 @@ export const LEVELS: Level[] = [
   { id: 37, goalLevel: 4, goalCount: 2, moves: 45, startSeeds: 10, rocks: [6, 8], weeds: [16, 18, 12], weedEvery: 4 },
   { id: 38, goalLevel: 5, goalCount: 1, moves: 46, startSeeds: 10, weeds: [0, 4, 20, 24], weedEvery: 4 },
   { id: 39, goalLevel: 4, goalCount: 3, moves: 67, startSeeds: 10, rocks: [12], weeds: [2, 10, 14, 22], weedEvery: 4 },
-  { id: 40, goalLevel: 5, goalCount: 2, moves: 93, startSeeds: 10, rocks: [0, 4], weeds: [20, 24, 12], weedEvery: 3 }
+  { id: 40, goalLevel: 5, goalCount: 2, moves: 93, startSeeds: 10, rocks: [0, 4], weeds: [20, 24, 12], weedEvery: 3 },
+  // World 5: Busy Burrow – hamsters wander one step after every move; box one in to get a sprout
+  { id: 41, goalLevel: 2, goalCount: 2, moves: 12, startSeeds: 8, critters: [12] },
+  { id: 42, goalLevel: 3, goalCount: 1, moves: 14, startSeeds: 8, critters: [6, 18] },
+  { id: 43, goalLevel: 3, goalCount: 2, moves: 21, startSeeds: 8, critters: [0, 24, 12] },
+  { id: 44, goalLevel: 4, goalCount: 1, moves: 22, startSeeds: 10, critters: [7, 17] },
+  { id: 45, goalLevel: 3, goalCount: 3, moves: 28, startSeeds: 8, rocks: [12], critters: [0, 4, 20, 24] },
+  { id: 46, goalLevel: 4, goalCount: 1, moves: 21, startSeeds: 10, critters: [6, 8, 16, 18] },
+  { id: 47, goalLevel: 4, goalCount: 2, moves: 42, startSeeds: 10, rocks: [6, 8], critters: [12, 22] },
+  { id: 48, goalLevel: 5, goalCount: 1, moves: 42, startSeeds: 10, critters: [2, 10, 14, 22] },
+  { id: 49, goalLevel: 4, goalCount: 3, moves: 60, startSeeds: 10, rocks: [12], critters: [0, 4, 20, 24, 7] },
+  { id: 50, goalLevel: 5, goalCount: 2, moves: 87, startSeeds: 10, rocks: [0, 4], critters: [12, 20, 24, 17] }
 ];
 
 export const LEVELS_PER_WORLD = 10;

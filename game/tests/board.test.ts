@@ -76,3 +76,19 @@ describe('Zen Garden harvest', () => {
     expect(on.cells[1]).toBeNull();
   });
 });
+
+describe('Hamsters', () => {
+  it('hop to a free neighbour, and a boxed-in hamster leaves a sprout', () => {
+    const b = new Board(5, () => 0);
+    b.critters = new Set([0]);
+    let r = b.moveCritters();
+    expect(r.steps).toEqual([[0, 1]]);          // first free neighbour
+    expect(b.emptyCells()).not.toContain(1);    // hamster cell is blocked
+    // box the hamster in at cell 1 (neighbours 0, 2, 6)
+    b.cells[0] = 0; b.cells[2] = 0; b.cells[6] = 0;
+    r = b.moveCritters();
+    expect(r.trapped).toEqual([1]);
+    expect(b.cells[1]).toBe(1);                 // a sprout gift
+    expect(b.critters.size).toBe(0);
+  });
+});

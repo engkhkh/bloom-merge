@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (6 Dec 2026) – World 5: Busy Burrow
+- 10 new levels (41–50) with **hamsters 🐹**, inspired by Triple Town's bears. They hop to a free neighbouring cell after every move and block the cell they're on. Box one in so it can't move and it curls up and leaves a 🌱 sprout plus 100 points.
+- Two new story chapters (before level 41, after level 50)
+- Two new trophies: Finish Busy Burrow, Box in 10 hamsters (20 trophies in total)
+- 90 tests. The simulated player handles hamsters and wins all 50 levels.
+
 ## 1.5.0 (4 Dec 2026) – Obstacles in the Level Editor
 - **🧱 Obstacles** button in the Level Editor: tap squares to place rocks, weeds or frozen sprouts
 - The obstacles are part of the share code (`BM-…-<25-letter map>`), so friends get the same challenge. Old codes without obstacles still work and stay short.

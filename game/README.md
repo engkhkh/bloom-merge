@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.6
+- **World 5: Busy Burrow** (levels 41–50). `critters` in `levels.ts` places hamsters. After each move `Board.moveCritters()` hops each one to a random free neighbour; a hamster with no free neighbour is trapped and turns into a sprout (+100). Undo restores hamsters.
+
 ### Added in version 1.5
 - **🧱 Editor obstacles:** an optional 25-character map in the share code (`.` empty, `R` rock, `W` weed, `I` frozen sprout), e.g. `BM-3-2-40-8-9613-R...R.I.....W.....I.R...W`. `toLevel()` turns it into `rocks` / `weeds` / `ice`.
 

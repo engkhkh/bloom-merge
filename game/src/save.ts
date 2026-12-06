@@ -27,7 +27,7 @@ export interface SaveData {
   story?: string[];                     // story beats already shown
   zenBest?: number;                     // Zen Garden high score
   trophies?: string[];                  // earned trophy ids
-  trophyStats?: { harvests?: number; quests?: number; bestCombo?: number };
+  trophyStats?: { harvests?: number; quests?: number; bestCombo?: number; trapped?: number };
 }
 
 export function load(): SaveData {
