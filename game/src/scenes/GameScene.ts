@@ -6,12 +6,13 @@ import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, b
 import { Sfx, buzz } from '../audio';
 import { motionOK } from '../settings';
 import { t, isRTL, lang } from '../i18n';
-import { dailyLevel, dailySeed, seededRandom, recordDaily, dailyStatus, dailyAlbum } from '../daily';
+import { dailyLevel, dailySeed, seededRandom, recordDaily, dailyStatus, dailyAlbum, todayKey } from '../daily';
 import { recordMerge, updateStats, Visitor } from '../album';
 import { Custom, toLevel } from '../custom';
 import { track, drops, addDrops, Quest } from '../quests';
 import { beatFor, seen, markSeen, Beat } from '../story';
 import { checkTrophies, recordCombo, bumpTrophyStat } from '../trophies';
+import { shareText, dailyText, zenText } from '../share';
 
 const HEARTS = ['❤️', '💙', '💛', '💚'];
 const P_COLORS = ['#d63b3b', '#2f6fd6', '#c99700', '#2f9a3a'];
@@ -470,12 +471,19 @@ export class GameScene extends Phaser.Scene {
       const next = !this.daily && !this.custom && won && this.level.id < LEVELS.length;
       const retry = !won || this.daily || !!this.custom;
       const label = next ? s.next : retry ? s.retry : s.menuBtn;
-      const b1 = button(this, w / 2, h / 2 + 70, label, () => {
+      // Daily Challenge: the main button shares the room with a Share button
+      const bx = this.daily ? w / 2 - 92 : w / 2;
+      const b1 = button(this, bx, h / 2 + 70, label, () => {
         if (next) this.scene.start('Game', { levelId: this.level.id + 1 });
         else if (retry) this.scene.restart({ levelId: this.level.id, daily: this.daily, custom: this.custom ?? undefined });
         else this.scene.start('Menu');
-      }, 280, 0xe0762b);
+      }, this.daily ? 170 : 280, 0xe0762b);
       b1.container.setDepth(22);
+      if (this.daily) {
+        const ds = dailyStatus();
+        const text = dailyText({ date: todayKey(), won, stars, score: this.score, streak: ds.streak, best: ds.best, lang: lang() });
+        this.shareButton(w / 2 + 92, h / 2 + 70, text);
+      }
       const b2 = button(this, w / 2, h / 2 + 145, this.custom ? s.editorTitle : s.menuBtn, () => this.custom ? this.scene.start('Editor', { custom: this.custom }) : this.scene.start('Menu'), 280);
       b2.container.setDepth(22);
     }));
@@ -675,7 +683,9 @@ export class GameScene extends Phaser.Scene {
       this.add.text(w / 2, h / 2 - 90, s.score(this.score), ts(34, '#5a3b22', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
       this.add.text(w / 2, h / 2 - 40, isBest ? s.newBest : s.zenBest(best), ts(22, isBest ? '#c97a00' : '#5a3b22', { fontStyle: 'bold' }))
         .setOrigin(0.5).setDepth(22);
-      const b1 = button(this, w / 2, h / 2 + 60, s.playAgain, () => this.scene.restart({ levelId: -3, zen: true }), 280, 0xe0762b);
+      const b1 = button(this, w / 2 - 92, h / 2 + 60, s.playAgain, () => this.scene.restart({ levelId: -3, zen: true }), 170, 0xe0762b);
+      const top = Math.max(0, ...this.board.cells.filter((c): c is number => c !== null));
+      this.shareButton(w / 2 + 92, h / 2 + 60, zenText({ score: this.score, best: Math.max(best, this.score), topPlant: top, lang: lang() }));
       b1.container.setDepth(22);
       const b2 = button(this, w / 2, h / 2 + 135, s.menuBtn, () => this.scene.start('Menu'), 280);
       b2.container.setDepth(22);
@@ -717,5 +727,17 @@ export class GameScene extends Phaser.Scene {
     moved.forEach((c, i) => this.critterSprites.set(i, c));
     this.updateHud();
     if (trapped.length) this.checkEnd();
+  }
+
+  /** 📤 Share button on result cards: share sheet on phones, otherwise copies the message */
+  private shareButton(x: number, y: number, text: string) {
+    const s = t();
+    const b = button(this, x, y, s.share, async () => {
+      const r = await shareText(text);
+      if (r === 'failed') return;
+      b.text.setText(r === 'shared' ? s.shared : s.copied);
+      this.time.delayedCall(2000, () => b.text.active && b.text.setText(s.share));
+    }, 170, 0x2f8fd6);
+    b.container.setDepth(22);
   }
 }

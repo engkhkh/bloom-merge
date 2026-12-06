@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 (6 Dec 2026) – Share your results
+- **📤 Share** button on Daily Challenge and Zen Garden results, Wordle-style: stars, score, streak (or the plants you grew in Zen) and a link to the game, in English or Arabic
+- Phones open their share sheet (WhatsApp, Messages and so on via the Capacitor Share plugin); elsewhere the message is copied
+- 94 tests
+
 ## 1.6.0 (6 Dec 2026) – World 5: Busy Burrow
 - 10 new levels (41–50) with **hamsters 🐹**, inspired by Triple Town's bears. They hop to a free neighbouring cell after every move and block the cell they're on. Box one in so it can't move and it curls up and leaves a 🌱 sprout plus 100 points.
 - Two new story chapters (before level 41, after level 50)

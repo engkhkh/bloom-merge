@@ -27,7 +27,7 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 • 50 levels in 5 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard and Busy Burrow
 • ∞ Zen Garden: endless relaxing mode, beat your best score
 • 🏆 20 trophies to earn
-• 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak! 🔥
+• 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
 • 📖 Garden Album: 12 animal friends to collect, who come to visit your garden
@@ -72,7 +72,7 @@ Plant your first seed today! 🌻
 • 50 مرحلة في 5 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
 • 🏆 20 كأسًا لتجمعها
-• 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية! 🔥
+• 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
 • 📖 ألبوم الحديقة: 12 حيوانًا لتجمعها وتزور حديقتك
