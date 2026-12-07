@@ -27,9 +27,11 @@ export class QuestsScene extends Phaser.Scene {
       g.fillStyle(0x000000, 0.15); g.fillRoundedRect(30, y + 5, w - 60, 130, 24);
       g.fillStyle(0xffffff, 0.95); g.fillRoundedRect(30, y, w - 60, 130, 24);
       const tx = isRTL() ? w - 54 : 54;
-      this.add.text(tx, y + 18, lang() === 'ar' ? q.ar : q.en, ts(24, '#2f5d2a', { fontStyle: 'bold', wordWrap: { width: w - 230 } }))
+      const title = this.add.text(tx, y + 12, lang() === 'ar' ? q.ar : q.en, ts(24, '#2f5d2a', { fontStyle: 'bold', wordWrap: { width: w - 230 } }))
         .setOrigin(isRTL() ? 1 : 0, 0);
-      this.add.text(tx, y + 54, s.reward(q.reward), ts(18, '#2f8fd6', { fontStyle: 'bold' })).setOrigin(isRTL() ? 1 : 0, 0);
+      if (title.height > 44) title.setFontSize(18);   // long names fit on two smaller lines
+      this.add.text(tx, Math.min(y + 66, title.y + title.height), s.reward(q.reward), ts(17, '#2f8fd6', { fontStyle: 'bold' }))
+        .setOrigin(isRTL() ? 1 : 0, 0);
 
       // Progress bar
       const p = questProgress(q);

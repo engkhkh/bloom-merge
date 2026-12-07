@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.11.0',
+    en: [
+      '🔤 New in Settings: Bigger text for labels, tips and hints',
+      '📋 Long quest names now fit neatly',
+      '📖 18 animal friends in the Album (from 1.10)'
+    ],
+    ar: [
+      '🔤 جديد في الإعدادات: نص أكبر للعناوين والتلميحات',
+      '📋 أسماء المهام الطويلة تظهر بشكل مرتب',
+      '📖 18 صديقًا من الحيوانات في الألبوم (من الإصدار 1.10)'
+    ]
+  },
+  {
     version: '1.10.0',
     en: [
       '📖 6 new animal friends in the Album: Penguin, Sheep, Hamster, Panda, Hen and Koala',

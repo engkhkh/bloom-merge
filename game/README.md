@@ -133,6 +133,7 @@ The game was compared with Triple Town, Merge Dragons, Merge Magic, Merge Garden
   - **Vibration**
   - **Reduce motion:** no falling leaves, swaying, bouncing or screen shake. It also turns on automatically when the device asks for less motion.
   - **Colour-blind markers:** dots under each plant show its size, from 1 dot for a seed to 6 for an apple tree (from the original plan, Week 6)
+  - **Bigger text** (1.11): labels, tips and hints grow by up to 20% so they are easier to read; big titles stay the same
 - The language switch is also in Settings
 - **Reset progress** with a second tap to confirm. It clears levels, stars, album and garden, and keeps your settings.
 - 49 tests

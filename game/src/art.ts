@@ -2,7 +2,7 @@
 import Phaser from 'phaser';
 import { isRTL } from './i18n';
 import { season, palette, Season } from './season';
-import { motionOK, markersOn } from './settings';
+import { motionOK, markersOn, bigTextOn } from './settings';
 import type { Beat } from './story';
 
 // One rounded font that has both Latin and Arabic letters
@@ -10,7 +10,9 @@ export const FONT = '"Baloo Bhaijaan 2", "Segoe UI", Tahoma, Arial, sans-serif';
 
 /** Text style with the game font, and right-to-left when Arabic is on */
 export function ts(size: number, color = '#2f5d2a', extra: Phaser.Types.GameObjects.Text.TextStyle = {}): Phaser.Types.GameObjects.Text.TextStyle {
-  return { fontFamily: FONT, fontSize: `${size}px`, color, rtl: isRTL(), padding: { top: 4, bottom: 4 }, ...extra };
+  // "Bigger text" setting: small text (labels, tips, hints) grows by up to 20%; big titles stay as they are
+  const px = bigTextOn() && size < 28 ? Math.min(28, Math.round(size * 1.2)) : size;
+  return { fontFamily: FONT, fontSize: `${px}px`, color, rtl: isRTL(), padding: { top: 4, bottom: 4 }, ...extra };
 }
 
 export const TILE_COLORS = [0xd9b98c, 0xc8eba0, 0xffc9de, 0xffe58a, 0xa9dc8f, 0xffb8b0];

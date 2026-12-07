@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 (7 Dec 2026) – Bigger text
+- New **Bigger text** setting: labels, tips, hints and buttons grow by up to 20% (big titles stay the same), for younger and older players
+- Daily Quests: long quest names shrink onto two lines so they never cover the reward
+- Reset progress keeps your Bigger text choice
+- 103 tests
+
 ## 1.10.0 (7 Dec 2026) – 6 new animal friends
 - The Garden Album grows from 12 to **18** visitors:
   - 🐧 Penguin: finish Frozen Pond

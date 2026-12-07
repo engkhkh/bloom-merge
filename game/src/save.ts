@@ -22,6 +22,7 @@ export interface SaveData {
   vibrate?: boolean;
   reduceMotion?: boolean;
   markers?: boolean;
+  bigText?: boolean;
   drops?: number;                       // Magic Water boosters
   quests?: { date: string; progress: Record<string, number>; claimed: string[] };
   story?: string[];                     // story beats already shown
@@ -47,5 +48,5 @@ export function save(data: SaveData) {
 export function resetProgress() {
   const d = load();
   save({ unlocked: 1, stars: {}, kidMode: d.kidMode, sound: d.sound, music: d.music, lang: d.lang,
-    vibrate: d.vibrate, reduceMotion: d.reduceMotion, markers: d.markers, drops: 2 });
+    vibrate: d.vibrate, reduceMotion: d.reduceMotion, markers: d.markers, bigText: d.bigText, drops: 2 });
 }

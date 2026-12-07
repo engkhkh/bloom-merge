@@ -45,4 +45,11 @@ describe('Reset progress', () => {
     expect(d.visitors).toBeUndefined();
     expect([d.lang, d.markers, d.vibrate, d.kidMode]).toEqual(['ar', true, false, true]);
   });
+
+  it('keeps the Bigger text choice', async () => {
+    const { load, save, resetProgress } = await import('../src/save');
+    save({ unlocked: 5, stars: {}, bigText: true });
+    resetProgress();
+    expect(load().bigText).toBe(true);
+  });
 });

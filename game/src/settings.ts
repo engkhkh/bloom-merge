@@ -11,3 +11,12 @@ export function motionOK(): boolean {
 export const markersOn = () => !!load().markers;
 
 export const vibrateOn = () => load().vibrate !== false;
+
+/** Bigger text for small labels, tips and hints (cached: read once per screen change) */
+let bigCache: { v: boolean; at: number } | null = null;
+export function bigTextOn(): boolean {
+  const now = Date.now();
+  if (!bigCache || now - bigCache.at > 500) bigCache = { v: !!load().bigText, at: now };
+  return bigCache.v;
+}
+export function resetSettingsCache() { bigCache = null; }

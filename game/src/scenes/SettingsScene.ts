@@ -3,9 +3,10 @@ import { drawBackground, button, ts } from '../art';
 import { t, isRTL, toggleLang } from '../i18n';
 import { load, save, resetProgress, SaveData } from '../save';
 import { exportCode, importCode } from '../transfer';
+import { resetSettingsCache } from '../settings';
 import { toggleMusic, toggleSound, buzz, Sfx } from '../audio';
 
-type Key = 'sound' | 'music' | 'vibrate' | 'reduceMotion' | 'markers';
+type Key = 'sound' | 'music' | 'vibrate' | 'reduceMotion' | 'markers' | 'bigText';
 
 export class SettingsScene extends Phaser.Scene {
   private confirmReset = false;
@@ -26,7 +27,7 @@ export class SettingsScene extends Phaser.Scene {
     this.add.text(w / 2, 80, s.settingsTitle, ts(46, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 9 })).setOrigin(0.5);
 
     const panel = this.add.graphics();
-    panel.fillStyle(0xffffff, 0.92); panel.fillRoundedRect(24, 128, w - 48, 520, 26);
+    panel.fillStyle(0xffffff, 0.92); panel.fillRoundedRect(24, 120, w - 48, 540, 26);
 
     // Each row: label, short help, and an ON/OFF switch
     const rows: { key: Key; label: string; help: string; on: (d: SaveData) => boolean; toggle: () => void }[] = [
@@ -37,11 +38,13 @@ export class SettingsScene extends Phaser.Scene {
       { key: 'reduceMotion', label: s.setMotion, help: s.setMotionHelp, on: d => !!d.reduceMotion,
         toggle: () => { const d = load(); d.reduceMotion = !d.reduceMotion; save(d); } },
       { key: 'markers', label: s.setMarkers, help: s.setMarkersHelp, on: d => !!d.markers,
-        toggle: () => { const d = load(); d.markers = !d.markers; save(d); } }
+        toggle: () => { const d = load(); d.markers = !d.markers; save(d); } },
+      { key: 'bigText', label: s.setBigText, help: s.setBigTextHelp, on: d => !!d.bigText,
+        toggle: () => { const d = load(); d.bigText = !d.bigText; save(d); resetSettingsCache(); this.scene.restart(); } }
     ];
 
     rows.forEach((r, i) => {
-      const y = 170 + i * 92;
+      const y = 140 + i * 86;
       const tx = isRTL() ? w - 48 : 48;
       const org = isRTL() ? 1 : 0;
       this.add.text(tx, y, r.label, ts(24, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(org, 0);
