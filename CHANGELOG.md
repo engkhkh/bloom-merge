@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 (7 Dec 2026)
+- Fix: long tips (rocks, ice, weeds, hamsters, Zen), banners and the tutorial bubble now wrap onto two lines instead of running off narrow screens
+- Bug-fix versions no longer trigger the "What's new" card
+- New store screenshots for v1.8 (hamsters, ice, trophies, Arabic weeds level) and a feature graphic saying "50 levels"
+
 ## 1.8.0 (6 Dec 2026) – Polish for players
 - **"What's new" card:** returning players see the highlights once after updating (new players skip it)
 - **⭐ Star totals** for each world on the level screen (e.g. "⭐ 8/30")

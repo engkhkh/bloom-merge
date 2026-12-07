@@ -182,7 +182,8 @@ export class GameScene extends Phaser.Scene {
     });
     if (this.zen || [11, 21, 31, 41].includes(this.level.id)) {
       const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
-        fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 }
+        fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
+        align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
       this.tweens.add({ targets: tip, alpha: 0, delay: 4000, duration: 600, onComplete: () => tip.destroy() });
     }
@@ -215,7 +216,7 @@ export class GameScene extends Phaser.Scene {
     const w = this.scale.width;
     const hand = this.add.text(a.x + 18, a.y + 22, '👆', { fontSize: '54px' }).setOrigin(0.3, 0.1).setDepth(25);
     const bubble = this.add.text(w / 2, 238, t().tutorial, ts(22, '#ffffff', {
-      fontStyle: 'bold', backgroundColor: '#e0762b', padding: { x: 16, y: 8 }
+      fontStyle: 'bold', backgroundColor: '#e0762b', padding: { x: 16, y: 8 }, align: 'center', wordWrap: { width: w - 70 }
     })).setOrigin(0.5).setDepth(25);
     this.tweens.add({ targets: hand, x: b.x + 18, y: b.y + 22, duration: 1100, delay: 300, hold: 400, repeat: -1, repeatDelay: 300, ease: 'Sine.InOut' });
     this.tweens.add({ targets: bubble, scale: 1.05, duration: 600, yoyo: true, repeat: -1 });
@@ -624,7 +625,8 @@ export class GameScene extends Phaser.Scene {
   /** Short message under the top panel */
   private banner(msg: string) {
     const b = this.add.text(this.scale.width / 2, 238, msg, ts(20, '#ffffff', {
-      fontStyle: 'bold', backgroundColor: '#2f8fd6', padding: { x: 14, y: 6 }
+      fontStyle: 'bold', backgroundColor: '#2f8fd6', padding: { x: 14, y: 6 },
+      align: 'center', wordWrap: { width: this.scale.width - 70 }
     })).setOrigin(0.5).setDepth(30);
     this.tweens.add({ targets: b, alpha: 0, delay: 1800, duration: 400, onComplete: () => b.destroy() });
   }

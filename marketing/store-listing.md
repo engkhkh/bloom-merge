@@ -90,18 +90,18 @@ Plant your first seed today! 🌻
 
 ---
 
-## Screenshots (in the `screenshots` folder, 1080×1920)
+## Screenshots (in the `screenshots` folder, 1080×1920, v1.8)
 | File | Shows |
 |---|---|
-| `01-menu-en.png` | Menu, World 3, autumn garden |
-| `02-game-en.png` | Level 24 with frozen plants (winter) |
-| `03-garden-en.png` | My Garden with animals |
-| `04-album-en.png` | Garden Album |
-| `05-quests-en.png` | Daily Quests |
-| `06-story-en.png` | Granny Salma's story |
+| `01-menu-en.png` | Menu: World 5 with star total, Daily streak, trophies |
+| `02-game-en.png` | Level 44: hamsters (World 5) |
+| `03-ice-en.png` | Level 24: frozen plants (winter garden) |
+| `04-garden-en.png` | My Garden with animals |
+| `05-trophies-en.png` | Trophies |
+| `06-story-en.png` | Granny Salma's hamster chapter |
 | `07-menu-ar.png` | Arabic menu, Ramadan garden |
-| `08-garden-ar.png` | Arabic My Garden, Eid |
-| `feature-graphic.png` | Google Play feature graphic (1024×500) |
+| `08-weeds-ar.png` | Arabic level 33: weeds (World 4) |
+| `feature-graphic.png` | Google Play feature graphic (1024×500, "50 levels") |
 | `icon-512.png` | Store icon (512×512) |
 
 ## Links for the store forms

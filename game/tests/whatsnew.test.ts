@@ -13,8 +13,9 @@ const pkg = JSON.parse((await import('node:fs')).readFileSync(new URL('../packag
 describe("What's new", () => {
   beforeEach(() => { for (const k of Object.keys(store)) delete store[k]; });
 
-  it('matches the app version and has both languages', () => {
-    expect(CURRENT).toBe(pkg.version);
+  it('matches the app version (major.minor) and has both languages', () => {
+    // Bug-fix versions (x.y.Z) reuse the x.y.0 card so players aren't shown news for small fixes
+    expect(CURRENT.split('.').slice(0, 2)).toEqual(pkg.version.split('.').slice(0, 2));
     expect(NEWS[0].ar.length).toBe(NEWS[0].en.length);
   });
   it('new players skip it', () => {

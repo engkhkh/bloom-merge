@@ -96,7 +96,7 @@ export class EditorScene extends Phaser.Scene {
 
   private flash(msg: string) {
     const w = this.scale.width;
-    const tip = this.add.text(w / 2, 545, msg, ts(20, '#ffffff', { backgroundColor: '#2f5d2a', padding: { x: 14, y: 6 } }))
+    const tip = this.add.text(w / 2, 545, msg, ts(20, '#ffffff', { backgroundColor: '#2f5d2a', padding: { x: 14, y: 6 }, align: 'center', wordWrap: { width: w - 60 } }))
       .setOrigin(0.5).setDepth(30);
     this.tweens.add({ targets: tip, alpha: 0, delay: 1400, duration: 400, onComplete: () => tip.destroy() });
   }
