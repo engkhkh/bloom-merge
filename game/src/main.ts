@@ -29,6 +29,8 @@ const game = new Phaser.Game({
   scene: [MenuScene, GameScene, AlbumScene, EditorScene, GardenScene, SettingsScene, QuestsScene, TrophiesScene]
 });
 setupBackButton(game);
+// for automated screenshot checks only (?debug in the address)
+if (new URLSearchParams(location.search).has('debug')) (window as unknown as { __game: Phaser.Game }).__game = game;
 }
 
 // Android back button: go back to the menu, or close the app from the menu

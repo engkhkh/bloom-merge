@@ -26,6 +26,7 @@ export const TROPHIES: Trophy[] = [
   { id: 'world3', icon: '❄️', en: 'Finish Frozen Pond', ar: 'أنهِ البركة المتجمدة', progress: d => [worldWins(d, 21, 30), 10] },
   { id: 'world4', icon: '🌿', en: 'Finish Weedy Orchard', ar: 'أنهِ البستان العشبي', progress: d => [worldWins(d, 31, 40), 10] },
   { id: 'world5', icon: '🐹', en: 'Finish Busy Burrow', ar: 'أنهِ الجحر المزدحم', progress: d => [worldWins(d, 41, 50), 10] },
+  { id: 'world6', icon: '🌬️', en: 'Finish Windy Hills', ar: 'أنهِ التلال العاصفة', progress: d => [worldWins(d, 51, 60), 10] },
   { id: 'trap10', icon: '🌱', en: 'Box in 10 hamsters', ar: 'حاصر 10 هامسترات', progress: d => [ts(d).trapped ?? 0, 10] },
   { id: 'stars10', icon: '⭐', en: '3 stars on 10 levels', ar: '3 نجوم في 10 مراحل', progress: d => [threeStars(d), 10] },
   { id: 'starsAll', icon: '🌟', en: '3 stars on every level', ar: '3 نجوم في كل المراحل', progress: d => [threeStars(d), LEVELS.length] },
@@ -36,7 +37,7 @@ export const TROPHIES: Trophy[] = [
   { id: 'streak7', icon: '📅', en: '7-day Daily Challenge streak', ar: '7 أيام متتالية في تحدي اليوم', progress: d => [stats(d).bestStreak, 7] },
   { id: 'quests10', icon: '📜', en: 'Finish 10 Daily Quests', ar: 'أنجز 10 مهام يومية', progress: d => [ts(d).quests ?? 0, 10] },
   { id: 'garden25', icon: '🏡', en: 'Plant 25 things in My Garden', ar: 'ازرع 25 نبتة في حديقتي', progress: d => [(d.garden ?? []).length, 25] },
-  { id: 'album', icon: '📖', en: 'Find all 12 animal visitors', ar: 'اعثر على كل الحيوانات الـ 12', progress: d => [(d.visitors ?? []).length, VISITORS.length] }
+  { id: 'album', icon: '📖', en: 'Find all the animal visitors', ar: 'اعثر على كل الحيوانات الزائرة', progress: d => [(d.visitors ?? []).length, VISITORS.length] }
 ];
 
 export const isEarned = (id: string, d: SaveData = load()) => (d.trophies ?? []).includes(id);

@@ -3,7 +3,8 @@
 export const ITEMS = ['🌰', '🌱', '🌷', '🌻', '🌳', '🍎'];
 export const MAX_LEVEL = ITEMS.length - 1;
 
-export type Cell = number | null; // item level 0..MAX_LEVEL, or empty
+export type Cell = number | null;
+export type Wind = 'r' | 'l' | 'u' | 'd'; // item level 0..MAX_LEVEL, or empty
 
 export class Board {
   cells: Cell[];
@@ -142,6 +143,48 @@ export class Board {
       }
     }
     return { steps, trapped };
+  }
+
+  /**
+   * A gust of wind (World 6): every plant slides as far as it can in one direction, like 2048.
+   * Two equal plants that bump together merge (each plant merges at most once per gust).
+   * Rocks, weeds, hamsters and frozen plants stay put and stop the slide.
+   * Returns each slide [from, to] and the cells where a merge happened.
+   */
+  blow(dir: Wind): { slides: [number, number][]; merges: number[] } {
+    const n = this.size;
+    const slides: [number, number][] = [];
+    const merges: number[] = [];
+    const fixed = (i: number) => this.blocked.has(i) || this.frozen.has(i) || this.weeds.has(i) || this.critters.has(i);
+    for (let a = 0; a < n; a++) {
+      // the line, starting at the edge the wind blows towards
+      const line: number[] = [];
+      for (let b = 0; b < n; b++) {
+        const k = dir === 'r' || dir === 'd' ? n - 1 - b : b;
+        line.push(dir === 'r' || dir === 'l' ? this.index(k, a) : this.index(a, k));
+      }
+      let slot = 0;                 // next free place in the line
+      let last: number | null = null; // place of the last plant that can still merge
+      for (let k = 0; k < n; k++) {
+        const i = line[k];
+        if (fixed(i)) { slot = k + 1; last = null; continue; }
+        const v = this.cells[i];
+        if (v === null) continue;
+        if (last !== null && this.cells[line[last]] === v && v < MAX_LEVEL) {
+          this.cells[line[last]] = v + 1;
+          this.cells[i] = null;
+          slides.push([i, line[last]]);
+          merges.push(line[last]);
+          last = null;
+          continue;
+        }
+        const to = line[slot];
+        if (to !== i) { this.cells[to] = v; this.cells[i] = null; slides.push([i, to]); }
+        last = slot;
+        slot++;
+      }
+    }
+    return { slides, merges };
   }
 
   /** Thaw frozen plants next to (up/down/left/right of) a cell. Returns the thawed cells. */

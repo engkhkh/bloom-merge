@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 (7 Dec 2026) – World 6: Windy Hills
+- 10 new levels (51–60). Every few moves a gust of wind slides every plant as far as it can one way, like 2048; matching plants that bump together merge (points and stats count)
+- A banner above the board shows the next wind direction and how many moves are left; leaves blow across the board (not with Reduce motion)
+- Granny Salma has two new story pages, Windy Hills has its own airy tune
+- 🦋 Butterfly joins the Album (19 visitors) and a new 🌬️ Finish Windy Hills trophy (21 trophies)
+- 118 tests, including 5 for the wind and the bot check that all 60 levels are winnable
+
 ## 1.11.0 (7 Dec 2026) – Bigger text
 - New **Bigger text** setting: labels, tips, hints and buttons grow by up to 20% (big titles stay the same), for younger and older players
 - Daily Quests: long quest names shrink onto two lines so they never cover the reward

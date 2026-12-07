@@ -1,3 +1,5 @@
+import type { Wind } from './objects/MergeLogic';
+
 export interface Level {
   id: number;
   goalLevel: number;   // which item to grow (index in ITEMS)
@@ -9,6 +11,8 @@ export interface Level {
   weeds?: number[];     // cells starting with weeds
   weedEvery?: number;   // weeds spread after this many moves (default 4)
   critters?: number[];  // cells starting with a wandering hamster
+  windEvery?: number;   // a gust of wind blows after this many moves (World 6)
+  windDirs?: string;    // gust directions in turn: r, l, u, d (default 'rdlu')
 }
 
 export const LEVELS: Level[] = [
@@ -65,7 +69,24 @@ export const LEVELS: Level[] = [
   { id: 47, goalLevel: 4, goalCount: 2, moves: 42, startSeeds: 10, rocks: [6, 8], critters: [12, 22] },
   { id: 48, goalLevel: 5, goalCount: 1, moves: 42, startSeeds: 10, critters: [2, 10, 14, 22] },
   { id: 49, goalLevel: 4, goalCount: 3, moves: 60, startSeeds: 10, rocks: [12], critters: [0, 4, 20, 24, 7] },
-  { id: 50, goalLevel: 5, goalCount: 2, moves: 87, startSeeds: 10, rocks: [0, 4], critters: [12, 20, 24, 17] }
+  { id: 50, goalLevel: 5, goalCount: 2, moves: 87, startSeeds: 10, rocks: [0, 4], critters: [12, 20, 24, 17] },
+  // World 6: Windy Hills – every few moves a gust slides all plants one way; matching plants that bump together merge
+  { id: 51, goalLevel: 2, goalCount: 2, moves: 10, startSeeds: 8, windEvery: 4, windDirs: 'r' },
+  { id: 52, goalLevel: 3, goalCount: 1, moves: 12, startSeeds: 8, windEvery: 4, windDirs: 'rl' },
+  { id: 53, goalLevel: 3, goalCount: 2, moves: 28, startSeeds: 8, windEvery: 3, windDirs: 'rdlu' },
+  { id: 54, goalLevel: 4, goalCount: 1, moves: 16, startSeeds: 10, rocks: [12], windEvery: 3, windDirs: 'ud' },
+  { id: 55, goalLevel: 3, goalCount: 3, moves: 38, startSeeds: 8, rocks: [6, 8, 16, 18], windEvery: 4, windDirs: 'rdlu' },
+  { id: 56, goalLevel: 4, goalCount: 1, moves: 15, startSeeds: 10, windEvery: 2, windDirs: 'lr' },
+  { id: 57, goalLevel: 4, goalCount: 2, moves: 24, startSeeds: 10, rocks: [12], ice: [[0, 2], [24, 2]], windEvery: 3, windDirs: 'drul' },
+  { id: 58, goalLevel: 5, goalCount: 1, moves: 32, startSeeds: 10, windEvery: 3, windDirs: 'rdlu' },
+  { id: 59, goalLevel: 4, goalCount: 3, moves: 90, startSeeds: 10, rocks: [7, 17], windEvery: 4, windDirs: 'ud' },
+  { id: 60, goalLevel: 5, goalCount: 2, moves: 62, startSeeds: 10, rocks: [0, 4, 20, 24], windEvery: 2, windDirs: 'rdlu' }
 ];
 
 export const LEVELS_PER_WORLD = 10;
+
+/** Direction of the n-th gust (0-based) in a windy level */
+export function windDir(l: Level, n: number): Wind {
+  const dirs = (l.windDirs || 'rdlu') as string;
+  return dirs[n % dirs.length] as Wind;
+}

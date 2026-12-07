@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.12.0',
+    en: [
+      '🌬️ World 6: Windy Hills, 10 new levels',
+      '💨 Every few moves the wind slides all plants one way. Matching plants that bump together merge!',
+      '🦋 A new Album friend and a new trophy to find'
+    ],
+    ar: [
+      '🌬️ العالم 6: التلال العاصفة، 10 مراحل جديدة',
+      '💨 كل بضع حركات تدفع الرياح كل النباتات في اتجاه واحد. النباتات المتشابهة التي تتلامس تندمج!',
+      '🦋 صديق جديد في الألبوم وكأس جديدة'
+    ]
+  },
+  {
     version: '1.11.0',
     en: [
       '🔤 New in Settings: Bigger text for labels, tips and hints',

@@ -24,13 +24,13 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 
 **Features**
 • Simple drag-and-drop play that anyone can learn in seconds
-• 50 levels in 5 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard and Busy Burrow
+• 60 levels in 6 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow and Windy Hills
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 20 trophies to earn
+• 🏆 21 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
-• 📖 Garden Album: 18 animal friends to collect, who come to visit your garden
+• 📖 Garden Album: 19 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
 • ✏️ Level Editor: make your own puzzles, with rocks, weeds and ice, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
@@ -69,13 +69,13 @@ Plant your first seed today! 🌻
 
 **المميزات**
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 50 مرحلة في 5 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم
+• 60 مرحلة في 6 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 20 كأسًا لتجمعها
+• 🏆 21 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
-• 📖 ألبوم الحديقة: 18 حيوانًا لتجمعها وتزور حديقتك
+• 📖 ألبوم الحديقة: 19 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
 • ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد

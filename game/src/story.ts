@@ -60,6 +60,16 @@ export const STORY: Beat[] = [
   { id: 'w5-end', when: 'after', level: 50, emoji: '👵', pages: [
     { en: 'The hamsters have a cosy home now, and the garden is in full bloom. You really are a master gardener!',
       ar: 'أصبح للهامستر بيت دافئ، والحديقة مزهرة بالكامل. أنت حقًا بستاني ماهر!' },
+    { en: 'Feel that breeze? Up on the hills the wind is blowing my seedlings all over the place!',
+      ar: 'هل تشعر بالنسيم؟ فوق التلال تبعثر الرياح شتلاتي في كل مكان!' }
+  ] },
+  { id: 'w6-start', when: 'before', level: 51, emoji: '🌬️', pages: [
+    { en: 'Hold on to your hat! Every few moves a gust pushes all the plants one way. Watch the arrow and let the wind do some merging for you.',
+      ar: 'تمسك بقبعتك! كل بضع حركات تدفع الرياح كل النباتات في اتجاه واحد. راقب السهم ودع الرياح تدمج بعض النباتات لك.' }
+  ] },
+  { id: 'w6-end', when: 'after', level: 60, emoji: '👵', pages: [
+    { en: 'Apple trees on the windy hills! Now even the butterflies come to dance in the breeze.',
+      ar: 'أشجار تفاح على التلال العاصفة! حتى الفراشات جاءت لترقص مع النسيم.' },
     { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
       ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { LEVELS } from '../src/levels';
 import { VISITORS } from '../src/album';
 import { Board, MAX_LEVEL } from '../src/objects/MergeLogic';
+import { windDir } from '../src/levels';
 import { seededRandom } from '../src/daily';
 
 describe('Translations', async () => {
@@ -33,6 +34,7 @@ describe('Levels', () => {
   const neighbours = (i: number) => [[1, 0], [-1, 0], [0, 1], [0, -1]]
     .map(([dc, dr]) => [i % 5 + dc, Math.floor(i / 5) + dr]).filter(([c, r]) => c >= 0 && r >= 0 && c < 5 && r < 5).map(([c, r]) => r * 5 + c);
 
+  // exported for the level tuner
   function play(l: (typeof LEVELS)[number], seed: number): boolean {
     const rng = seededRandom(seed);
     const b = new Board(5, rng);
@@ -59,6 +61,7 @@ describe('Levels', () => {
       }
       if (b.weeds.size && (m + 1) % (l.weedEvery ?? 4) === 0) b.spreadWeeds();
       if (b.critters.size) b.moveCritters();
+      if (l.windEvery && (m + 1) % l.windEvery === 0) b.blow(windDir(l, (m + 1) / l.windEvery - 1));
       if (b.count(l.goalLevel) >= l.goalCount) return true;
       if (b.isStuck()) return false;
     }

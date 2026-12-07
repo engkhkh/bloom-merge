@@ -46,6 +46,10 @@ export const Sfx = {
     if (!sfxOn()) return;
     [1800, 2400, 1500].forEach((f, i) => tone(f, i * 0.04, 0.08, 'square', 0.04));
   },
+  whoosh() {
+    if (!sfxOn()) return;
+    [300, 420, 560, 420].forEach((f, i) => tone(f, i * 0.05, 0.18, 'sine', 0.05));
+  },
   win() {
     if (!sfxOn()) return;
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.35, 'triangle', 0.2));

@@ -41,7 +41,9 @@ export const VISITORS: Visitor[] = [
   { id: 'hamster', emoji: '🐹', name: { en: 'Hamster', ar: 'هامستر' }, hint: { en: 'Box in 5 hamsters', ar: 'حاصر 5 هامسترات' }, check: (_s, d) => (d.trophyStats?.trapped ?? 0) >= 5 },
   { id: 'panda', emoji: '🐼', name: { en: 'Panda', ar: 'باندا' }, hint: { en: 'Score 10,000 in Zen', ar: '10000 نقطة في الهادئ' }, check: (_s, d) => (d.zenBest ?? 0) >= 10000 },
   { id: 'hen', emoji: '🐔', name: { en: 'Hen', ar: 'دجاجة' }, hint: { en: 'Earn 10 trophies', ar: 'اربح 10 كؤوس' }, check: (_s, d) => (d.trophies ?? []).length >= 10 },
-  { id: 'koala', emoji: '🐨', name: { en: 'Koala', ar: 'كوالا' }, hint: { en: 'Share a result', ar: 'شارك نتيجة' }, check: (_s, d) => (d.trophyStats?.shared ?? 0) >= 1 }
+  { id: 'koala', emoji: '🐨', name: { en: 'Koala', ar: 'كوالا' }, hint: { en: 'Share a result', ar: 'شارك نتيجة' }, check: (_s, d) => (d.trophyStats?.shared ?? 0) >= 1 },
+  // Added in 1.12
+  { id: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', ar: 'فراشة' }, hint: { en: 'Finish Windy Hills', ar: 'أنهِ التلال العاصفة' }, check: (_s, d) => worldDone(d, 51, 60) }
 ];
 
 export function stats(d: SaveData = load()): Stats {

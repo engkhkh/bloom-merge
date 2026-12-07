@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { Board, ITEMS } from '../objects/MergeLogic';
-import { LEVELS, Level } from '../levels';
+import { Board, ITEMS, Wind } from '../objects/MergeLogic';
+import { LEVELS, Level, windDir } from '../levels';
 import { load, save } from '../save';
 import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
 import { Sfx, buzz, setMusicTheme } from '../audio';
@@ -15,6 +15,8 @@ import { track, drops, addDrops, Quest } from '../quests';
 import { beatFor, seen, markSeen, Beat } from '../story';
 import { checkTrophies, recordCombo, bumpTrophyStat } from '../trophies';
 import { shareText, dailyText, zenText } from '../share';
+
+const ARROWS: Record<Wind, string> = { r: '➡️', l: '⬅️', u: '⬆️', d: '⬇️' };
 
 const HEARTS = ['❤️', '💙', '💛', '💚'];
 const P_COLORS = ['#d63b3b', '#2f6fd6', '#c99700', '#2f9a3a'];
@@ -44,6 +46,8 @@ export class GameScene extends Phaser.Scene {
   private waterArmed = false;
   private streak = 0;
   private movesMade = 0;
+  private windText?: Phaser.GameObjects.Text;   // World 6: which way the next gust blows, and when
+  private gusting = false;
   private weedSprites = new Map<number, Phaser.GameObjects.Text>();
   private critterSprites = new Map<number, Phaser.GameObjects.Text>();
   private goalText!: Phaser.GameObjects.Text;
@@ -148,6 +152,11 @@ export class GameScene extends Phaser.Scene {
     this.critterSprites = new Map();
     this.board.critters = new Set(this.level.critters ?? []);
     this.board.critters.forEach(i => this.drawCritter(i));
+    // Wind (World 6 levels): show which way the next gust blows
+    this.gusting = false;
+    this.windText = this.level.windEvery
+      ? this.add.text(w / 2, 248, '', ts(20, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 5 })).setOrigin(0.5).setDepth(5)
+      : undefined;
     // Frozen plants (World 3 levels)
     for (const [cell, lvl] of this.level.ice ?? []) { this.board.cells[cell] = lvl; this.board.frozen.add(cell); }
 
@@ -183,8 +192,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || [11, 21, 31, 41].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || [11, 21, 31, 41, 51].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -285,7 +294,7 @@ export class GameScene extends Phaser.Scene {
     const from = obj.getData('cell') as number;
     const to = this.cellAt(x, y);
     const before = this.snapshot();
-    const result = this.finished || to < 0 ? 'invalid' : this.board.move(from, to);
+    const result = this.finished || this.gusting || to < 0 ? 'invalid' : this.board.move(from, to);
     if (result !== 'invalid') { this.history.push(before); if (this.history.length > 10) this.history.shift(); }
 
     if (result === 'invalid') {
@@ -353,6 +362,9 @@ export class GameScene extends Phaser.Scene {
     // Zen Garden gets busier over time: extra seeds become more likely
     const extra = this.zen ? Math.min(0.85, 0.35 + this.movesMade / 200) : 0.5;
     if ((result === 'merge' || result === 'harvest') && this.rng() < extra) this.spawnTile();
+    // Wind (World 6): every few moves a gust slides all plants one way
+    const every = this.level.windEvery;
+    if (every && this.movesMade % every === 0) this.gust(windDir(this.level, this.movesMade / every - 1));
     this.updateHud();
     this.checkEnd();
   }
@@ -400,6 +412,12 @@ export class GameScene extends Phaser.Scene {
     if (this.undoBtn) {
       const n = this.undosLeft === Infinity ? '∞' : String(this.undosLeft);
       this.undoBtn.setText(`↶ ${n}`).setAlpha(this.history.length && this.undosLeft > 0 ? 1 : 0.45);
+    }
+    if (this.windText && this.level.windEvery) {
+      const every = this.level.windEvery;
+      const left = every - (this.movesMade % every);
+      this.windText.setText(s.windIn(ARROWS[windDir(this.level, Math.floor(this.movesMade / every))], left));
+      this.windText.setColor(left === 1 ? '#ffe066' : '#ffffff');
     }
     const moves = s.moves(this.kidMode || this.zen ? '∞' : String(this.movesLeft));
     this.hud.setText(`${moves}      ${s.score(this.score)}`);
@@ -556,6 +574,56 @@ export class GameScene extends Phaser.Scene {
     }
     Sfx.crack();
     this.time.delayedCall(120, () => this.makeTile(i));
+  }
+
+  /** A gust of wind: plants slide (and bump-merge) on the board at once; the tiles glide after */
+  private gust(dir: Wind) {
+    const { slides, merges } = this.board.blow(dir);
+    Sfx.whoosh();
+    this.sweep(dir);
+    if (!slides.length) return;
+    this.gusting = true;
+    this.stopHint();
+    const moving: Tile[] = [];
+    for (const [from, to] of slides) {
+      const tile = this.tiles[from];
+      this.tiles[from] = null;
+      if (!tile) continue;
+      tile.disableInteractive();
+      moving.push(tile);
+      const p = this.cellPos(to);
+      this.tweens.add({ targets: tile, x: p.x, y: p.y, duration: 200, ease: 'Quad.Out' });
+    }
+    for (const at of merges) {
+      const lvl = this.board.cells[at]!;
+      const pts = 10 * (lvl + 1) * (lvl + 1);
+      this.score += pts;
+      this.toast(recordMerge(lvl));
+    }
+    this.time.delayedCall(220, () => {
+      moving.forEach(m => m.destroy());
+      for (const to of new Set(slides.map(sl => sl[1]))) this.makeTile(to);
+      merges.forEach(at => { this.burst(at, this.board.cells[at] ?? 0); this.floatText(at, `🌬️ +${10 * ((this.board.cells[at] ?? 0) + 1) ** 2}`); });
+      if (merges.length) Sfx.merge(this.board.cells[merges[0]] ?? 0);
+      this.gusting = false;
+    });
+  }
+
+  /** Leaves blowing across the board */
+  private sweep(dir: Wind) {
+    if (!motionOK()) return;
+    const w = this.scale.width;
+    const top = this.cellPos(0).y, bottom = this.cellPos(SIZE * SIZE - 1).y;
+    const horiz = dir === 'r' || dir === 'l';
+    const sign = dir === 'r' || dir === 'd' ? 1 : -1;
+    for (let k = 0; k < 7; k++) {
+      const along = horiz ? top + ((bottom - top) * k) / 6 : 30 + ((w - 60) * k) / 6;
+      const start = horiz ? (sign > 0 ? -30 : w + 30) : (sign > 0 ? top - 80 : bottom + 80);
+      const end = horiz ? (sign > 0 ? w + 30 : -30) : (sign > 0 ? bottom + 80 : top - 80);
+      const leaf = this.add.text(horiz ? start : along, horiz ? along : start, k % 2 ? '🍃' : '💨', { fontSize: '30px' })
+        .setOrigin(0.5).setDepth(14).setAlpha(0.9);
+      this.tweens.add({ targets: leaf, [horiz ? 'x' : 'y']: end, angle: 360 * sign, delay: k * 25, duration: 420, ease: 'Sine.In', onComplete: () => leaf.destroy() });
+    }
   }
 
   private snapshot(): Snapshot {
