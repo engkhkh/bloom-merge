@@ -32,25 +32,26 @@ export class AlbumScene extends Phaser.Scene {
     this.add.text(w / 2, 138, s.albumCount(have.size, VISITORS.length), ts(22, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5);
 
     // 3 columns x 4 rows of cards
-    const cw = 156, ch = 150, gap = 12;
-    const x0 = (w - (3 * cw + 2 * gap)) / 2;
+    // 4 columns × 5 rows (18 visitors)
+    const cols = 4, cw = 118, ch = 122, gap = 8;
+    const x0 = (w - (cols * cw + (cols - 1) * gap)) / 2;
     VISITORS.forEach((v, i) => {
-      const col = isRTL() ? 2 - (i % 3) : i % 3;
-      const row = Math.floor(i / 3);
+      const col = isRTL() ? cols - 1 - (i % cols) : i % cols;
+      const row = Math.floor(i / cols);
       const x = x0 + col * (cw + gap);
-      const y = 180 + row * (ch + gap);
+      const y = 172 + row * (ch + gap);
       const found = have.has(v.id);
 
       const g = this.add.graphics();
-      g.fillStyle(0x000000, 0.15); g.fillRoundedRect(x, y + 5, cw, ch, 22);
-      g.fillStyle(found ? 0xfff7d6 : 0xdfe8da, 1); g.fillRoundedRect(x, y, cw, ch, 22);
-      g.lineStyle(4, found ? 0xe0a526 : 0xa7b8a2, 1); g.strokeRoundedRect(x, y, cw, ch, 22);
+      g.fillStyle(0x000000, 0.15); g.fillRoundedRect(x, y + 5, cw, ch, 18);
+      g.fillStyle(found ? 0xfff7d6 : 0xdfe8da, 1); g.fillRoundedRect(x, y, cw, ch, 18);
+      g.lineStyle(4, found ? 0xe0a526 : 0xa7b8a2, 1); g.strokeRoundedRect(x, y, cw, ch, 18);
 
-      const em = this.add.text(x + cw / 2, y + 52, found ? v.emoji : '❔', { fontSize: '56px' }).setOrigin(0.5);
+      const em = this.add.text(x + cw / 2, y + 42, found ? v.emoji : '❔', { fontSize: '44px' }).setOrigin(0.5);
       if (!found) em.setAlpha(0.45);
-      else this.tweens.add({ targets: em, y: y + 46, duration: 900 + i * 60, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      else this.tweens.add({ targets: em, y: y + 37, duration: 900 + i * 60, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
 
-      this.add.text(x + cw / 2, y + 104, found ? v.name[L] : v.hint[L], ts(found ? 22 : 17, found ? '#2f5d2a' : '#5f6f5b', {
+      this.add.text(x + cw / 2, y + 92, found ? v.name[L] : v.hint[L], ts(found ? 18 : 14, found ? '#2f5d2a' : '#5f6f5b', {
         fontStyle: found ? 'bold' : 'normal', align: 'center', wordWrap: { width: cw - 16 }
       })).setOrigin(0.5);
     });

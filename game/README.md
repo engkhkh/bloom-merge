@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.10
+- 6 new Album visitors. `Visitor.check(stats, save)` can now use the whole save (worlds finished, Zen best, trophies, `trophyStats.trapped` / `shared`); `checkVisitors()` re-checks after games, shares and trapping.
+
 ### Added in version 1.9
 - **Music themes** (`src/music.ts`): `THEMES` holds each tune's notes, bass, tempo and voice; `themeFor()` picks one by world, Zen or season (Ramadan/Eid = Hijaz). `setMusicTheme()` in `audio.ts` switches without restarting.
 

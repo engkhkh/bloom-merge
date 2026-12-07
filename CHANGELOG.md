@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.10.0 (7 Dec 2026) – 6 new animal friends
+- The Garden Album grows from 12 to **18** visitors:
+  - 🐧 Penguin: finish Frozen Pond
+  - 🐑 Sheep: finish Weedy Orchard
+  - 🐹 Hamster: box in 5 hamsters
+  - 🐼 Panda: 10,000 in Zen
+  - 🐔 Hen: 10 trophies
+  - 🐨 Koala: share a result
+- They visit My Garden too, and the Album now uses a 4-column layout
+- 102 tests
+
 ## 1.9.0 (7 Dec 2026) – Music for every world
 - Each world has its own tune: bright Meadow, steady Rocky Garden, music-box Frozen Pond, folky Orchard, playful Burrow
 - Calm tune for Zen Garden; the menu keeps the original melody

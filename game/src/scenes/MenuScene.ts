@@ -8,7 +8,7 @@ import { drawBackground, button, ts, trophyToast } from '../art';
 import { startMusic, setMusicTheme } from '../audio';
 import { themeFor } from '../music';
 import { t, toggleLang, isRTL, lang } from '../i18n';
-import { unlockedIds } from '../album';
+import { unlockedIds, checkVisitors } from '../album';
 import { season, cyclePreview, SEASON_ICON } from '../season';
 import { motionOK } from '../settings';
 import { unclaimedCount } from '../quests';
@@ -44,6 +44,7 @@ export class MenuScene extends Phaser.Scene {
 
     // Trophies (under the season badge); also catches trophies already earned by past progress
     const got = checkTrophies();
+    checkVisitors(); // e.g. the Hen after 10 trophies
     const earned = (load().trophies ?? []).length;
     const tb = this.add.text(w - 16, 50, `🏆 ${earned}/${TROPHIES.length}`, ts(20, '#ffffff', {
       stroke: '#2f5d2a', strokeThickness: 5, rtl: false

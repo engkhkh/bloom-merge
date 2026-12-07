@@ -30,7 +30,7 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
-• 📖 Garden Album: 12 animal friends to collect, who come to visit your garden
+• 📖 Garden Album: 18 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
 • ✏️ Level Editor: make your own puzzles, with rocks, weeds and ice, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
@@ -75,7 +75,7 @@ Plant your first seed today! 🌻
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
-• 📖 ألبوم الحديقة: 12 حيوانًا لتجمعها وتزور حديقتك
+• 📖 ألبوم الحديقة: 18 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
 • ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد

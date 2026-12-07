@@ -54,7 +54,7 @@ export function checkTrophies(): Trophy[] {
 }
 
 /** Update the extra counters trophies need */
-export function bumpTrophyStat(key: 'harvests' | 'quests' | 'trapped', n = 1) {
+export function bumpTrophyStat(key: 'harvests' | 'quests' | 'trapped' | 'shared', n = 1) {
   const d = load();
   d.trophyStats = { ...(d.trophyStats ?? {}), [key]: ((d.trophyStats ?? {})[key] ?? 0) + n };
   save(d);

@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.10.0',
+    en: [
+      '📖 6 new animal friends in the Album: Penguin, Sheep, Hamster, Panda, Hen and Koala',
+      '🏡 They come to visit My Garden too',
+      '🎵 Music for every world (from 1.9)'
+    ],
+    ar: [
+      '📖 6 حيوانات جديدة في الألبوم: بطريق، خروف، هامستر، باندا، دجاجة وكوالا',
+      '🏡 وتزور حديقتك أيضًا',
+      '🎵 موسيقى لكل عالم (من الإصدار 1.9)'
+    ]
+  },
+  {
     version: '1.9.0',
     en: [
       '🎵 Every world has its own music now',

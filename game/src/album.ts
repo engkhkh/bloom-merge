@@ -1,5 +1,10 @@
 // Garden Album: animals that visit your garden as you play.
 import { load, save, SaveData } from './save';
+import { LEVELS } from './levels';
+
+/** Every level from..to has been won */
+const worldDone = (d: SaveData, from: number, to: number) =>
+  LEVELS.filter(l => l.id >= from && l.id <= to).every(l => (d.stars?.[l.id] ?? 0) > 0);
 
 export interface Stats {
   merges: number;
@@ -14,7 +19,7 @@ export interface Visitor {
   emoji: string;
   name: { en: string; ar: string };
   hint: { en: string; ar: string };
-  check: (s: Stats) => boolean;
+  check: (s: Stats, d: SaveData) => boolean;
 }
 
 export const VISITORS: Visitor[] = [
@@ -29,7 +34,14 @@ export const VISITORS: Visitor[] = [
   { id: 'turtle', emoji: '🐢', name: { en: 'Turtle', ar: 'سلحفاة' }, hint: { en: 'Grow 5 Trees', ar: 'ازرع 5 أشجار' }, check: s => s.grown[4] >= 5 },
   { id: 'chick', emoji: '🐤', name: { en: 'Chick', ar: 'كتكوت' }, hint: { en: 'Win a Daily Challenge', ar: 'افز بتحدي اليوم' }, check: s => s.dailyWins >= 1 },
   { id: 'cat', emoji: '🐱', name: { en: 'Cat', ar: 'قطة' }, hint: { en: '3-day Daily streak', ar: '3 أيام متتالية' }, check: s => s.bestStreak >= 3 },
-  { id: 'dog', emoji: '🐶', name: { en: 'Dog', ar: 'كلب' }, hint: { en: 'Play Family Garden', ar: 'العب حديقة العائلة' }, check: s => s.familyGames >= 1 }
+  { id: 'dog', emoji: '🐶', name: { en: 'Dog', ar: 'كلب' }, hint: { en: 'Play Family Garden', ar: 'العب حديقة العائلة' }, check: s => s.familyGames >= 1 },
+  // Added in 1.10 for the newer worlds and features
+  { id: 'penguin', emoji: '🐧', name: { en: 'Penguin', ar: 'بطريق' }, hint: { en: 'Finish Frozen Pond', ar: 'أنهِ البركة المتجمدة' }, check: (_s, d) => worldDone(d, 21, 30) },
+  { id: 'sheep', emoji: '🐑', name: { en: 'Sheep', ar: 'خروف' }, hint: { en: 'Finish Weedy Orchard', ar: 'أنهِ البستان العشبي' }, check: (_s, d) => worldDone(d, 31, 40) },
+  { id: 'hamster', emoji: '🐹', name: { en: 'Hamster', ar: 'هامستر' }, hint: { en: 'Box in 5 hamsters', ar: 'حاصر 5 هامسترات' }, check: (_s, d) => (d.trophyStats?.trapped ?? 0) >= 5 },
+  { id: 'panda', emoji: '🐼', name: { en: 'Panda', ar: 'باندا' }, hint: { en: 'Score 10,000 in Zen', ar: '10000 نقطة في الهادئ' }, check: (_s, d) => (d.zenBest ?? 0) >= 10000 },
+  { id: 'hen', emoji: '🐔', name: { en: 'Hen', ar: 'دجاجة' }, hint: { en: 'Earn 10 trophies', ar: 'اربح 10 كؤوس' }, check: (_s, d) => (d.trophies ?? []).length >= 10 },
+  { id: 'koala', emoji: '🐨', name: { en: 'Koala', ar: 'كوالا' }, hint: { en: 'Share a result', ar: 'شارك نتيجة' }, check: (_s, d) => (d.trophyStats?.shared ?? 0) >= 1 }
 ];
 
 export function stats(d: SaveData = load()): Stats {
@@ -53,10 +65,13 @@ export function updateStats(change: (s: Stats) => void): Visitor[] {
   change(s);
   d.stats = s;
   const have = new Set(unlockedIds(d));
-  const fresh = VISITORS.filter(v => !have.has(v.id) && v.check(s));
+  const fresh = VISITORS.filter(v => !have.has(v.id) && v.check(s, d));
   d.visitors = [...have, ...fresh.map(v => v.id)];
   save(d);
   return fresh;
 }
 
 export const recordMerge = (level: number) => updateStats(s => { s.merges++; s.grown[level]++; });
+
+/** Re-check visitors without changing stats (after trophies, Zen, shares, trapping) */
+export const checkVisitors = () => updateStats(() => {});

@@ -9,7 +9,7 @@ import { season } from '../season';
 import { motionOK } from '../settings';
 import { t, isRTL, lang } from '../i18n';
 import { dailyLevel, dailySeed, seededRandom, recordDaily, dailyStatus, dailyAlbum, todayKey } from '../daily';
-import { recordMerge, updateStats, Visitor } from '../album';
+import { recordMerge, updateStats, checkVisitors, Visitor } from '../album';
 import { Custom, toLevel } from '../custom';
 import { track, drops, addDrops, Quest } from '../quests';
 import { beatFor, seen, markSeen, Beat } from '../story';
@@ -446,7 +446,7 @@ export class GameScene extends Phaser.Scene {
       Sfx.lose();
     }
     if (this.daily) { newBest = recordDaily(this.score, won); this.toast(dailyAlbum(won)); }
-    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
+    this.time.delayedCall(900, () => { trophyToast(this, checkTrophies()); this.toast(checkVisitors()); });
 
     // Chapter ending story (levels 10, 20, 30), then the result card
     const story = won && !this.daily && !this.custom ? beatFor('after', this.level.id) : undefined;
@@ -516,7 +516,7 @@ export class GameScene extends Phaser.Scene {
 
   private finishFamily() {
     this.finished = true;
-    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
+    this.time.delayedCall(900, () => { trophyToast(this, checkTrophies()); this.toast(checkVisitors()); });
     const s = t();
     const w = this.scale.width;
     const h = this.scale.height;
@@ -671,7 +671,7 @@ export class GameScene extends Phaser.Scene {
   /** Zen Garden is over when the board is full and nothing can merge */
   private finishZen() {
     this.finished = true;
-    this.time.delayedCall(900, () => trophyToast(this, checkTrophies()));
+    this.time.delayedCall(900, () => { trophyToast(this, checkTrophies()); this.toast(checkVisitors()); });
     const s = t();
     const w = this.scale.width, h = this.scale.height;
     const d = load();
@@ -727,6 +727,7 @@ export class GameScene extends Phaser.Scene {
       this.score += 100;
       this.floatText(h, t().trappedMsg);
       bumpTrophyStat('trapped');
+      this.toast(checkVisitors());
       Sfx.merge(1);
     }
     moved.forEach((c, i) => this.critterSprites.set(i, c));
@@ -740,6 +741,8 @@ export class GameScene extends Phaser.Scene {
     const b = button(this, x, y, s.share, async () => {
       const r = await shareText(text);
       if (r === 'failed') return;
+      bumpTrophyStat('shared');
+      this.toast(checkVisitors());
       b.text.setText(r === 'shared' ? s.shared : s.copied);
       this.time.delayedCall(2000, () => b.text.active && b.text.setText(s.share));
     }, 170, 0x2f8fd6);

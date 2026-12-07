@@ -28,7 +28,7 @@ export interface SaveData {
   zenBest?: number;                     // Zen Garden high score
   trophies?: string[];                  // earned trophy ids
   seenVersion?: string;                 // last "What's new" shown
-  trophyStats?: { harvests?: number; quests?: number; bestCombo?: number; trapped?: number };
+  trophyStats?: { harvests?: number; quests?: number; bestCombo?: number; trapped?: number; shared?: number };
 }
 
 export function load(): SaveData {
