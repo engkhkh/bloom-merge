@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0 (7 Dec 2026) – Music for every world
+- Each world has its own tune: bright Meadow, steady Rocky Garden, music-box Frozen Pond, folky Orchard, playful Burrow
+- Calm tune for Zen Garden; the menu keeps the original melody
+- 🌙 During Ramadan and Eid a special tune in the **Hijaz scale** (the familiar sound of Arabic music) plays everywhere
+- Tunes switch smoothly when you move between screens
+- 100 tests
+
 ## 1.8.1 (7 Dec 2026)
 - Fix: long tips (rocks, ice, weeds, hamsters, Zen), banners and the tutorial bubble now wrap onto two lines instead of running off narrow screens
 - Bug-fix versions no longer trigger the "What's new" card

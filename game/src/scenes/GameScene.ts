@@ -3,7 +3,9 @@ import { Board, ITEMS } from '../objects/MergeLogic';
 import { LEVELS, Level } from '../levels';
 import { load, save } from '../save';
 import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
-import { Sfx, buzz } from '../audio';
+import { Sfx, buzz, setMusicTheme } from '../audio';
+import { themeFor } from '../music';
+import { season } from '../season';
 import { motionOK } from '../settings';
 import { t, isRTL, lang } from '../i18n';
 import { dailyLevel, dailySeed, seededRandom, recordDaily, dailyStatus, dailyAlbum, todayKey } from '../daily';
@@ -87,6 +89,7 @@ export class GameScene extends Phaser.Scene {
   create() {
     const w = this.scale.width;
     drawBackground(this);
+    setMusicTheme(themeFor({ levelId: this.custom || this.daily || this.family ? 1 : this.level.id, zen: this.zen, season: season() }));
     this.board = new Board(SIZE, this.rng);
     this.board.harvest = this.zen;
     const boardPx = SIZE * CELL + (SIZE - 1) * GAP;

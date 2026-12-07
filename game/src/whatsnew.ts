@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.9.0',
+    en: [
+      '🎵 Every world has its own music now',
+      '🌙 A special Arabic-style tune for Ramadan and Eid',
+      '🧘 Calm music for Zen Garden'
+    ],
+    ar: [
+      '🎵 لكل عالم موسيقاه الخاصة الآن',
+      '🌙 لحن عربي خاص لرمضان والعيد',
+      '🧘 موسيقى هادئة للحديقة الهادئة'
+    ]
+  },
+  {
     version: '1.8.0',
     en: [
       '🐹 World 5: Busy Burrow. Box in the hamsters!',

@@ -1,5 +1,6 @@
 // All sounds are made in code with the Web Audio API, so there are no sound files to download.
 import { load, save } from './save';
+import { THEMES, Theme, ThemeId } from './music';
 
 let ctx: AudioContext | null = null;
 let musicGain: GainNode | null = null;
@@ -55,9 +56,19 @@ export const Sfx = {
   }
 };
 
-// Gentle looping garden music (pentatonic, never sounds "wrong")
-const NOTES = [523, 587, 659, 784, 880, 784, 659, 587];
-const BASS = [131, 131, 165, 147];
+// Looping music: the tune depends on the world / mode (see music.ts). Switching themes keeps the rhythm going.
+let theme: Theme = THEMES.menu;
+let themeId: ThemeId = 'menu';
+let step = 0;
+
+function scheduleNext() {
+  if (!musicGain) return;
+  const n = theme.melody[(step * theme.pattern) % theme.melody.length];
+  if (step % 2 === 0) tone(n, 0, theme.stepMs / 700, theme.wave, theme.wave === 'square' ? 0.025 : 0.06, musicGain);
+  if (step % 4 === 0) tone(theme.bass[(step / 4) % theme.bass.length], 0, (theme.stepMs * 4) / 1000, 'triangle', 0.07, musicGain);
+  step++;
+  musicTimer = window.setTimeout(scheduleNext, theme.stepMs);
+}
 
 export function startMusic() {
   if (load().music === false || musicTimer !== null) return;
@@ -65,20 +76,20 @@ export function startMusic() {
   musicGain = a.createGain();
   musicGain.gain.value = 0.5;
   musicGain.connect(a.destination);
-  let step = 0;
-  const play = () => {
-    if (!musicGain) return;
-    const n = NOTES[(step * 3) % NOTES.length];
-    if (step % 2 === 0) tone(n, 0, 0.6, 'sine', 0.06, musicGain);
-    if (step % 4 === 0) tone(BASS[(step / 4) % BASS.length], 0, 1.6, 'triangle', 0.07, musicGain);
-    step++;
-  };
-  play();
-  musicTimer = window.setInterval(play, 420);
+  step = 0;
+  scheduleNext();
+}
+
+/** Change the tune (e.g. entering a world). Takes effect on the next note. */
+export function setMusicTheme(id: ThemeId) {
+  if (id === themeId) return;
+  themeId = id;
+  theme = THEMES[id];
+  step = 0;
 }
 
 export function stopMusic() {
-  if (musicTimer !== null) clearInterval(musicTimer);
+  if (musicTimer !== null) clearTimeout(musicTimer);
   musicTimer = null;
   musicGain?.disconnect();
   musicGain = null;

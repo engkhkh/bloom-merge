@@ -5,7 +5,8 @@ let menuPage: number | null = null; // which world page the menu shows
 import { ITEMS } from '../objects/MergeLogic';
 import { load, save } from '../save';
 import { drawBackground, button, ts, trophyToast } from '../art';
-import { startMusic } from '../audio';
+import { startMusic, setMusicTheme } from '../audio';
+import { themeFor } from '../music';
 import { t, toggleLang, isRTL, lang } from '../i18n';
 import { unlockedIds } from '../album';
 import { season, cyclePreview, SEASON_ICON } from '../season';
@@ -27,6 +28,7 @@ export class MenuScene extends Phaser.Scene {
     const s = t();
     const w = this.scale.width;
     drawBackground(this);
+    setMusicTheme(themeFor({ season: season() }));
 
     // Language switch (top corner)
     const lang = this.add.text(20, 16, `🌐 ${s.lang}`, ts(22, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 5, rtl: false }))

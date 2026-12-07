@@ -84,6 +84,9 @@ It then opens full-screen like a normal app and works offline.
 - **Vibration** on merges (stronger for big plants). It follows the Sound setting.
 - **Music pauses** when the phone locks or you switch apps, and resumes when you come back
 
+### Added in version 1.9
+- **Music themes** (`src/music.ts`): `THEMES` holds each tune's notes, bass, tempo and voice; `themeFor()` picks one by world, Zen or season (Ramadan/Eid = Hijaz). `setMusicTheme()` in `audio.ts` switches without restarting.
+
 ### Added in version 1.8
 - **What's new** (`src/whatsnew.ts`): add an entry at the top of `NEWS` for every new version. A test fails if it doesn't match `package.json`.
 - World star totals on the menu; Arabic Android app name in `android/app/src/main/res/values-ar/strings.xml`
