@@ -100,6 +100,7 @@ It then opens full-screen like a normal app and works offline.
 ### Added in version 1.6
 - **World 5: Busy Burrow** (levels 41–50). `critters` in `levels.ts` places hamsters. After each move `Board.moveCritters()` hops each one to a random free neighbour; a hamster with no free neighbour is trapped and turns into a sprout (+100). Undo restores hamsters.
 - **World 6: Windy Hills** (levels 51–60, v1.12). `windEvery` and `windDirs` in `levels.ts` set how often a gust blows and which way (`r`, `l`, `u`, `d` in turn; `windDir()` picks the next one). `Board.blow(dir)` slides every plant as far as it can, like 2048: equal plants that bump together merge once per gust; rocks, ice, weeds and hamsters stop the slide. The gust comes after the new seed appears, and a banner above the board shows the next direction and how many moves are left. Undo restores the board. Butterfly visitor and a Windy Hills trophy.
+  - The **Level Editor** has a Wind row (Off, or a gust every 2–6 moves); tap the arrows under it to cycle the directions (`WIND_PATTERNS` in `custom.ts`). Share codes add `-W<every><dirs>` at the end, e.g. `BM-3-2-40-8-4821-W3RL`; codes without it still work (v1.13).
 
 ### Added in version 1.5
 - **🧱 Editor obstacles:** an optional 25-character map in the share code (`.` empty, `R` rock, `W` weed, `I` frozen sprout), e.g. `BM-3-2-40-8-9613-R...R.I.....W.....I.R...W`. `toLevel()` turns it into `rocks` / `weeds` / `ice`.

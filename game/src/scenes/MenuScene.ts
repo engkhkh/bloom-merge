@@ -169,9 +169,13 @@ export class MenuScene extends Phaser.Scene {
     card.lineStyle(6, 0xe0a526, 1); card.strokeRoundedRect(30, 200, w - 60, 470, 28);
     objs.push(card);
     objs.push(this.add.text(w / 2, 250, s.whatsNew(news.version), ts(30, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(62));
-    items.forEach((line, i) => {
-      objs.push(this.add.text(isRTL() ? w - 60 : 60, 300 + i * 66, line, ts(20, '#5a3b22', { wordWrap: { width: w - 120 } }))
-        .setOrigin(isRTL() ? 1 : 0, 0).setDepth(62));
+    // Stack the items by their real height, so long or bigger-text lines never overlap
+    let y = 300;
+    items.forEach(line => {
+      const item = this.add.text(isRTL() ? w - 60 : 60, y, line, ts(20, '#5a3b22', { wordWrap: { width: w - 120 } }))
+        .setOrigin(isRTL() ? 1 : 0, 0).setDepth(62);
+      objs.push(item);
+      y += Math.max(66, item.height + 14);
     });
     const ok = button(this, w / 2, 620, s.letsPlay, () => { markNewsSeen(); objs.forEach(o => o.destroy()); }, 260, 0xe0762b);
     ok.container.setDepth(62);

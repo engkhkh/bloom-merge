@@ -93,15 +93,15 @@ Plant your first seed today! 🌻
 ## Screenshots (in the `screenshots` folder, 1080×1920, v1.8)
 | File | Shows |
 |---|---|
-| `01-menu-en.png` | Menu: World 5 with star total, Daily streak, trophies |
-| `02-game-en.png` | Level 44: hamsters (World 5) |
+| `01-menu-en.png` | Menu: World 6 Windy Hills with star total, Daily streak, trophies |
+| `02-wind-en.png` | Level 55 just after a gust of wind (World 6) |
 | `03-ice-en.png` | Level 24: frozen plants (winter garden) |
 | `04-garden-en.png` | My Garden with animals |
-| `05-trophies-en.png` | Trophies |
-| `06-story-en.png` | Granny Salma's hamster chapter |
-| `07-menu-ar.png` | Arabic menu, Ramadan garden |
-| `08-weeds-ar.png` | Arabic level 33: weeds (World 4) |
-| `feature-graphic.png` | Google Play feature graphic (1024×500, "50 levels") |
+| `05-trophies-en.png` | Trophies (21) |
+| `06-story-en.png` | Granny Salma's Windy Hills chapter |
+| `07-menu-ar.png` | Arabic menu, Ramadan garden, World 6 |
+| `08-editor-en.png` | Level Editor with wind and a share code |
+| `feature-graphic.png` | Google Play feature graphic (1024×500, "60 levels", v1.13) |
 | `icon-512.png` | Store icon (512×512) |
 
 ## Links for the store forms
@@ -111,7 +111,7 @@ Plant your first seed today! 🌻
 
 ## Before you publish
 - [x] Privacy policy online (English + Arabic)
-- [x] Screenshots and feature graphic for v1.0
+- [x] Screenshots and feature graphic (updated for v1.13: 1080×1920, 8 phone screenshots, Google Play's limit)
 - [ ] Google Play: create the signing key and add the 4 GitHub secrets (see `game/README.md`), then upload `bloom-merge-play.aab`
 - [ ] Google Play: fill in the "Target audience and content" form (includes children → Families policy). Data safety form: "No data collected".
 - [ ] Apple: needs a Mac with Xcode; set the age rating to 4+

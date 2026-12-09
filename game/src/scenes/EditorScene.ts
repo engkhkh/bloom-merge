@@ -2,7 +2,9 @@ import Phaser from 'phaser';
 import { drawBackground, button, ts } from '../art';
 import { t, isRTL } from '../i18n';
 import { ITEMS } from '../objects/MergeLogic';
-import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES } from '../custom';
+import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES, WIND_PATTERNS, WIND_EVERY } from '../custom';
+
+const ARROWS: Record<string, string> = { r: '➡️', l: '⬅️', u: '⬆️', d: '⬇️' };
 import { drawRock, drawIce } from '../art';
 import { startMusic, Sfx } from '../audio';
 
@@ -33,7 +35,7 @@ export class EditorScene extends Phaser.Scene {
     this.add.text(w / 2, 82, s.editorTitle, ts(44, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 9 })).setOrigin(0.5);
 
     const panel = this.add.graphics();
-    panel.fillStyle(0xffffff, 0.9); panel.fillRoundedRect(30, 130, w - 60, 420, 26);
+    panel.fillStyle(0xffffff, 0.9); panel.fillRoundedRect(30, 130, w - 60, 420, 26);  // 5 setting rows + difficulty
 
     // One row per setting: label, minus, value, plus
     const rows: { label: string; key: keyof typeof LIMITS; step: number; show: () => string }[] = [
@@ -43,7 +45,7 @@ export class EditorScene extends Phaser.Scene {
       { label: s.edSeeds, key: 'startSeeds', step: 1, show: () => `${this.c.startSeeds} ${ITEMS[0]}` }
     ];
     rows.forEach((r, i) => {
-      const y = 180 + i * 82;
+      const y = 172 + i * 68;
       const lx = isRTL() ? w - 56 : 56;
       this.add.text(lx, y, r.label, ts(24, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(isRTL() ? 1 : 0, 0.5);
       const cx = isRTL() ? 160 : w - 160;
@@ -58,7 +60,41 @@ export class EditorScene extends Phaser.Scene {
       button(this, cx + 82, y, '+', () => change(1), 52, 0x4e8a46);
     });
 
-    this.diffText = this.add.text(w / 2, 505, '', ts(22, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5);
+    // Wind (like World 6): Off or a gust every 2–6 moves; tap the arrows to change the directions
+    {
+      const y = 172 + 4 * 68;
+      const lx = isRTL() ? w - 56 : 56;
+      this.add.text(lx, y - 12, s.edWind, ts(24, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(isRTL() ? 1 : 0, 0.5);
+      const arrows = this.add.text(lx, y + 18, '', ts(18, '#3f7fbf', { fontStyle: 'bold', rtl: false }))
+        .setOrigin(isRTL() ? 1 : 0, 0.5).setInteractive({ useHandCursor: true });
+      const cx = isRTL() ? 160 : w - 160;
+      const val = this.add.text(cx, y, '', ts(26, '#5a3b22', { fontStyle: 'bold', rtl: false })).setOrigin(0.5);
+      const show = () => {
+        const on = !!this.c.windEvery;
+        val.setText(on ? `🌬️ ${this.c.windEvery}` : s.edWindOff);
+        arrows.setText(on ? `${[...(this.c.windDirs || 'rdlu')].map(d => ARROWS[d]).join('')}  🔄` : '').setVisible(on);
+        this.refresh();
+      };
+      const change = (d: number) => {
+        const now = this.c.windEvery ?? 0;
+        let next = now === 0 ? (d > 0 ? WIND_EVERY[0] : 0) : now + d;
+        if (next < WIND_EVERY[0]) next = 0;
+        next = Math.min(WIND_EVERY[1], next);
+        if (next) { this.c.windEvery = next; this.c.windDirs = this.c.windDirs || 'rdlu'; }
+        else { delete this.c.windEvery; delete this.c.windDirs; }
+        show();
+      };
+      arrows.on('pointerup', () => {
+        const k = WIND_PATTERNS.indexOf((this.c.windDirs || 'rdlu') as typeof WIND_PATTERNS[number]);
+        this.c.windDirs = WIND_PATTERNS[(k + 1) % WIND_PATTERNS.length];
+        Sfx.pick(); show();
+      });
+      button(this, cx - 82, y, '−', () => change(-1), 52, 0x7d8f79);
+      button(this, cx + 82, y, '+', () => change(1), 52, 0x4e8a46);
+      this.time.delayedCall(0, show);
+    }
+
+    this.diffText = this.add.text(w / 2, 522, '', ts(22, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5);
 
     // Share code
     this.codeText = this.add.text(w / 2, 590, '', ts(30, '#ffffff', {

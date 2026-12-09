@@ -67,3 +67,20 @@ describe('Level Editor obstacles', () => {
     expect(seen).toEqual(['R', 'W', 'I', '.']);
   });
 });
+
+describe('Puzzle codes with wind', () => {
+  it('round-trips wind and keeps old codes working', async () => {
+    const { toCode, fromCode, toLevel } = await import('../src/custom');
+    const c = { goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 4821, windEvery: 3, windDirs: 'rl' };
+    expect(toCode(c)).toBe('BM-3-2-40-8-4821-WRL'.replace('-W', '-W3'));
+    expect(fromCode(toCode(c))).toEqual(c);
+    expect(fromCode('BM-3-2-40-8-4821')).toEqual({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 4821 });
+    const tiles = 'R'.padEnd(25, '.');
+    const both = fromCode(`BM-4-1-30-10-77-${tiles}-W2RDLU`)!;
+    expect(both.tiles).toBe(tiles);
+    expect(toLevel(both)).toMatchObject({ rocks: [0], windEvery: 2, windDirs: 'rdlu' });
+    expect(toLevel(fromCode('BM-3-2-40-8-4821')!).windEvery).toBeUndefined();
+    expect(fromCode('BM-3-2-40-8-4821-W9RL')!.windEvery).toBe(6);  // clamped
+    expect(fromCode('BM-3-2-40-8-4821-W3XY')).toBeNull();
+  });
+});

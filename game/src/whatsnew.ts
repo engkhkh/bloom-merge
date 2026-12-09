@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.13.0',
+    en: [
+      '🌬️ Wind in the Level Editor: a gust every 2 to 6 moves, tap the arrows to pick the directions',
+      '🔑 Friends get the same wind from your puzzle code',
+      '📝 The What\'s new card no longer overlaps with Bigger text'
+    ],
+    ar: [
+      '🌬️ الرياح في محرر المراحل: هبة كل 2 إلى 6 حركات، المس الأسهم لاختيار الاتجاهات',
+      '🔑 أصدقاؤك يحصلون على نفس الرياح من رمز لغزك',
+      '📝 بطاقة الجديد لم تعد تتداخل مع النص الأكبر'
+    ]
+  },
+  {
     version: '1.12.0',
     en: [
       '🌬️ World 6: Windy Hills, 10 new levels',

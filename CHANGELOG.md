@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0 (9 Dec 2026) – Wind in the Level Editor
+- Level Editor: new Wind row (Off, or a gust every 2–6 moves); tap the arrows to choose the directions (all four in turn, side to side, up and down, only right, only down)
+- Puzzle codes carry the wind at the end (e.g. `-W3RL`), so friends get the same puzzle; older codes still work
+- Wind makes the editor's difficulty a little higher
+- The What's new card stacks its lines by height, so they no longer overlap with Bigger text
+- Store kit: new screenshots for World 6, the editor and trophies, and a new feature graphic saying 60 levels
+- 119 tests
+
 ## 1.12.0 (7 Dec 2026) – World 6: Windy Hills
 - 10 new levels (51–60). Every few moves a gust of wind slides every plant as far as it can one way, like 2048; matching plants that bump together merge (points and stats count)
 - A banner above the board shows the next wind direction and how many moves are left; leaves blow across the board (not with Reduce motion)
