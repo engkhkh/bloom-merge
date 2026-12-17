@@ -143,7 +143,7 @@ export class GardenScene extends Phaser.Scene {
     const w = this.scale.width;
     const have = new Set(unlockedIds());
     VISITORS.filter(v => have.has(v.id)).forEach((v, i) => {
-      const flying = ['bee', 'bird', 'ladybug'].includes(v.id);
+      const flying = ['bee', 'bird', 'ladybug', 'butterfly'].includes(v.id);
       const x = Phaser.Math.Between(60, w - 60);
       const y = Phaser.Math.Between(LAWN_TOP + 20, LAWN_BOTTOM - 10);
       const a = this.add.text(x, y, v.emoji, { fontSize: '34px' }).setOrigin(0.5, 0.9).setDepth(10 + y);

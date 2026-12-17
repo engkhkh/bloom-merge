@@ -2,6 +2,8 @@
 
 Use this text for Google Play, the Apple App Store, the Microsoft Store and itch.io.
 
+**For Google Play, copy from [`google-play-listing.md`](google-play-listing.md)**: plain text without Markdown, lengths checked, and a note on the first rejection.
+
 ---
 
 ## English

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.1 (17 Dec 2026)
+- The Butterfly flies around My Garden like the bee and the bird
+- Store kit: new `marketing/google-play-listing.md` with every Play Console field as plain text, ready to paste (fixes the "Identical title and description" rejection)
+- Store kit: new ice-level and My Garden screenshots, so all 8 are current
+
 ## 1.13.0 (9 Dec 2026) – Wind in the Level Editor
 - Level Editor: new Wind row (Off, or a gust every 2–6 moves); tap the arrows to choose the directions (all four in turn, side to side, up and down, only right, only down)
 - Puzzle codes carry the wind at the end (e.g. `-W3RL`), so friends get the same puzzle; older codes still work
