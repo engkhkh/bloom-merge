@@ -26,13 +26,13 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 
 **Features**
 • Simple drag-and-drop play that anyone can learn in seconds
-• 60 levels in 6 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow and Windy Hills
+• 70 levels in 7 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills and Golden Terrace
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 21 trophies to earn
+• 🏆 22 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
-• 📖 Garden Album: 19 animal friends to collect, who come to visit your garden
+• 📖 Garden Album: 20 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
 • ✏️ Level Editor: make your own puzzles, with rocks, weeds and ice, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
@@ -71,13 +71,13 @@ Plant your first seed today! 🌻
 
 **المميزات**
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 60 مرحلة في 6 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة
+• 70 مرحلة في 7 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 21 كأسًا لتجمعها
+• 🏆 22 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
-• 📖 ألبوم الحديقة: 19 حيوانًا لتجمعها وتزور حديقتك
+• 📖 ألبوم الحديقة: 20 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
 • ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد
@@ -103,7 +103,7 @@ Plant your first seed today! 🌻
 | `06-story-en.png` | Granny Salma's Windy Hills chapter |
 | `07-menu-ar.png` | Arabic menu, Ramadan garden, World 6 |
 | `08-editor-en.png` | Level Editor with wind and a share code |
-| `feature-graphic.png` | Google Play feature graphic (1024×500, "60 levels", v1.13) |
+| `feature-graphic.png` | Google Play feature graphic (1024×500, "70 levels", v1.14) |
 | `icon-512.png` | Store icon (512×512) |
 
 ## Links for the store forms

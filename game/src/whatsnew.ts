@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.14.0',
+    en: [
+      '☀️ World 7: Golden Terrace, 10 new levels',
+      '🌞 Every few moves the sun shines and plants on golden patches grow a stage by themselves',
+      '🦎 A new Album friend and a new trophy to find'
+    ],
+    ar: [
+      '☀️ العالم 7: المدرّجات الذهبية، 10 مراحل جديدة',
+      '🌞 كل بضع حركات تشرق الشمس وتكبر النباتات التي فوق البقع الذهبية مرحلة وحدها',
+      '🦎 صديق جديد في الألبوم وكأس جديدة'
+    ]
+  },
+  {
     version: '1.13.0',
     en: [
       '🌬️ Wind in the Level Editor: a gust every 2 to 6 moves, tap the arrows to pick the directions',

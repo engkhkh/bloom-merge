@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.14.0 (17 Dec 2026) – World 7: Golden Terrace
+- 10 new levels (61–70). Golden patches catch the sun: every few moves the sun shines and the plant on each patch grows a stage by itself (points and stats count)
+- A countdown above the board shows when the sun shines next; level 68 has sun and wind together, with both countdowns side by side
+- Granny Salma has new story pages, Golden Terrace has its own warm tune
+- 🦎 Lizard joins the Album (20 visitors) and a new ☀️ Finish Golden Terrace trophy (22 trophies)
+- Store text and feature graphic: 70 levels in 7 worlds
+- 131 tests, including the bot check that all 70 levels are winnable
+
 ## 1.13.1 (17 Dec 2026)
 - The Butterfly flies around My Garden like the bee and the bird
 - Store kit: new `marketing/google-play-listing.md` with every Play Console field as plain text, ready to paste (fixes the "Identical title and description" rejection)

@@ -70,6 +70,16 @@ export const STORY: Beat[] = [
   { id: 'w6-end', when: 'after', level: 60, emoji: '👵', pages: [
     { en: 'Apple trees on the windy hills! Now even the butterflies come to dance in the breeze.',
       ar: 'أشجار تفاح على التلال العاصفة! حتى الفراشات جاءت لترقص مع النسيم.' },
+    { en: 'The wind has calmed down. Shall we climb up to my old terraces, where the sun shines all day?',
+      ar: 'هدأت الرياح. هل نصعد إلى مدرّجاتي القديمة حيث تشرق الشمس طوال اليوم؟' }
+  ] },
+  { id: 'w7-start', when: 'before', level: 61, emoji: '☀️', pages: [
+    { en: 'See the golden patches? When the sun shines, the plant on each patch grows a stage all by itself. Move the right plants into the sunshine!',
+      ar: 'هل ترى البقع الذهبية؟ عندما تشرق الشمس تكبر النبتة التي فوق كل بقعة مرحلة وحدها. ضع النباتات المناسبة تحت الشمس!' }
+  ] },
+  { id: 'w7-end', when: 'after', level: 70, emoji: '👵', pages: [
+    { en: 'My golden terraces are full of fruit again! Even a little lizard has come to warm up in the sun.',
+      ar: 'امتلأت مدرّجاتي الذهبية بالثمار من جديد! حتى سحلية صغيرة جاءت لتتدفأ في الشمس.' },
     { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
       ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }

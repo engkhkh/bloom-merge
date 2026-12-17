@@ -172,6 +172,19 @@ export function drawCell(scene: Phaser.Scene, cx: number, cy: number, s: number)
   for (let i = 0; i < 5; i++) g.fillCircle(cx + Phaser.Math.Between(-30, 30), cy + Phaser.Math.Between(-30, 30), 2);
 }
 
+/** A sunny patch (World 7): a warm golden glow with little rays, drawn on the soil */
+export function drawSunPatch(scene: Phaser.Scene, cx: number, cy: number, s: number) {
+  const g = scene.add.graphics().setDepth(-3);
+  g.fillStyle(0xffd34d, 0.55); g.fillRoundedRect(cx - s / 2 + 3, cy - s / 2 + 3, s - 6, s - 8, 12);
+  g.lineStyle(3, 0xffe680, 0.9); g.strokeRoundedRect(cx - s / 2 + 5, cy - s / 2 + 5, s - 10, s - 12, 11);
+  g.fillStyle(0xfff3b0, 0.9);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2;
+    g.fillCircle(cx + Math.cos(a) * s * 0.4, cy + Math.sin(a) * s * 0.4, 3);
+  }
+  return g;
+}
+
 /** Coloured round badge behind each plant, colour depends on its level */
 export function makeBadge(scene: Phaser.Scene, level: number, s: number) {
   const g = scene.add.graphics();

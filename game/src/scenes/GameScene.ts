@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Board, ITEMS, Wind } from '../objects/MergeLogic';
 import { LEVELS, Level, windDir } from '../levels';
 import { load, save } from '../save';
-import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
+import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, drawSunPatch, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
 import { Sfx, buzz, setMusicTheme } from '../audio';
 import { themeFor } from '../music';
 import { season } from '../season';
@@ -48,6 +48,7 @@ export class GameScene extends Phaser.Scene {
   private movesMade = 0;
   private windText?: Phaser.GameObjects.Text;   // World 6: which way the next gust blows, and when
   private gusting = false;
+  private sunText?: Phaser.GameObjects.Text;    // World 7: moves until the sun shines
   private weedSprites = new Map<number, Phaser.GameObjects.Text>();
   private critterSprites = new Map<number, Phaser.GameObjects.Text>();
   private goalText!: Phaser.GameObjects.Text;
@@ -143,6 +144,9 @@ export class GameScene extends Phaser.Scene {
     // Rocks block cells (World 2 levels)
     this.board.blocked = new Set(this.level.rocks ?? []);
     this.board.blocked.forEach(i => { const { x, y } = this.cellPos(i); drawRock(this, x, y, CELL); });
+    // Sunny patches (World 7 levels)
+    this.board.sunny = new Set(this.level.sun ?? []);
+    this.board.sunny.forEach(i => { const { x, y } = this.cellPos(i); drawSunPatch(this, x, y, CELL); });
     // Weeds (World 4 levels)
     this.movesMade = 0;
     this.weedSprites = new Map();
@@ -154,8 +158,14 @@ export class GameScene extends Phaser.Scene {
     this.board.critters.forEach(i => this.drawCritter(i));
     // Wind (World 6 levels): show which way the next gust blows
     this.gusting = false;
+    // with both sun and wind, the two countdowns sit side by side
+    const both = !!(this.level.windEvery && this.level.sunEvery);
+    const half = (first: boolean) => (both ? w * (first !== isRTL() ? 0.27 : 0.73) : w / 2);
     this.windText = this.level.windEvery
-      ? this.add.text(w / 2, 248, '', ts(20, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 5 })).setOrigin(0.5).setDepth(5)
+      ? this.add.text(half(false), 248, '', ts(both ? 16 : 20, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 5 })).setOrigin(0.5).setDepth(5)
+      : undefined;
+    this.sunText = this.level.sunEvery
+      ? this.add.text(half(true), 248, '', ts(both ? 16 : 20, '#ffffff', { fontStyle: 'bold', stroke: '#b06a00', strokeThickness: 5 })).setOrigin(0.5).setDepth(5)
       : undefined;
     // Frozen plants (World 3 levels)
     for (const [cell, lvl] of this.level.ice ?? []) { this.board.cells[cell] = lvl; this.board.frozen.add(cell); }
@@ -192,8 +202,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || [11, 21, 31, 41, 51].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || [11, 21, 31, 41, 51, 61].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -362,6 +372,9 @@ export class GameScene extends Phaser.Scene {
     // Zen Garden gets busier over time: extra seeds become more likely
     const extra = this.zen ? Math.min(0.85, 0.35 + this.movesMade / 200) : 0.5;
     if ((result === 'merge' || result === 'harvest') && this.rng() < extra) this.spawnTile();
+    // Sun (World 7): every few moves plants on sunny patches grow a stage
+    const sunEvery = this.level.sunEvery;
+    if (sunEvery && this.movesMade % sunEvery === 0) this.sunshine();
     // Wind (World 6): every few moves a gust slides all plants one way
     const every = this.level.windEvery;
     if (every && this.movesMade % every === 0) this.gust(windDir(this.level, this.movesMade / every - 1));
@@ -418,6 +431,11 @@ export class GameScene extends Phaser.Scene {
       const left = every - (this.movesMade % every);
       this.windText.setText(s.windIn(ARROWS[windDir(this.level, Math.floor(this.movesMade / every))], left));
       this.windText.setColor(left === 1 ? '#ffe066' : '#ffffff');
+    }
+    if (this.sunText && this.level.sunEvery) {
+      const left = this.level.sunEvery - (this.movesMade % this.level.sunEvery);
+      this.sunText.setText(s.sunIn(left));
+      this.sunText.setColor(left === 1 ? '#ffe066' : '#ffffff');
     }
     const moves = s.moves(this.kidMode || this.zen ? '∞' : String(this.movesLeft));
     this.hud.setText(`${moves}      ${s.score(this.score)}`);
@@ -607,6 +625,35 @@ export class GameScene extends Phaser.Scene {
       if (merges.length) Sfx.merge(this.board.cells[merges[0]] ?? 0);
       this.gusting = false;
     });
+  }
+
+  /** The sun shines: plants on sunny patches grow a stage at once; the tiles pop after */
+  private sunshine() {
+    const grew = this.board.shine();
+    this.sunRays();
+    if (!grew.length) return;
+    Sfx.merge(this.board.cells[grew[0]] ?? 0);
+    for (const at of grew) {
+      const lvl = this.board.cells[at]!;
+      this.score += 5 * (lvl + 1) * (lvl + 1);
+      this.toast(recordMerge(lvl));
+    }
+    this.time.delayedCall(180, () => grew.forEach(at => {
+      this.makeTile(at);
+      this.burst(at, this.board.cells[at] ?? 0);
+      this.floatText(at, '☀️');
+    }));
+  }
+
+  /** A warm flash over the board when the sun shines */
+  private sunRays() {
+    const top = this.cellPos(0).y - CELL / 2, bottom = this.cellPos(SIZE * SIZE - 1).y + CELL / 2;
+    const w = this.scale.width;
+    const glow = this.add.rectangle(w / 2, (top + bottom) / 2, w - 20, bottom - top + 20, 0xffe066, 0).setDepth(13);
+    this.tweens.add({ targets: glow, fillAlpha: motionOK() ? 0.35 : 0.15, yoyo: true, duration: 260, onComplete: () => glow.destroy() });
+    if (!motionOK()) return;
+    const sun = this.add.text(w / 2, top - 10, '☀️', { fontSize: '60px' }).setOrigin(0.5).setDepth(14).setScale(0.3);
+    this.tweens.add({ targets: sun, scale: 1.2, angle: 90, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Sine.Out', onComplete: () => sun.destroy() });
   }
 
   /** Leaves blowing across the board */

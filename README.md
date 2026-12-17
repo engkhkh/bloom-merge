@@ -9,13 +9,13 @@ A calm merge-and-grow garden puzzle for the whole family. Drag two matching plan
 One codebase runs on the **web**, **Android**, **iPhone** and **Windows/Mac**.
 
 ## Features
-- 60 levels in six worlds: Sunny Meadow, Rocky Garden (rocks block cells), Frozen Pond (frozen plants thaw when you merge next to them), Weedy Orchard (spreading weeds you pull out by merging next to them), Busy Burrow (hopping hamsters you box in for a sprout) and Windy Hills (gusts slide every plant one way, and matching plants that bump together merge)
-- 🏆 21 trophies, each with a 💧 reward
+- 70 levels in seven worlds: Sunny Meadow, Rocky Garden (rocks block cells), Frozen Pond (frozen plants thaw when you merge next to them), Weedy Orchard (spreading weeds you pull out by merging next to them), Busy Burrow (hopping hamsters you box in for a sprout) Windy Hills (gusts slide every plant one way, and matching plants that bump together merge) and Golden Terrace (when the sun shines, plants on golden patches grow a stage)
+- 🏆 22 trophies, each with a 💧 reward
 - ∞ Zen Garden: endless mode with a best score (harvest Apple Trees to make room)
 - 📅 Daily Challenge: the same puzzle for everyone each day, with best score and 🔥 streak
 - 📜 Daily Quests that reward 💧 Magic Water (grow any plant one size), and merge combos
 - 👪 Family Garden: 2–4 players take turns on one device
-- 📖 Garden Album: 19 animal visitors to collect
+- 📖 Garden Album: 20 animal visitors to collect
 - 🏡 My Garden: decorate your own garden with the plants you grew, while your animals wander around
 - 🌸 ☀️ 🍂 ❄️ 🌙 🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid, chosen by date
 - ✏️ Level Editor: make your own puzzle and share it with a short code

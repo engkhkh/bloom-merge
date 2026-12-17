@@ -16,6 +16,8 @@ export class Board {
   weeds = new Set<number>();
   /** Cells with a wandering hamster: blocked; hamsters step to a free neighbour after every move */
   critters = new Set<number>();
+  /** Sunny patches (World 7): when the sun shines, the plant standing on each one grows a stage */
+  sunny = new Set<number>();
   /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
   harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
@@ -185,6 +187,21 @@ export class Board {
       }
     }
     return { slides, merges };
+  }
+
+  /**
+   * The sun shines (World 7): every plant on a sunny patch grows one stage, up to the Apple Tree.
+   * Frozen plants stay frozen. Returns the cells that grew.
+   */
+  shine(): number[] {
+    const grew: number[] = [];
+    this.sunny.forEach(i => {
+      const v = this.cells[i];
+      if (v === null || this.frozen.has(i) || v >= MAX_LEVEL) return;
+      this.cells[i] = v + 1;
+      grew.push(i);
+    });
+    return grew.sort((a, b) => a - b);
   }
 
   /** Thaw frozen plants next to (up/down/left/right of) a cell. Returns the thawed cells. */

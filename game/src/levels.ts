@@ -13,6 +13,8 @@ export interface Level {
   critters?: number[];  // cells starting with a wandering hamster
   windEvery?: number;   // a gust of wind blows after this many moves (World 6)
   windDirs?: string;    // gust directions in turn: r, l, u, d (default 'rdlu')
+  sun?: number[];       // sunny patches (World 7)
+  sunEvery?: number;    // the sun shines after this many moves
 }
 
 export const LEVELS: Level[] = [
@@ -80,7 +82,18 @@ export const LEVELS: Level[] = [
   { id: 57, goalLevel: 4, goalCount: 2, moves: 24, startSeeds: 10, rocks: [12], ice: [[0, 2], [24, 2]], windEvery: 3, windDirs: 'drul' },
   { id: 58, goalLevel: 5, goalCount: 1, moves: 32, startSeeds: 10, windEvery: 3, windDirs: 'rdlu' },
   { id: 59, goalLevel: 4, goalCount: 3, moves: 90, startSeeds: 10, rocks: [7, 17], windEvery: 4, windDirs: 'ud' },
-  { id: 60, goalLevel: 5, goalCount: 2, moves: 62, startSeeds: 10, rocks: [0, 4, 20, 24], windEvery: 2, windDirs: 'rdlu' }
+  { id: 60, goalLevel: 5, goalCount: 2, moves: 62, startSeeds: 10, rocks: [0, 4, 20, 24], windEvery: 2, windDirs: 'rdlu' },
+  // World 7: Golden Terrace – every few moves the sun shines and plants on sunny patches grow a stage
+  { id: 61, goalLevel: 3, goalCount: 1, moves: 14, startSeeds: 8, sun: [12], sunEvery: 3 },
+  { id: 62, goalLevel: 3, goalCount: 2, moves: 20, startSeeds: 8, sun: [6, 8], sunEvery: 4 },
+  { id: 63, goalLevel: 4, goalCount: 1, moves: 15, startSeeds: 10, sun: [0, 4, 20, 24], sunEvery: 4 },
+  { id: 64, goalLevel: 3, goalCount: 3, moves: 34, startSeeds: 8, rocks: [7, 17], sun: [11, 13], sunEvery: 3 },
+  { id: 65, goalLevel: 4, goalCount: 2, moves: 42, startSeeds: 10, sun: [12], sunEvery: 2 },
+  { id: 66, goalLevel: 4, goalCount: 2, moves: 28, startSeeds: 10, ice: [[0, 2], [24, 2]], sun: [6, 18], sunEvery: 4 },
+  { id: 67, goalLevel: 5, goalCount: 1, moves: 25, startSeeds: 10, sun: [2, 22], sunEvery: 3 },
+  { id: 68, goalLevel: 4, goalCount: 3, moves: 90, startSeeds: 10, sun: [7, 17], sunEvery: 3, windEvery: 4, windDirs: 'lr' },
+  { id: 69, goalLevel: 5, goalCount: 1, moves: 25, startSeeds: 10, rocks: [0, 4, 20, 24], sun: [12], sunEvery: 3 },
+  { id: 70, goalLevel: 5, goalCount: 2, moves: 30, startSeeds: 10, rocks: [12], sun: [6, 8, 16, 18], sunEvery: 4 }
 ];
 
 export const LEVELS_PER_WORLD = 10;

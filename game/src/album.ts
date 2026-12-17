@@ -43,7 +43,9 @@ export const VISITORS: Visitor[] = [
   { id: 'hen', emoji: '🐔', name: { en: 'Hen', ar: 'دجاجة' }, hint: { en: 'Earn 10 trophies', ar: 'اربح 10 كؤوس' }, check: (_s, d) => (d.trophies ?? []).length >= 10 },
   { id: 'koala', emoji: '🐨', name: { en: 'Koala', ar: 'كوالا' }, hint: { en: 'Share a result', ar: 'شارك نتيجة' }, check: (_s, d) => (d.trophyStats?.shared ?? 0) >= 1 },
   // Added in 1.12
-  { id: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', ar: 'فراشة' }, hint: { en: 'Finish Windy Hills', ar: 'أنهِ التلال العاصفة' }, check: (_s, d) => worldDone(d, 51, 60) }
+  { id: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', ar: 'فراشة' }, hint: { en: 'Finish Windy Hills', ar: 'أنهِ التلال العاصفة' }, check: (_s, d) => worldDone(d, 51, 60) },
+  // Added in 1.14
+  { id: 'lizard', emoji: '🦎', name: { en: 'Lizard', ar: 'سحلية' }, hint: { en: 'Finish Golden Terrace', ar: 'أنهِ المدرّجات الذهبية' }, check: (_s, d) => worldDone(d, 61, 70) }
 ];
 
 export function stats(d: SaveData = load()): Stats {
