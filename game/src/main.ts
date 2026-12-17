@@ -13,6 +13,7 @@ import { EditorScene } from './scenes/EditorScene';
 import { GardenScene } from './scenes/GardenScene';
 import { SettingsScene } from './scenes/SettingsScene';
 import { QuestsScene } from './scenes/QuestsScene';
+import { StatsScene } from './scenes/StatsScene';
 import { TrophiesScene } from './scenes/TrophiesScene';
 
 function startGame() {
@@ -26,7 +27,7 @@ const game = new Phaser.Game({
     width: 540,
     height: 900
   },
-  scene: [MenuScene, GameScene, AlbumScene, EditorScene, GardenScene, SettingsScene, QuestsScene, TrophiesScene]
+  scene: [MenuScene, GameScene, AlbumScene, EditorScene, GardenScene, SettingsScene, QuestsScene, TrophiesScene, StatsScene]
 });
 setupBackButton(game);
 // for automated screenshot checks only (?debug in the address)

@@ -14,10 +14,17 @@ export class TrophiesScene extends Phaser.Scene {
     const d = load();
     const earned = new Set(d.trophies ?? []);
     drawBackground(this);
+    // the background stays put while the cards scroll
+    this.children.list.forEach(o => (o as unknown as Phaser.GameObjects.Components.ScrollFactor).setScrollFactor?.(0));
 
     const back = this.add.text(isRTL() ? w - 24 : 24, 18, s.menu, ts(24, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 5 }))
       .setOrigin(isRTL() ? 1 : 0, 0).setInteractive({ useHandCursor: true });
     back.on('pointerup', () => this.scene.start('Menu'));
+    back.setScrollFactor(0).setDepth(10);
+    const stats = this.add.text(isRTL() ? 24 : w - 24, 18, s.statsOpen, ts(22, '#ffffff', {
+      fontStyle: 'bold', backgroundColor: '#3f7fbf', padding: { x: 12, y: 4 } }))
+      .setOrigin(isRTL() ? 0 : 1, 0).setInteractive({ useHandCursor: true }).setScrollFactor(0).setDepth(10);
+    stats.on('pointerup', () => this.scene.start('Stats'));
     this.add.text(w / 2, 74, s.trophiesTitle, ts(44, '#ffffff', { fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 9 })).setOrigin(0.5);
     this.add.text(w / 2, 122, s.trophiesCount(earned.size, TROPHIES.length), ts(18, '#2f5d2a', {
       fontStyle: 'bold', backgroundColor: '#ffffffcc', padding: { x: 12, y: 4 }
@@ -56,5 +63,27 @@ export class TrophiesScene extends Phaser.Scene {
           .setOrigin(isRTL() ? 0 : 1, 0);
       }
     });
+
+    // Scroll when the cards don't fit: drag or mouse wheel
+    const bottom = 150 + Math.ceil(TROPHIES.length / 2) * (ch + gap) + 20;
+    const h = this.scale.height;
+    if (bottom > h) {
+      const cam = this.cameras.main;
+      cam.setBounds(0, 0, w, bottom);
+      // a bar behind Menu and My Stats, so cards scroll under it
+      this.add.rectangle(w / 2, 30, w, 60, 0x6fbf5f, 0.92).setScrollFactor(0).setDepth(9);
+      let lastY: number | null = null;
+      this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { lastY = p.y; });
+      this.input.on('pointerup', () => { lastY = null; });
+      this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+        if (lastY === null || !p.isDown) return;
+        cam.scrollY += lastY - p.y; lastY = p.y;
+      });
+      this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => { cam.scrollY += dy * 0.6; });
+      const more = this.add.text(w / 2, h - 22, s.scrollMore, ts(16, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 4 }))
+        .setOrigin(0.5).setScrollFactor(0).setDepth(10);
+      this.tweens.add({ targets: more, y: h - 28, yoyo: true, repeat: -1, duration: 700 });
+      this.events.on('postupdate', () => more.setVisible(cam.scrollY < bottom - h - 4));
+    }
   }
 }

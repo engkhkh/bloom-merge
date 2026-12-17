@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.0 (18 Dec 2026) – My Stats
+- New My Stats page: 18 garden numbers on one page, from stars and merges to ribbons and animals (📊 button on the Trophies page)
+- Fix: the Trophies page now scrolls (drag or mouse wheel), so the last trophies can be reached; Menu and My Stats stay on top
+- 136 tests
+
 ## 1.16.0 (18 Dec 2026) – Weekly Garden Show
 - A new puzzle every week, the same for everyone, beside the Play button (a red "!" until you win it)
 - Each week borrows a twist from another world: rocks and ice, weeds, wind or sunshine, with that world's music

@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.17.0',
+    en: [
+      '📊 My Stats: all your garden numbers on one page (open it from Trophies)',
+      '🏆 The Trophies page now scrolls, so you can reach every trophy',
+      '🎀 Your Garden Show ribbons are counted in My Stats'
+    ],
+    ar: [
+      '📊 إحصائياتي: كل أرقام حديقتك في صفحة واحدة (افتحها من الكؤوس)',
+      '🏆 صفحة الكؤوس أصبحت قابلة للتمرير لتصل إلى كل الكؤوس',
+      '🎀 شرائط معرض الحديقة تظهر في إحصائياتي'
+    ]
+  },
+  {
     version: '1.16.0',
     en: [
       '🎀 Weekly Garden Show: a new puzzle every week, next to the Play button',
