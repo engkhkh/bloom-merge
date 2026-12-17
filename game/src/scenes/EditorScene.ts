@@ -5,7 +5,7 @@ import { ITEMS } from '../objects/MergeLogic';
 import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES, WIND_PATTERNS, WIND_EVERY } from '../custom';
 
 const ARROWS: Record<string, string> = { r: '➡️', l: '⬅️', u: '⬆️', d: '⬇️' };
-import { drawRock, drawIce } from '../art';
+import { drawRock, drawIce, drawSunPatch } from '../art';
 import { startMusic, Sfx } from '../audio';
 
 const DIFF_COLORS = ['#2f9a3a', '#c99700', '#e0762b', '#c0392b'];
@@ -170,7 +170,7 @@ export class EditorScene extends Phaser.Scene {
     this.codeInput = undefined;
   }
 
-  /** Paint rocks, weeds and ice on a 5×5 map: tap a cell to cycle empty → rock → weed → ice */
+  /** Paint rocks, weeds and ice on a 5×5 map: tap a cell to cycle empty → rock → weed → ice → sun */
   private openObstacles() {
     const s = t();
     const w = this.scale.width, h = this.scale.height;
@@ -197,6 +197,7 @@ export class EditorScene extends Phaser.Scene {
         layer.push(g);
         const tile = tiles[i];
         if (tile === 'R') { const r = drawRock(this, cx, cy, cell); r.setDepth(43); layer.push(r); }
+        if (tile === 'S') { const g2 = drawSunPatch(this, cx, cy, cell); g2.setDepth(43); layer.push(g2, this.add.text(cx, cy, '☀️', { fontSize: '30px' }).setOrigin(0.5).setDepth(43).setAlpha(0.8)); }
         if (tile === 'W') layer.push(this.add.text(cx, cy + 3, '🌿', { fontSize: '46px' }).setOrigin(0.5).setDepth(43));
         if (tile === 'I') {
           const c = this.add.container(cx, cy).setDepth(43);
@@ -208,7 +209,7 @@ export class EditorScene extends Phaser.Scene {
         hit.on('pointerup', () => {
           const next = cycleTile(tiles, i);
           // keep at least 8 open cells so the puzzle can be played
-          if ([...next].filter(x => x === '.').length < 8) { Sfx.bad(); return; }
+          if ([...next].filter(x => x === '.' || x === 'S').length < 8) { Sfx.bad(); return; }
           tiles = next; Sfx.pick(); draw();
         });
         layer.push(hit);
@@ -216,7 +217,7 @@ export class EditorScene extends Phaser.Scene {
     };
     draw();
     const done = button(this, w / 2 + 92, 750, s.edDone, () => {
-      this.c.tiles = /[RWI]/.test(tiles) ? tiles : undefined;
+      this.c.tiles = /[RWIS]/.test(tiles) ? tiles : undefined;
       layer.forEach(o => o.destroy()); objs.forEach(o => o.destroy());
       this.refresh();
     }, 170, 0x4e8a46);

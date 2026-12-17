@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.15.0',
+    en: [
+      '☀️ Sunny patches in the Level Editor: tap a square until it turns golden',
+      '🔑 Friends get the same sunshine from your puzzle code',
+      '🌻 The sun shines every 3 moves in your own puzzles'
+    ],
+    ar: [
+      '☀️ بقع مشمسة في محرر المراحل: المس المربع حتى يصبح ذهبيًا',
+      '🔑 أصدقاؤك يحصلون على نفس الشمس من رمز لغزك',
+      '🌻 تشرق الشمس كل 3 حركات في ألغازك'
+    ]
+  },
+  {
     version: '1.14.0',
     en: [
       '☀️ World 7: Golden Terrace, 10 new levels',

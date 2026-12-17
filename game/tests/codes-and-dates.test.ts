@@ -59,12 +59,12 @@ describe('Level Editor obstacles', () => {
     expect(fromCode('BM-3-2-40-8-1036')).toEqual({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036 });
     expect(toCode({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036, tiles: '.'.repeat(25) })).toBe('BM-3-2-40-8-1036');
   });
-  it('cycles a tile: empty → rock → weed → ice → empty', async () => {
+  it('cycles a tile: empty → rock → weed → ice → sun → empty', async () => {
     const { cycleTile } = await import('../src/custom');
     let t = '.'.repeat(25);
     const seen: string[] = [];
-    for (let i = 0; i < 4; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
-    expect(seen).toEqual(['R', 'W', 'I', '.']);
+    for (let i = 0; i < 5; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
+    expect(seen).toEqual(['R', 'W', 'I', 'S', '.']);
   });
 });
 
@@ -82,5 +82,20 @@ describe('Puzzle codes with wind', () => {
     expect(toLevel(fromCode('BM-3-2-40-8-4821')!).windEvery).toBeUndefined();
     expect(fromCode('BM-3-2-40-8-4821-W9RL')!.windEvery).toBe(6);  // clamped
     expect(fromCode('BM-3-2-40-8-4821-W3XY')).toBeNull();
+  });
+});
+
+describe('Puzzle codes with sunny patches', () => {
+  it('round-trips sun tiles and turns them into a sunny level', async () => {
+    const { toCode, fromCode, toLevel, cycleTile, difficulty } = await import('../src/custom');
+    const tiles = 'S...R'.padEnd(25, '.');
+    const c = { goalLevel: 4, goalCount: 1, moves: 20, startSeeds: 10, seed: 99, tiles };
+    expect(toCode(c)).toBe(`BM-4-1-20-10-99-${tiles}`);
+    expect(fromCode(toCode(c))).toEqual(c);
+    expect(toLevel(c)).toMatchObject({ rocks: [4], sun: [0], sunEvery: 3 });
+    expect(cycleTile('I'.padEnd(25, '.'), 0)[0]).toBe('S');
+    expect(cycleTile(tiles, 0)[0]).toBe('.');
+    // a sunny patch does not count as an obstacle for difficulty
+    expect(difficulty({ ...c, tiles: 'S'.padEnd(25, '.') })).toBe(difficulty({ ...c, tiles: undefined }));
   });
 });

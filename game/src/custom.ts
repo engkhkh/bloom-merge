@@ -2,7 +2,7 @@
 // The last number is the board seed, so a friend who enters the code gets the exact same board.
 import { Level } from './levels';
 
-/** Obstacle map, 25 characters row by row: '.' empty, 'R' rock, 'W' weed, 'I' frozen sprout */
+/** Obstacle map, 25 characters row by row: '.' empty, 'R' rock, 'W' weed, 'I' frozen sprout, 'S' sunny patch */
 export type Tiles = string;
 export const EMPTY_TILES: Tiles = '.'.repeat(25);
 
@@ -27,14 +27,14 @@ export function newSeed() { return Math.floor(Math.random() * 9000) + 1000; }
 export function toCode(c: Custom): string {
   const base = `BM-${c.goalLevel}-${c.goalCount}-${c.moves}-${c.startSeeds}-${c.seed}`;
   // Obstacles are added only when there are some, so simple puzzles keep short codes
-  const withTiles = c.tiles && /[RWI]/.test(c.tiles) ? `${base}-${c.tiles}` : base;
+  const withTiles = c.tiles && /[RWIS]/.test(c.tiles) ? `${base}-${c.tiles}` : base;
   // Wind goes last, e.g. -W3RDLU, so codes from older versions still read the same
   return c.windEvery ? `${withTiles}-W${c.windEvery}${(c.windDirs || 'rdlu').toUpperCase()}` : withTiles;
 }
 
 /** Read a code; returns null when it isn't a valid Bloom Merge puzzle code. */
 export function fromCode(code: string): Custom | null {
-  const m = code.trim().toUpperCase().match(/^BM-(\d)-(\d)-(\d{1,3})-(\d{1,2})-(\d{1,6})(?:-([.RWI]{25}))?(?:-W(\d)([RLUD]{1,4}))?$/);
+  const m = code.trim().toUpperCase().match(/^BM-(\d)-(\d)-(\d{1,3})-(\d{1,2})-(\d{1,6})(?:-([.RWIS]{25}))?(?:-W(\d)([RLUD]{1,4}))?$/);
   if (!m) return null;
   const [g, n, mv, s, seed] = m.slice(1, 6).map(Number);
   const tiles = m[6];
@@ -45,7 +45,7 @@ export function fromCode(code: string): Custom | null {
     moves: clamp(mv, LIMITS.moves),
     startSeeds: clamp(s, LIMITS.startSeeds),
     seed,
-    ...(tiles && /[RWI]/.test(tiles) ? { tiles } : {}),
+    ...(tiles && /[RWIS]/.test(tiles) ? { tiles } : {}),
     ...(m[7] ? { windEvery: clamp(Number(m[7]), WIND_EVERY), windDirs: m[8].toLowerCase() } : {})
   };
 }
@@ -57,6 +57,8 @@ export function toLevel(c: Custom): Level {
   if (cells('R').length) level.rocks = cells('R');
   if (cells('W').length) { level.weeds = cells('W'); level.weedEvery = 4; }
   if (cells('I').length) level.ice = cells('I').map(i => [i, 1] as [number, number]);
+  // sunny patches (like World 7): the sun shines every 3 moves
+  if (cells('S').length) { level.sun = cells('S'); level.sunEvery = 3; }
   if (c.windEvery) { level.windEvery = c.windEvery; level.windDirs = c.windDirs || 'rdlu'; }
   return level;
 }
@@ -64,13 +66,13 @@ export function toLevel(c: Custom): Level {
 /** Rough difficulty: seeds needed vs. moves allowed */
 export function difficulty(c: Custom): 0 | 1 | 2 | 3 {
   const merges = c.goalCount * (2 ** c.goalLevel - 1);
-  const obstacles = [...(c.tiles ?? '')].filter(x => x !== '.').length;
+  const obstacles = [...(c.tiles ?? '')].filter(x => x !== '.' && x !== 'S').length;  // sunny patches help
   const ratio = merges / c.moves + obstacles * 0.03 + (c.windEvery ? 0.1 : 0);
   return ratio < 0.4 ? 0 : ratio < 0.65 ? 1 : ratio < 0.9 ? 2 : 3;
 }
 
-/** Tap a cell in the editor: empty → rock → weed → ice → empty */
+/** Tap a cell in the editor: empty → rock → weed → ice → sunny patch → empty */
 export function cycleTile(tiles: Tiles, i: number): Tiles {
-  const next: Record<string, string> = { '.': 'R', R: 'W', W: 'I', I: '.' };
+  const next: Record<string, string> = { '.': 'R', R: 'W', W: 'I', I: 'S', S: '.' };
   return tiles.slice(0, i) + next[tiles[i]] + tiles.slice(i + 1);
 }

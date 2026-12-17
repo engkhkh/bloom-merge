@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.0 (18 Dec 2026) – Sunshine in the Level Editor
+- The obstacle painter has a new tile: tap a square past frozen sprout to make a golden sunny patch
+- Custom puzzles with sunny patches shine every 3 moves, with the same countdown as World 7
+- Puzzle codes carry the sunny patches, so friends get the same puzzle
+- Sunny patches don't raise the editor's difficulty, and count as open squares
+- 132 tests
+
 ## 1.14.0 (17 Dec 2026) – World 7: Golden Terrace
 - 10 new levels (61–70). Golden patches catch the sun: every few moves the sun shines and the plant on each patch grows a stage by itself (points and stats count)
 - A countdown above the board shows when the sun shines next; level 68 has sun and wind together, with both countdowns side by side
