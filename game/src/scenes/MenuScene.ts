@@ -16,6 +16,7 @@ import { isWeb, getTheApp } from '../platform';
 import { checkTrophies, TROPHIES } from '../trophies';
 import { pendingNews, markNewsSeen } from '../whatsnew';
 import { dailyStatus } from '../daily';
+import { weeklyStatus } from '../weekly';
 
 export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
@@ -102,10 +103,21 @@ export class MenuScene extends Phaser.Scene {
 
     // Play (continue) button
     const next = Math.min(data.unlocked, LEVELS.length);
-    button(this, w / 2, 470, s.play(next), () => {
+    // Play takes most of the row; the Weekly Garden Show sits beside it
+    const px = isRTL() ? -1 : 1;
+    const play = button(this, w / 2 - px * 56, 470, s.play(next), () => {
       startMusic();
       this.scene.start('Game', { levelId: next });
-    }, 340, 0xe0762b);
+    }, 228, 0xe0762b);
+    if (play.text.width > 200) play.text.setScale(200 / play.text.width);
+    const ws = weeklyStatus();
+    const show = button(this, w / 2 + px * 116, 470, ws.won ? s.weeklyWon : s.weekly, () => {
+      startMusic();
+      this.scene.start('Game', { levelId: -4, weekly: true });
+    }, 108, 0xc2409a);
+    if (show.text.width > 92) show.text.setScale(92 / show.text.width);
+    if (!ws.won) this.add.text(w / 2 + px * 116 + 46, 446, '!', ts(16, '#ffffff', {
+      fontStyle: 'bold', backgroundColor: '#d63b3b', padding: { x: 8, y: 1 } })).setOrigin(0.5);
 
     // Daily Challenge + Daily Quests
     const ds = dailyStatus();

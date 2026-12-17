@@ -76,4 +76,18 @@ describe('Levels', () => {
     for (let s = 1; s <= runs; s++) if (play(l, s * 7919)) wins++;
     expect(wins / runs).toBeGreaterThanOrEqual(0.9);
   });
+
+  // Weekly Garden Show: every week of a whole year must be winnable too
+  it('every Weekly Garden Show of 2027 is winnable', async () => {
+    const { weeklyLevel } = await import('../src/weekly');
+    const weak: string[] = [];
+    for (let wk = 1; wk <= 52; wk++) {
+      const key = `2027-W${String(wk).padStart(2, '0')}`;
+      const l = weeklyLevel(key);
+      let wins = 0;
+      for (let s = 1; s <= 60; s++) if (play(l, s * 7919)) wins++;
+      if (wins / 60 < 0.85) weak.push(`${key} ${wins}/60`);
+    }
+    expect(weak).toEqual([]);
+  });
 });

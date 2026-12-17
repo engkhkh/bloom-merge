@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.16.0 (18 Dec 2026) – Weekly Garden Show
+- A new puzzle every week, the same for everyone, beside the Play button (a red "!" until you win it)
+- Each week borrows a twist from another world: rocks and ice, weeds, wind or sunshine, with that world's music
+- The first win each week gives a ribbon 🎀 and 3 Magic Water; Share your result like the Daily Challenge
+- New trophy: Win 3 Weekly Garden Shows (23 trophies)
+- 136 tests, including a check that every Garden Show of 2027 is winnable
+
 ## 1.15.0 (18 Dec 2026) – Sunshine in the Level Editor
 - The obstacle painter has a new tile: tap a square past frozen sprout to make a golden sunny patch
 - Custom puzzles with sunny patches shine every 3 moves, with the same countdown as World 7

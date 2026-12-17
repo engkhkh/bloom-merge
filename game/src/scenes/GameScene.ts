@@ -14,7 +14,8 @@ import { Custom, toLevel } from '../custom';
 import { track, drops, addDrops, Quest } from '../quests';
 import { beatFor, seen, markSeen, Beat } from '../story';
 import { checkTrophies, recordCombo, bumpTrophyStat } from '../trophies';
-import { shareText, dailyText, zenText } from '../share';
+import { shareText, dailyText, zenText, weeklyText } from '../share';
+import { weeklyLevel, weeklySeed, weeklyMusicLevel, recordWeekly, weeklyStatus, weekKey, WEEKLY_DROPS } from '../weekly';
 
 const ARROWS: Record<Wind, string> = { r: '➡️', l: '⬅️', u: '⬆️', d: '⬇️' };
 
@@ -54,6 +55,7 @@ export class GameScene extends Phaser.Scene {
   private goalText!: Phaser.GameObjects.Text;
   private finished = false;
   private daily = false;
+  private weekly = false;   // Weekly Garden Show
   private rng: () => number = Math.random;
   private custom: Custom | null = null;
   private zen = false;          // ∞ Zen Garden: endless, play until the board is full
@@ -68,9 +70,10 @@ export class GameScene extends Phaser.Scene {
 
   constructor() { super('Game'); }
 
-  init(data: { levelId: number; daily?: boolean; family?: number; custom?: Custom; zen?: boolean }) {
+  init(data: { levelId: number; daily?: boolean; weekly?: boolean; family?: number; custom?: Custom; zen?: boolean }) {
     this.zen = !!data.zen;
     this.daily = !!data.daily;
+    this.weekly = !!data.weekly;
     this.custom = data.custom ?? null;
     this.family = data.family ?? 0;
     this.turn = 0;
@@ -82,10 +85,10 @@ export class GameScene extends Phaser.Scene {
       : this.family
       ? { id: -1, goalLevel: 5, goalCount: 99, moves: this.family * 10, startSeeds: 10 }
       : this.custom ? toLevel(this.custom)
-      : this.daily ? dailyLevel() : LEVELS.find(l => l.id === data.levelId) ?? LEVELS[0];
+      : this.daily ? dailyLevel() : this.weekly ? weeklyLevel() : LEVELS.find(l => l.id === data.levelId) ?? LEVELS[0];
     // The daily puzzle is the same for everyone, so it uses a seeded generator and no Kid Mode
-    this.rng = this.custom ? seededRandom(this.custom.seed) : this.daily ? seededRandom(dailySeed()) : Math.random;
-    this.kidMode = this.daily || this.family || this.zen ? false : load().kidMode;
+    this.rng = this.custom ? seededRandom(this.custom.seed) : this.daily ? seededRandom(dailySeed()) : this.weekly ? seededRandom(weeklySeed()) : Math.random;
+    this.kidMode = this.daily || this.weekly || this.family || this.zen ? false : load().kidMode;
     this.movesLeft = this.level.moves;
     this.score = 0;
     this.finished = false;
@@ -94,7 +97,7 @@ export class GameScene extends Phaser.Scene {
   create() {
     const w = this.scale.width;
     drawBackground(this);
-    setMusicTheme(themeFor({ levelId: this.custom || this.daily || this.family ? 1 : this.level.id, zen: this.zen, season: season() }));
+    setMusicTheme(themeFor({ levelId: this.weekly ? weeklyMusicLevel() : this.custom || this.daily || this.family ? 1 : this.level.id, zen: this.zen, season: season() }));
     this.board = new Board(SIZE, this.rng);
     this.board.harvest = this.zen;
     const boardPx = SIZE * CELL + (SIZE - 1) * GAP;
@@ -108,7 +111,7 @@ export class GameScene extends Phaser.Scene {
     const back = this.add.text(isRTL() ? w - 24 : 24, 18, s.menu, ts(24, '#ffffff', { stroke: '#2f5d2a', strokeThickness: 5 }))
       .setOrigin(isRTL() ? 1 : 0, 0);
     back.setInteractive({ useHandCursor: true }).on('pointerup', () => this.scene.start('Menu'));
-    this.add.text(w / 2, 36, this.zen ? s.zenTitle : this.family ? s.familyTitle : this.custom ? s.customTitle : this.daily ? s.dailyTitle : s.level(this.level.id), ts(34, '#ffffff', {
+    this.add.text(w / 2, 36, this.zen ? s.zenTitle : this.family ? s.familyTitle : this.custom ? s.customTitle : this.daily ? s.dailyTitle : this.weekly ? s.weeklyTitle : s.level(this.level.id), ts(34, '#ffffff', {
       fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 7
     })).setOrigin(0.5);
     this.goalText = this.add.text(w / 2, 112, '', ts(28, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5);
@@ -117,7 +120,7 @@ export class GameScene extends Phaser.Scene {
     // Undo: 3 per level (unlimited in Kid Mode). Not in the Daily Challenge or Family Garden, to keep them fair.
     this.history = [];
     this.undosLeft = this.kidMode ? Infinity : 3;
-    if (!this.daily && !this.family) {
+    if (!this.daily && !this.weekly && !this.family) {
       this.undoBtn = this.add.text(isRTL() ? 46 : w - 46, 172, '', ts(22, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#3f7fbf', padding: { x: 12, y: 4 }, rtl: false
       })).setOrigin(0.5).setInteractive({ useHandCursor: true });
@@ -127,7 +130,7 @@ export class GameScene extends Phaser.Scene {
     // Magic Water (wild card): tap the button, then tap any plant to grow it one size. Free move.
     this.streak = 0;
     this.waterArmed = false;
-    if (!this.daily && !this.family) {
+    if (!this.daily && !this.weekly && !this.family) {
       this.waterBtn = this.add.text(isRTL() ? w - 46 : 46, 172, '', ts(22, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#2f8fd6', padding: { x: 12, y: 4 }, rtl: false
       })).setOrigin(0.5).setInteractive({ useHandCursor: true });
@@ -198,12 +201,12 @@ export class GameScene extends Phaser.Scene {
     this.lastAction = this.time.now;
     this.time.addEvent({ delay: 1000, loop: true, callback: () => this.maybeHint() });
     // Story beat before the first level of each world, then the tutorial on level 1
-    const intro = !this.family && !this.daily && !this.custom ? beatFor('before', this.level.id) : undefined;
+    const intro = !this.family && !this.daily && !this.weekly && !this.custom ? beatFor('before', this.level.id) : undefined;
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || [11, 21, 31, 41, 51, 61].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -351,7 +354,7 @@ export class GameScene extends Phaser.Scene {
       if (lvl >= 4) this.questDone(track('grow4'));
       if (this.streak === 3) this.questDone(track('combo'));
       // Merge-5 bonus: every 5 merges in a row earns a Magic Water drop (not in Daily/Family)
-      if (this.streak % 5 === 0 && !this.daily && !this.family) {
+      if (this.streak % 5 === 0 && !this.daily && !this.weekly && !this.family) {
         addDrops(1);
         this.banner(t().streakReward);
       }
@@ -466,7 +469,7 @@ export class GameScene extends Phaser.Scene {
     if (won) {
       const used = this.level.moves - this.movesLeft;
       stars = this.kidMode ? 3 : used <= this.level.moves * 0.5 ? 3 : used <= this.level.moves * 0.75 ? 2 : 1;
-      if (this.daily || this.custom) {
+      if (this.daily || this.weekly || this.custom) {
         this.score += this.movesLeft * 10; // bonus for moves left over
       } else {
         const data = load();
@@ -482,10 +485,11 @@ export class GameScene extends Phaser.Scene {
       Sfx.lose();
     }
     if (this.daily) { newBest = recordDaily(this.score, won); this.toast(dailyAlbum(won)); }
+    const ribbon = this.weekly && recordWeekly(won);
     this.time.delayedCall(900, () => { trophyToast(this, checkTrophies()); this.toast(checkVisitors()); });
 
     // Chapter ending story (levels 10, 20, 30), then the result card
-    const story = won && !this.daily && !this.custom ? beatFor('after', this.level.id) : undefined;
+    const story = won && !this.daily && !this.weekly && !this.custom ? beatFor('after', this.level.id) : undefined;
     this.time.delayedCall(450, () => this.withStory(story, () => {
       this.add.rectangle(w / 2, h / 2, w, h, 0x000000, 0.45).setDepth(20).setInteractive();
       const card = this.add.graphics().setDepth(21);
@@ -494,6 +498,9 @@ export class GameScene extends Phaser.Scene {
       this.add.text(w / 2, h / 2 - 150, won ? s.won : s.lost, ts(32, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
       const scoreLine = this.daily ? `${s.score(this.score)}   ·   ${s.best(dailyStatus().best)}` : s.score(this.score);
       this.add.text(w / 2, h / 2 - 102, scoreLine, ts(22, '#5a3b22')).setOrigin(0.5).setDepth(22);
+      if (ribbon) {
+        this.add.text(w / 2, h / 2 - 70, s.weeklyRibbon(WEEKLY_DROPS), ts(20, '#c97a00', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
+      }
       if (newBest && this.score > 0) {
         this.add.text(w / 2, h / 2 - 70, s.newBest, ts(20, '#c97a00', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(22);
       }
@@ -508,21 +515,26 @@ export class GameScene extends Phaser.Scene {
         this.add.text(w / 2, h / 2 - 15, s.tryAgain, ts(32, '#5a3b22')).setOrigin(0.5).setDepth(22);
       }
 
-      const next = !this.daily && !this.custom && won && this.level.id < LEVELS.length;
-      const retry = !won || this.daily || !!this.custom;
+      const challenge = this.daily || this.weekly;
+      const next = !challenge && !this.custom && won && this.level.id < LEVELS.length;
+      const retry = !won || challenge || !!this.custom;
       const label = next ? s.next : retry ? s.retry : s.menuBtn;
       // Daily Challenge: the main button shares the room with a Share button
-      const bx = this.daily ? w / 2 - 92 : w / 2;
+      const bx = challenge ? w / 2 - 92 : w / 2;
       const b1 = button(this, bx, h / 2 + 70, label, () => {
         if (next) this.scene.start('Game', { levelId: this.level.id + 1 });
-        else if (retry) this.scene.restart({ levelId: this.level.id, daily: this.daily, custom: this.custom ?? undefined });
+        else if (retry) this.scene.restart({ levelId: this.level.id, daily: this.daily, weekly: this.weekly, custom: this.custom ?? undefined });
         else this.scene.start('Menu');
-      }, this.daily ? 170 : 280, 0xe0762b);
+      }, challenge ? 170 : 280, 0xe0762b);
       b1.container.setDepth(22);
       if (this.daily) {
         const ds = dailyStatus();
         const text = dailyText({ date: todayKey(), won, stars, score: this.score, streak: ds.streak, best: ds.best, lang: lang() });
         this.shareButton(w / 2 + 92, h / 2 + 70, text);
+      }
+      if (this.weekly) {
+        const ws = weeklyStatus();
+        this.shareButton(w / 2 + 92, h / 2 + 70, weeklyText({ week: weekKey(), won, stars, score: this.score, ribbons: ws.ribbons, lang: lang() }));
       }
       const b2 = button(this, w / 2, h / 2 + 145, this.custom ? s.editorTitle : s.menuBtn, () => this.custom ? this.scene.start('Editor', { custom: this.custom }) : this.scene.start('Menu'), 280);
       b2.container.setDepth(22);

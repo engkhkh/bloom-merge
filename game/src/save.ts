@@ -24,6 +24,9 @@ export interface SaveData {
   markers?: boolean;
   bigText?: boolean;
   drops?: number;                       // Magic Water boosters
+  weeklyKey?: string;                   // Weekly Garden Show: the week last played (e.g. 2026-W51)
+  weeklyWon?: boolean;                  // won this week's show
+  ribbons?: number;                     // Garden Show ribbons won, one per week
   quests?: { date: string; progress: Record<string, number>; claimed: string[] };
   story?: string[];                     // story beats already shown
   zenBest?: number;                     // Zen Garden high score

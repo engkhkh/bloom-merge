@@ -10,7 +10,7 @@ One codebase runs on the **web**, **Android**, **iPhone** and **Windows/Mac**.
 
 ## Features
 - 70 levels in seven worlds: Sunny Meadow, Rocky Garden (rocks block cells), Frozen Pond (frozen plants thaw when you merge next to them), Weedy Orchard (spreading weeds you pull out by merging next to them), Busy Burrow (hopping hamsters you box in for a sprout) Windy Hills (gusts slide every plant one way, and matching plants that bump together merge) and Golden Terrace (when the sun shines, plants on golden patches grow a stage)
-- 🏆 22 trophies, each with a 💧 reward
+- 🏆 23 trophies, each with a 💧 reward
 - ∞ Zen Garden: endless mode with a best score (harvest Apple Trees to make room)
 - 📅 Daily Challenge: the same puzzle for everyone each day, with best score and 🔥 streak
 - 📜 Daily Quests that reward 💧 Magic Water (grow any plant one size), and merge combos

@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.16.0',
+    en: [
+      '🎀 Weekly Garden Show: a new puzzle every week, next to the Play button',
+      '🌬️☀️ Each week borrows a twist from another world: rocks and ice, weeds, wind or sunshine',
+      '💧 Win it for a ribbon and 3 Magic Water, plus a new trophy'
+    ],
+    ar: [
+      '🎀 معرض الحديقة الأسبوعي: لغز جديد كل أسبوع بجانب زر اللعب',
+      '🌬️☀️ كل أسبوع فكرة من عالم آخر: صخور وجليد، أعشاب، رياح أو شمس',
+      '💧 اربحه لتحصل على شريطة و3 من الماء السحري، وكأس جديدة'
+    ]
+  },
+  {
     version: '1.15.0',
     en: [
       '☀️ Sunny patches in the Level Editor: tap a square until it turns golden',

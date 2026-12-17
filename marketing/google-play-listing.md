@@ -19,7 +19,7 @@ Short description (79/80):
 Merge seeds into flowers and trees, and help Granny Salma's garden bloom again!
 ```
 
-Full description (1881/4000):
+Full description (1961/4000):
 ```
 Grow a beautiful garden one merge at a time! 🌱
 
@@ -34,8 +34,9 @@ Features
 • Simple drag-and-drop play that anyone can learn in seconds
 • 70 levels in 7 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills and Golden Terrace
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 22 trophies to earn
+• 🏆 23 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
+• 🎀 Weekly Garden Show: a new puzzle every week with a twist from another world
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
 • 📖 Garden Album: 20 animal friends to collect, who come to visit your garden
@@ -64,7 +65,7 @@ Plant your first seed today! 🌻
 ادمج البذور لتصبح أزهارًا وأشجارًا، وساعد الجدة سلمى لتزهر حديقتها من جديد!
 ```
 
-الوصف الكامل (1615/4000):
+الوصف الكامل (1680/4000):
 ```
 ازرع حديقة جميلة خطوة بخطوة! 🌱
 
@@ -79,8 +80,9 @@ Plant your first seed today! 🌻
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
 • 70 مرحلة في 7 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 22 كأسًا لتجمعها
+• 🏆 23 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
+• 🎀 معرض الحديقة الأسبوعي: لغز جديد كل أسبوع مع فكرة من عالم آخر
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
 • 📖 ألبوم الحديقة: 20 حيوانًا لتجمعها وتزور حديقتك

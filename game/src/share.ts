@@ -27,6 +27,24 @@ export function dailyText(r: DailyResult): string {
   ].join('\n');
 }
 
+export interface WeeklyResult { week: string; won: boolean; stars: number; score: number; ribbons: number; lang: 'en' | 'ar'; }
+
+export function weeklyText(r: WeeklyResult): string {
+  const stars = r.won ? '⭐'.repeat(r.stars) + '☆'.repeat(3 - r.stars) : '🍂';
+  if (r.lang === 'ar') {
+    return [
+      `🎀 حديقة الدمج · معرض الحديقة الأسبوعي ${r.week}`,
+      `${stars} ${r.score} نقطة${r.ribbons > 0 ? ` · 🎀 ${r.ribbons}` : ''}`,
+      `العب نفس اللغز: ${GAME_URL}`
+    ].join('\n');
+  }
+  return [
+    `🎀 Bloom Merge Garden Show · ${r.week}`,
+    `${stars} ${r.score} points${r.ribbons > 0 ? ` · 🎀 ${r.ribbons} ribbon${r.ribbons === 1 ? '' : 's'}` : ''}`,
+    `Play the same puzzle: ${GAME_URL}`
+  ].join('\n');
+}
+
 export function zenText(r: ZenResult): string {
   if (r.lang === 'ar') {
     return [`🧘 حديقة الدمج · الحديقة الهادئة`, `${chain(r.topPlant)} ${r.score} نقطة (أفضل نتيجة ${r.best})`, `هل تستطيع التغلب علي؟ ${GAME_URL}`].join('\n');

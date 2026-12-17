@@ -103,12 +103,13 @@ It then opens full-screen like a normal app and works offline.
   - The **Level Editor** has a Wind row (Off, or a gust every 2–6 moves); tap the arrows under it to cycle the directions (`WIND_PATTERNS` in `custom.ts`). Share codes add `-W<every><dirs>` at the end, e.g. `BM-3-2-40-8-4821-W3RL`; codes without it still work (v1.13).
 - **World 7: Golden Terrace** (levels 61–70, v1.14). `sun` (patch cells) and `sunEvery` in `levels.ts`. `Board.shine()` grows every unfrozen plant on a sunny patch by one stage (Apple Trees stay). The sun shines after the new seed appears and before any wind gust; a countdown sits above the board, next to the wind one when a level has both (level 68). Lizard visitor and a Golden Terrace trophy.
   - The **Level Editor** obstacle painter has a fifth tile, a sunny patch (`S` in the code's 25-character map); custom levels with sun shine every 3 moves. Sunny patches do not raise the difficulty and count as open squares (v1.15).
+- **Weekly Garden Show** (v1.16, `src/weekly.ts`): one seeded puzzle per ISO week (`weekKey()`, e.g. 2026-W51), the same for everyone. The week number picks a twist from `WEEKLY_THEMES` (rocks and ice, weeds, wind, sun; sunny weeks always aim for an Apple Tree). No undo or Magic Water, like the Daily Challenge. The first win each week gives a ribbon 🎀 (`ribbons` in the save) and 3 Magic Water; a 🎀 trophy for 3 ribbons. The button sits beside Play with a red "!" until this week is won. A test checks that every week of 2027 is winnable.
 
 ### Added in version 1.5
 - **🧱 Editor obstacles:** an optional 25-character map in the share code (`.` empty, `R` rock, `W` weed, `I` frozen sprout), e.g. `BM-3-2-40-8-9613-R...R.I.....W.....I.R...W`. `toLevel()` turns it into `rocks` / `weeds` / `ice`.
 
 ### Added in version 1.4
-- **🏆 Trophies** (`src/trophies.ts`, `TrophiesScene`): 22 goals computed from your save. `checkTrophies()` runs on the menu and at the end of every game, quest or planting; each new trophy gives +1 💧. Extra counters live in `save.trophyStats` (harvests, quests, bestCombo).
+- **🏆 Trophies** (`src/trophies.ts`, `TrophiesScene`): 23 goals computed from your save. `checkTrophies()` runs on the menu and at the end of every game, quest or planting; each new trophy gives +1 💧. Extra counters live in `save.trophyStats` (harvests, quests, bestCombo).
 
 ### Added in version 1.3
 - **🔁 Transfer progress** (Settings → Transfer): a `BLOOM1.…` code holds all your progress (`src/transfer.ts`). Copy it on one device and paste it on another; loading replaces that device's progress. It works across the website, Android and Windows without accounts.
