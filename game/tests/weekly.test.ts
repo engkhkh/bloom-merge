@@ -19,10 +19,12 @@ describe('Weekly Garden Show', () => {
   it('gives the same puzzle all week and a new twist each week', async () => {
     const { weeklyLevel, weeklyTheme } = await import('../src/weekly');
     expect(weeklyLevel('2027-W05')).toEqual(weeklyLevel('2027-W05'));
-    const themes = new Set(['2027-W01', '2027-W02', '2027-W03', '2027-W04'].map(k => weeklyTheme(k)));
-    expect(themes.size).toBe(4);
+    const themes = new Set(['2027-W01', '2027-W02', '2027-W03', '2027-W04', '2027-W05'].map(k => weeklyTheme(k)));
+    expect(themes.size).toBe(5);
     expect(weeklyLevel('2027-W02')).toHaveProperty('windEvery');  // week 2 → wind
     expect(weeklyLevel('2027-W03')).toHaveProperty('sun');        // week 3 → sun
+    expect(weeklyLevel('2027-W04')).toHaveProperty('dark');       // week 4 → night (from 2027)
+    expect(weeklyTheme('2026-W51')).toBe('sun');                  // 2026 weeks keep their twist
   });
 
   it('gives a ribbon and Magic Water for the first win only', async () => {

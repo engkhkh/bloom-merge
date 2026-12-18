@@ -6,7 +6,8 @@ import { Level } from './levels';
 import { load, save } from './save';
 import { seededRandom, dailySeed } from './daily';
 
-export const WEEKLY_THEMES = ['rocks', 'weeds', 'wind', 'sun'] as const;
+// 'night' joins from 2027, so the weeks of 2026 keep the puzzles players already saw
+export const WEEKLY_THEMES = ['rocks', 'weeds', 'wind', 'sun', 'night'] as const;
 export type WeeklyTheme = typeof WEEKLY_THEMES[number];
 export const WEEKLY_DROPS = 3;
 
@@ -23,12 +24,13 @@ export function weekKey(d = new Date()): string {
 export function weeklySeed(key = weekKey()): number { return dailySeed(`show-${key}`); }
 
 export function weeklyTheme(key = weekKey()): WeeklyTheme {
-  return WEEKLY_THEMES[Number(key.slice(-2)) % WEEKLY_THEMES.length];
+  const themes = Number(key.slice(0, 4)) >= 2027 ? WEEKLY_THEMES.length : 4;
+  return WEEKLY_THEMES[Number(key.slice(-2)) % themes];
 }
 
 /** Which world's music fits this week's twist */
 export function weeklyMusicLevel(key = weekKey()): number {
-  return { rocks: 15, weeds: 35, wind: 55, sun: 65 }[weeklyTheme(key)];
+  return { rocks: 15, weeds: 35, wind: 55, sun: 65, night: 75 }[weeklyTheme(key)];
 }
 
 /** This week's puzzle, built from the week */
@@ -50,6 +52,7 @@ export function weeklyLevel(key = weekKey()): Level {
   if (theme === 'weeds') { level.weeds = pick(2); level.weedEvery = 5; level.moves += 8; }
   if (theme === 'wind') { level.windEvery = 4; level.windDirs = ['rdlu', 'rl', 'ud'][Math.floor(r() * 3)]; level.moves += 6; }
   // sunny weeks always aim for an Apple Tree, so the sun can never overgrow the goal
+  if (theme === 'night') { level.dark = pick(7); level.moves += 12; }
   if (theme === 'sun') { level.sun = pick(2); level.sunEvery = 4; level.goalLevel = 5; level.goalCount = 1; level.moves = 44; }
   return level;
 }

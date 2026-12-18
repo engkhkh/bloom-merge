@@ -170,7 +170,7 @@ export class EditorScene extends Phaser.Scene {
     this.codeInput = undefined;
   }
 
-  /** Paint rocks, weeds and ice on a 5×5 map: tap a cell to cycle empty → rock → weed → ice → sun */
+  /** Paint rocks, weeds and ice on a 5×5 map: tap a cell to cycle empty → rock → weed → ice → sun → dark */
   private openObstacles() {
     const s = t();
     const w = this.scale.width, h = this.scale.height;
@@ -181,10 +181,12 @@ export class EditorScene extends Phaser.Scene {
     card.lineStyle(6, 0x6b737b, 1); card.strokeRoundedRect(24, 110, w - 48, 700, 28);
     objs.push(card);
     objs.push(this.add.text(w / 2, 150, s.edObstaclesTitle, ts(28, '#2f5d2a', { fontStyle: 'bold' })).setOrigin(0.5).setDepth(42));
-    objs.push(this.add.text(w / 2, 196, s.edObstaclesHelp, ts(16, '#5a3b22', { align: 'center', wordWrap: { width: w - 100 } })).setOrigin(0.5).setDepth(42));
+    const help = this.add.text(w / 2, 176, s.edObstaclesHelp, ts(14, '#5a3b22', { align: 'center', wordWrap: { width: w - 90 } })).setOrigin(0.5, 0).setDepth(42);
+    objs.push(help);
 
     const cell = 80, gap = 6, size = 5 * cell + 4 * gap;
-    const x0 = (w - size) / 2, y0 = 240;
+    // the grid starts below the help text, however many lines it takes
+    const x0 = (w - size) / 2, y0 = Math.max(240, Math.min(300, help.y + help.height + 10));
     let tiles = this.c.tiles ?? EMPTY_TILES;
     const layer: Phaser.GameObjects.GameObject[] = [];
     const draw = () => {
@@ -198,6 +200,12 @@ export class EditorScene extends Phaser.Scene {
         const tile = tiles[i];
         if (tile === 'R') { const r = drawRock(this, cx, cy, cell); r.setDepth(43); layer.push(r); }
         if (tile === 'S') { const g2 = drawSunPatch(this, cx, cy, cell); g2.setDepth(43); layer.push(g2, this.add.text(cx, cy, '☀️', { fontSize: '30px' }).setOrigin(0.5).setDepth(43).setAlpha(0.8)); }
+        if (tile === 'D') {
+          const g3 = this.add.graphics().setDepth(43);
+          g3.fillStyle(0x1d2148, 0.95); g3.fillRoundedRect(cx - cell / 2, cy - cell / 2, cell, cell, 12);
+          g3.fillStyle(0xfff6c8, 0.85); [[-22, -20], [18, -24], [22, 16], [-16, 20]].forEach(([dx, dy]) => g3.fillCircle(cx + dx, cy + dy, 2));
+          layer.push(g3, this.add.text(cx, cy, '🌙', { fontSize: '28px' }).setOrigin(0.5).setDepth(43));
+        }
         if (tile === 'W') layer.push(this.add.text(cx, cy + 3, '🌿', { fontSize: '46px' }).setOrigin(0.5).setDepth(43));
         if (tile === 'I') {
           const c = this.add.container(cx, cy).setDepth(43);
@@ -209,7 +217,7 @@ export class EditorScene extends Phaser.Scene {
         hit.on('pointerup', () => {
           const next = cycleTile(tiles, i);
           // keep at least 8 open cells so the puzzle can be played
-          if ([...next].filter(x => x === '.' || x === 'S').length < 8) { Sfx.bad(); return; }
+          if ([...next].filter(x => x === '.' || x === 'S' || x === 'D').length < 8) { Sfx.bad(); return; }
           tiles = next; Sfx.pick(); draw();
         });
         layer.push(hit);
@@ -217,7 +225,7 @@ export class EditorScene extends Phaser.Scene {
     };
     draw();
     const done = button(this, w / 2 + 92, 750, s.edDone, () => {
-      this.c.tiles = /[RWIS]/.test(tiles) ? tiles : undefined;
+      this.c.tiles = /[RWISD]/.test(tiles) ? tiles : undefined;
       layer.forEach(o => o.destroy()); objs.forEach(o => o.destroy());
       this.refresh();
     }, 170, 0x4e8a46);

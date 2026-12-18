@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.0 (18 Dec 2026) – Night in the Level Editor
+- The obstacle painter has a sixth tile: a dark square, after the sunny patch. Plants on it stay hidden until you merge next to it, like World 8
+- Puzzle codes carry the dark squares, so friends get the same night
+- From 2027 the Weekly Garden Show rotates through five twists, adding a night puzzle (this year's weeks stay the same)
+- The painter's help text no longer runs into its title
+- 149 tests, including every Weekly show of 2027
+
 ## 1.18.0 (18 Dec 2026) – World 8: Moonlit Garden
 - 10 new levels (71–80). At night, plants on dark squares are hidden ❔; merge next to one and fireflies light the square for good
 - Later levels mix the night with rocks, ice, sunshine, wind and weeds

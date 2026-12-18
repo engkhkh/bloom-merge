@@ -59,12 +59,12 @@ describe('Level Editor obstacles', () => {
     expect(fromCode('BM-3-2-40-8-1036')).toEqual({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036 });
     expect(toCode({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036, tiles: '.'.repeat(25) })).toBe('BM-3-2-40-8-1036');
   });
-  it('cycles a tile: empty → rock → weed → ice → sun → empty', async () => {
+  it('cycles a tile: empty → rock → weed → ice → sun → dark → empty', async () => {
     const { cycleTile } = await import('../src/custom');
     let t = '.'.repeat(25);
     const seen: string[] = [];
-    for (let i = 0; i < 5; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
-    expect(seen).toEqual(['R', 'W', 'I', 'S', '.']);
+    for (let i = 0; i < 6; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
+    expect(seen).toEqual(['R', 'W', 'I', 'S', 'D', '.']);
   });
 });
 
@@ -94,8 +94,18 @@ describe('Puzzle codes with sunny patches', () => {
     expect(fromCode(toCode(c))).toEqual(c);
     expect(toLevel(c)).toMatchObject({ rocks: [4], sun: [0], sunEvery: 3 });
     expect(cycleTile('I'.padEnd(25, '.'), 0)[0]).toBe('S');
-    expect(cycleTile(tiles, 0)[0]).toBe('.');
+    expect(cycleTile(tiles, 0)[0]).toBe('D');
     // a sunny patch does not count as an obstacle for difficulty
     expect(difficulty({ ...c, tiles: 'S'.padEnd(25, '.') })).toBe(difficulty({ ...c, tiles: undefined }));
+  });
+});
+
+describe('Puzzle codes with dark squares', () => {
+  it('round-trips dark tiles into a moonlit level', async () => {
+    const { toCode, fromCode, toLevel } = await import('../src/custom');
+    const tiles = 'D.D..'.padEnd(25, '.');
+    const c = { goalLevel: 3, goalCount: 1, moves: 25, startSeeds: 8, seed: 7, tiles };
+    expect(fromCode(toCode(c))).toEqual(c);
+    expect(toLevel(c)).toMatchObject({ dark: [0, 2] });
   });
 });

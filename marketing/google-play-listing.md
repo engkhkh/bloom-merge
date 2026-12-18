@@ -19,7 +19,7 @@ Short description (79/80):
 Merge seeds into flowers and trees, and help Granny Salma's garden bloom again!
 ```
 
-Full description (2021/4000):
+Full description (2028/4000):
 ```
 Grow a beautiful garden one merge at a time! 🌱
 
@@ -41,7 +41,7 @@ Features
 • 🏡 My Garden: decorate your own garden with everything you grow
 • 📖 Garden Album: 21 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
-• ✏️ Level Editor: make your own puzzles, with rocks, weeds, ice, wind and sunshine, and share them with a code
+• ✏️ Level Editor: make your own puzzles, with rocks, weeds, ice, wind, sunshine and night, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
 • 🧸 Kid Mode: no move limit, no pressure, just play
 • ↶ Undo, hints and a gentle tutorial
@@ -65,7 +65,7 @@ Plant your first seed today! 🌻
 ادمج البذور لتصبح أزهارًا وأشجارًا، وساعد الجدة سلمى لتزهر حديقتها من جديد!
 ```
 
-الوصف الكامل (1724/4000):
+الوصف الكامل (1731/4000):
 ```
 ازرع حديقة جميلة خطوة بخطوة! 🌱
 
@@ -87,7 +87,7 @@ Plant your first seed today! 🌻
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
 • 📖 ألبوم الحديقة: 21 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
-• ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد والرياح والشمس وشاركها برمز
+• ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد والرياح والشمس والليل وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد
 • 🧸 وضع الأطفال: بدون حد للحركات وبدون ضغط
 • ↶ تراجع وتلميحات ودرس تعليمي لطيف

@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.19.0',
+    en: [
+      '🌙 Dark squares in the Level Editor: tap a square past the sunny patch',
+      '🔑 Friends get the same night from your puzzle code',
+      '🎀 From 2027 the Weekly Garden Show can be a night puzzle too'
+    ],
+    ar: [
+      '🌙 مربعات مظلمة في محرر المراحل: المس المربع بعد البقعة المشمسة',
+      '🔑 أصدقاؤك يحصلون على نفس الليل من رمز لغزك',
+      '🎀 من 2027 قد يكون معرض الحديقة الأسبوعي لغزًا ليليًا أيضًا'
+    ]
+  },
+  {
     version: '1.18.0',
     en: [
       '🌙 World 8: Moonlit Garden, 10 new levels',
