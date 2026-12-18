@@ -28,7 +28,7 @@ const GAP = 8;
 
 type Tile = Phaser.GameObjects.Container;
 
-interface Snapshot { cells: (number | null)[]; frozen: number[]; weeds: number[]; critters: number[]; movesMade: number; score: number; movesLeft: number; }
+interface Snapshot { cells: (number | null)[]; frozen: number[]; dark: number[]; weeds: number[]; critters: number[]; movesMade: number; score: number; movesLeft: number; }
 
 export class GameScene extends Phaser.Scene {
   private board!: Board;
@@ -49,7 +49,8 @@ export class GameScene extends Phaser.Scene {
   private movesMade = 0;
   private windText?: Phaser.GameObjects.Text;   // World 6: which way the next gust blows, and when
   private gusting = false;
-  private sunText?: Phaser.GameObjects.Text;    // World 7: moves until the sun shines
+  private sunText?: Phaser.GameObjects.Text;
+  private darkSprites = new Map<number, Phaser.GameObjects.GameObject>();   // World 8 night overlays    // World 7: moves until the sun shines
   private weedSprites = new Map<number, Phaser.GameObjects.Text>();
   private critterSprites = new Map<number, Phaser.GameObjects.Text>();
   private goalText!: Phaser.GameObjects.Text;
@@ -150,6 +151,10 @@ export class GameScene extends Phaser.Scene {
     // Sunny patches (World 7 levels)
     this.board.sunny = new Set(this.level.sun ?? []);
     this.board.sunny.forEach(i => { const { x, y } = this.cellPos(i); drawSunPatch(this, x, y, CELL); });
+    // Dark squares (World 8 levels)
+    this.board.dark = new Set(this.level.dark ?? []);
+    this.darkSprites = new Map();
+    this.drawDark();
     // Weeds (World 4 levels)
     this.movesMade = 0;
     this.weedSprites = new Map();
@@ -205,8 +210,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61, 71].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 71 ? t().darkTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -277,8 +282,18 @@ export class GameScene extends Phaser.Scene {
     if (level === null) { this.tiles[i] = null; return; }
     const { x, y } = this.cellPos(i);
     const c = this.add.container(x, y);
-    c.add(makeBadge(this, level, CELL));
-    c.add(this.add.text(0, -2, ITEMS[level], { fontSize: '52px' }).setOrigin(0.5));
+    if (this.board.dark.has(i)) {
+      // hidden in the dark: a moonlit bud you can still move, but you can't tell what it is
+      const g = this.add.graphics();
+      g.fillStyle(0x000000, 0.25); g.fillCircle(0, 4, CELL * 0.42);
+      g.fillStyle(0x4a4f7a, 1); g.fillCircle(0, 0, CELL * 0.42);
+      g.lineStyle(3, 0x9aa3e0, 0.9); g.strokeCircle(0, 0, CELL * 0.42);
+      c.add(g);
+      c.add(this.add.text(0, 0, '❔', { fontSize: '40px' }).setOrigin(0.5));
+    } else {
+      c.add(makeBadge(this, level, CELL));
+      c.add(this.add.text(0, -2, ITEMS[level], { fontSize: '52px' }).setOrigin(0.5));
+    }
     c.setSize(CELL, CELL);
     c.setData('cell', i);
     this.tiles[i] = c;
@@ -348,6 +363,7 @@ export class GameScene extends Phaser.Scene {
       this.burst(to, lvl);
       this.floatText(to, combo ? `+${pts}  ${t().comboX2}` : `+${pts}`);
       this.board.thawAround(to).forEach(n => this.thaw(n));
+      this.board.lightAround(to).forEach(n => this.light(n));
       this.board.pullWeedsAround(to).forEach(n => this.pullWeed(n));
       this.questDone(track('merge'));
       if (lvl === 3) this.questDone(track('grow3'));
@@ -594,6 +610,33 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Crack the ice on a plant: shards fly off and it becomes playable */
+  /** Night overlays on every dark square (World 8) */
+  private drawDark() {
+    this.darkSprites.forEach(o => o.destroy());
+    this.darkSprites.clear();
+    this.board.dark.forEach(i => {
+      const { x, y } = this.cellPos(i);
+      const g = this.add.graphics().setDepth(-3);
+      g.fillStyle(0x1d2148, 0.85); g.fillRoundedRect(x - CELL / 2 + 3, y - CELL / 2 + 3, CELL - 6, CELL - 8, 12);
+      g.fillStyle(0xfff6c8, 0.8);
+      [[-26, -24], [22, -28], [28, 18], [-20, 24], [4, -6]].forEach(([dx, dy], k) => g.fillCircle(x + dx, y + dy, k === 4 ? 1.5 : 2));
+      this.darkSprites.set(i, g);
+    });
+  }
+
+  /** Fireflies light a dark square: the overlay fades and the plant on it shows */
+  private light(i: number) {
+    const o = this.darkSprites.get(i) as Phaser.GameObjects.Graphics | undefined;
+    this.darkSprites.delete(i);
+    if (o) this.tweens.add({ targets: o, alpha: 0, duration: 400, onComplete: () => o.destroy() });
+    const { x, y } = this.cellPos(i);
+    if (motionOK()) for (let k = 0; k < 5; k++) {
+      const f = this.add.circle(x + Phaser.Math.Between(-30, 30), y + Phaser.Math.Between(-30, 30), 4, 0xfff27a, 1).setDepth(15);
+      this.tweens.add({ targets: f, y: f.y - Phaser.Math.Between(30, 70), alpha: 0, duration: 700 + k * 80, ease: 'Sine.Out', onComplete: () => f.destroy() });
+    }
+    this.time.delayedCall(150, () => this.makeTile(i));
+  }
+
   private thaw(i: number) {
     const { x, y } = this.cellPos(i);
     for (let k = 0; k < 8; k++) {
@@ -686,7 +729,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private snapshot(): Snapshot {
-    return { cells: [...this.board.cells], frozen: [...this.board.frozen], weeds: [...this.board.weeds], critters: [...this.board.critters], movesMade: this.movesMade, score: this.score, movesLeft: this.movesLeft };
+    return { cells: [...this.board.cells], frozen: [...this.board.frozen], dark: [...this.board.dark], weeds: [...this.board.weeds], critters: [...this.board.critters], movesMade: this.movesMade, score: this.score, movesLeft: this.movesLeft };
   }
 
   /** Take back the last move: restores the board, score and moves */
@@ -698,6 +741,8 @@ export class GameScene extends Phaser.Scene {
     this.board.cells = [...snap.cells];
     this.board.frozen = new Set(snap.frozen);
     this.board.weeds = new Set(snap.weeds);
+    this.board.dark = new Set(snap.dark ?? []);
+    this.drawDark();
     this.movesMade = snap.movesMade;
     this.weedSprites.forEach(w => w.destroy());
     this.weedSprites.clear();
@@ -744,6 +789,7 @@ export class GameScene extends Phaser.Scene {
     }
     this.toast(recordMerge(lvl));
     this.board.thawAround(i).forEach(n => this.thaw(n));
+    this.board.lightAround(i).forEach(n => this.light(n));
     this.board.pullWeedsAround(i).forEach(n => this.pullWeed(n));
     if (lvl === 3) this.questDone(track('grow3'));
     if (lvl >= 4) this.questDone(track('grow4'));

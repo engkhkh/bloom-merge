@@ -10,6 +10,7 @@ describe('Music themes', () => {
     expect(themeFor({ levelId: 50 })).toBe('burrow');
     expect(themeFor({ levelId: 55 })).toBe('windy');
     expect(themeFor({ levelId: 65 })).toBe('golden');
+    expect(themeFor({ levelId: 75 })).toBe('moonlit');
     expect(new Set(['meadow', 'rocky', 'frozen', 'orchard', 'burrow'].map(id => JSON.stringify(THEMES[id as keyof typeof THEMES].melody))).size).toBe(5);
   });
   it('menu, Zen, and Ramadan/Eid override', () => {

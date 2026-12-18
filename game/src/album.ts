@@ -45,7 +45,9 @@ export const VISITORS: Visitor[] = [
   // Added in 1.12
   { id: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', ar: 'فراشة' }, hint: { en: 'Finish Windy Hills', ar: 'أنهِ التلال العاصفة' }, check: (_s, d) => worldDone(d, 51, 60) },
   // Added in 1.14
-  { id: 'lizard', emoji: '🦎', name: { en: 'Lizard', ar: 'سحلية' }, hint: { en: 'Finish Golden Terrace', ar: 'أنهِ المدرّجات الذهبية' }, check: (_s, d) => worldDone(d, 61, 70) }
+  { id: 'lizard', emoji: '🦎', name: { en: 'Lizard', ar: 'سحلية' }, hint: { en: 'Finish Golden Terrace', ar: 'أنهِ المدرّجات الذهبية' }, check: (_s, d) => worldDone(d, 61, 70) },
+  // Added in 1.18
+  { id: 'owl', emoji: '🦉', name: { en: 'Owl', ar: 'بومة' }, hint: { en: 'Finish Moonlit Garden', ar: 'أنهِ حديقة القمر' }, check: (_s, d) => worldDone(d, 71, 80) }
 ];
 
 export function stats(d: SaveData = load()): Stats {

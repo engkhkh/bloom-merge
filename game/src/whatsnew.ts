@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.18.0',
+    en: [
+      '🌙 World 8: Moonlit Garden, 10 new levels',
+      '❔ Plants on dark squares are hidden. Merge next to them and fireflies light them up',
+      '🦉 A new Album friend and a new trophy to find'
+    ],
+    ar: [
+      '🌙 العالم 8: حديقة القمر، 10 مراحل جديدة',
+      '❔ النباتات على المربعات المظلمة مخفية. ادمج بجانبها لتضيئها اليراعات',
+      '🦉 صديق جديد في الألبوم وكأس جديدة'
+    ]
+  },
+  {
     version: '1.17.0',
     en: [
       '📊 My Stats: all your garden numbers on one page (open it from Trophies)',

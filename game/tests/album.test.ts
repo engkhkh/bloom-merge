@@ -12,10 +12,10 @@ const { save, load } = await import('../src/save');
 describe('Garden Album', () => {
   beforeEach(() => { for (const k of Object.keys(store)) delete store[k]; });
 
-  it('has 20 unique visitors in both languages', () => {
-    expect(VISITORS.length).toBe(20);
-    expect(new Set(VISITORS.map(v => v.id)).size).toBe(20);
-    expect(new Set(VISITORS.map(v => v.emoji)).size).toBe(20);
+  it('has 21 unique visitors in both languages', () => {
+    expect(VISITORS.length).toBe(21);
+    expect(new Set(VISITORS.map(v => v.id)).size).toBe(21);
+    expect(new Set(VISITORS.map(v => v.emoji)).size).toBe(21);
     for (const v of VISITORS) { expect(v.name.ar).toBeTruthy(); expect(v.hint.ar).toBeTruthy(); }
   });
 

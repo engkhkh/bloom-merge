@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.18.0 (18 Dec 2026) – World 8: Moonlit Garden
+- 10 new levels (71–80). At night, plants on dark squares are hidden ❔; merge next to one and fireflies light the square for good
+- Later levels mix the night with rocks, ice, sunshine, wind and weeds
+- Granny Salma has new story pages, Moonlit Garden has a quiet lullaby tune
+- 🦉 Owl joins the Album (21 visitors) and a new 🌙 Finish Moonlit Garden trophy (24 trophies)
+- Store text and feature graphic: 80 levels in 8 worlds
+- 148 tests, including the bot check that all 80 levels are winnable
+
 ## 1.17.1 (18 Dec 2026)
 - My Garden: your Garden Show ribbons hang on a little fence in the corner of the lawn (tap it to see how many)
 - Store kit: new menu (English and Arabic), Trophies and My Garden screenshots for World 7 and the Weekly show

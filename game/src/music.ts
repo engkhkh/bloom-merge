@@ -2,7 +2,7 @@
 // Pure data + selection, so it can be tested without audio.
 import type { Season } from './season';
 
-export type ThemeId = 'menu' | 'meadow' | 'rocky' | 'frozen' | 'orchard' | 'burrow' | 'windy' | 'golden' | 'zen' | 'hijaz';
+export type ThemeId = 'menu' | 'meadow' | 'rocky' | 'frozen' | 'orchard' | 'burrow' | 'windy' | 'golden' | 'moonlit' | 'zen' | 'hijaz';
 
 export interface Theme {
   melody: number[];        // note frequencies, played one every other step
@@ -32,13 +32,15 @@ export const THEMES: Record<ThemeId, Theme> = {
   windy:   { melody: [D5, G5, B5, A5, Fs5, D5, E5, A5], bass: [147, 196, 123, 165], stepMs: 400, wave: 'sine', pattern: 3 },
   // warm and sunny, a gentle sway
   golden:  { melody: [C5, E5, G5, C6, B5, G5, A5, E5], bass: [131, 196, 175, 165], stepMs: 410, wave: 'triangle', pattern: 2 },
+  // a quiet lullaby
+  moonlit: { melody: [E5, G5, B5, G5, A5, E5, D5, E5], bass: [110, 131, 98, 123], stepMs: 560, wave: 'sine', pattern: 5 },
   // slow and calm
   zen:     { melody: [E5, G5, A5, C6, A5, G5], bass: [110, 131, 98], stepMs: 640, wave: 'sine', pattern: 2 },
   // Hijaz scale on D (D Eb F# G A Bb C): the familiar sound of Arabic music, for Ramadan and Eid
   hijaz:   { melody: [D5, Eb5, Fs5, G5, A5, G5, Fs5, Eb5, D5, C5, Bb4, A4], bass: [147, 98, 110, 147], stepMs: 480, wave: 'triangle', pattern: 1 }
 };
 
-const WORLD_THEMES: ThemeId[] = ['meadow', 'rocky', 'frozen', 'orchard', 'burrow', 'windy', 'golden'];
+const WORLD_THEMES: ThemeId[] = ['meadow', 'rocky', 'frozen', 'orchard', 'burrow', 'windy', 'golden', 'moonlit'];
 
 /** Which tune to play: Ramadan/Eid override everything; otherwise by screen and world */
 export function themeFor(opts: { levelId?: number; zen?: boolean; season?: Season }): ThemeId {

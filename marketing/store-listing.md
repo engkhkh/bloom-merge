@@ -26,14 +26,14 @@ Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandp
 
 **Features**
 • Simple drag-and-drop play that anyone can learn in seconds
-• 70 levels in 7 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills and Golden Terrace
+• 80 levels in 8 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills, Golden Terrace and Moonlit Garden
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 23 trophies to earn
+• 🏆 24 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 🎀 Weekly Garden Show: a new puzzle every week with a twist from another world
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
-• 📖 Garden Album: 20 animal friends to collect, who come to visit your garden
+• 📖 Garden Album: 21 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
 • ✏️ Level Editor: make your own puzzles, with rocks, weeds and ice, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
@@ -72,14 +72,14 @@ Plant your first seed today! 🌻
 
 **المميزات**
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 70 مرحلة في 7 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية
+• 80 مرحلة في 8 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية، حديقة القمر
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 23 كأسًا لتجمعها
+• 🏆 24 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 🎀 معرض الحديقة الأسبوعي: لغز جديد كل أسبوع مع فكرة من عالم آخر
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
-• 📖 ألبوم الحديقة: 20 حيوانًا لتجمعها وتزور حديقتك
+• 📖 ألبوم الحديقة: 21 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
 • ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد
@@ -105,7 +105,7 @@ Plant your first seed today! 🌻
 | `06-story-en.png` | Granny Salma's Windy Hills chapter |
 | `07-menu-ar.png` | Arabic menu, Ramadan garden, World 7 |
 | `08-editor-en.png` | Level Editor with wind and a share code |
-| `feature-graphic.png` | Google Play feature graphic (1024×500, "70 levels", v1.14) |
+| `feature-graphic.png` | Google Play feature graphic (1024×500, "80 levels", v1.18) |
 | `icon-512.png` | Store icon (512×512) |
 
 ## Links for the store forms

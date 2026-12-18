@@ -18,6 +18,8 @@ export class Board {
   critters = new Set<number>();
   /** Sunny patches (World 7): when the sun shines, the plant standing on each one grows a stage */
   sunny = new Set<number>();
+  /** Dark squares (World 8): the plant on one is hidden until a merge next to it lights the square */
+  dark = new Set<number>();
   /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
   harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
@@ -202,6 +204,13 @@ export class Board {
       grew.push(i);
     });
     return grew.sort((a, b) => a - b);
+  }
+
+  /** Fireflies (World 8): light the merge square and the squares next to it, for good. Returns the lit squares. */
+  lightAround(i: number): number[] {
+    const out: number[] = [];
+    for (const n of [i, ...this.neighbours(i)]) if (this.dark.delete(n)) out.push(n);
+    return out.sort((a, b) => a - b);
   }
 
   /** Thaw frozen plants next to (up/down/left/right of) a cell. Returns the thawed cells. */

@@ -15,6 +15,7 @@ export interface Level {
   windDirs?: string;    // gust directions in turn: r, l, u, d (default 'rdlu')
   sun?: number[];       // sunny patches (World 7)
   sunEvery?: number;    // the sun shines after this many moves
+  dark?: number[];      // dark squares (World 8): plants on them are hidden until lit
 }
 
 export const LEVELS: Level[] = [
@@ -93,7 +94,18 @@ export const LEVELS: Level[] = [
   { id: 67, goalLevel: 5, goalCount: 1, moves: 25, startSeeds: 10, sun: [2, 22], sunEvery: 3 },
   { id: 68, goalLevel: 4, goalCount: 3, moves: 90, startSeeds: 10, sun: [7, 17], sunEvery: 3, windEvery: 4, windDirs: 'lr' },
   { id: 69, goalLevel: 5, goalCount: 1, moves: 25, startSeeds: 10, rocks: [0, 4, 20, 24], sun: [12], sunEvery: 3 },
-  { id: 70, goalLevel: 5, goalCount: 2, moves: 30, startSeeds: 10, rocks: [12], sun: [6, 8, 16, 18], sunEvery: 4 }
+  { id: 70, goalLevel: 5, goalCount: 2, moves: 30, startSeeds: 10, rocks: [12], sun: [6, 8, 16, 18], sunEvery: 4 },
+  // World 8: Moonlit Garden – plants on dark squares are hidden until a merge next to them lets the fireflies light the square
+  { id: 71, goalLevel: 3, goalCount: 1, moves: 11, startSeeds: 8, dark: [6, 7, 8, 11, 13, 16, 17, 18] },
+  { id: 72, goalLevel: 3, goalCount: 2, moves: 20, startSeeds: 8, dark: [0, 1, 2, 3, 4, 20, 21, 22, 23, 24] },
+  { id: 73, goalLevel: 4, goalCount: 1, moves: 21, startSeeds: 10, dark: [0, 1, 5, 3, 4, 9, 15, 20, 21, 19, 23, 24] },
+  { id: 74, goalLevel: 3, goalCount: 3, moves: 30, startSeeds: 8, rocks: [12], dark: [6, 7, 8, 11, 13, 16, 17, 18] },
+  { id: 75, goalLevel: 4, goalCount: 1, moves: 18, startSeeds: 10, ice: [[0, 2], [4, 2]], dark: [1, 2, 3, 5, 9, 6, 8] },
+  { id: 76, goalLevel: 4, goalCount: 2, moves: 54, startSeeds: 10, sun: [12], sunEvery: 4, dark: [6, 8, 16, 18, 2, 10, 14, 22] },
+  { id: 77, goalLevel: 4, goalCount: 2, moves: 42, startSeeds: 10, rocks: [6, 18], dark: [7, 11, 12, 13, 17, 0, 24] },
+  { id: 78, goalLevel: 5, goalCount: 1, moves: 32, startSeeds: 10, windEvery: 4, windDirs: 'ud', dark: [10, 11, 12, 13, 14] },
+  { id: 79, goalLevel: 4, goalCount: 3, moves: 63, startSeeds: 10, weeds: [0, 24], weedEvery: 5, dark: [2, 10, 14, 22, 6, 18] },
+  { id: 80, goalLevel: 5, goalCount: 2, moves: 86, startSeeds: 10, rocks: [12], dark: [0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24] }
 ];
 
 export const LEVELS_PER_WORLD = 10;

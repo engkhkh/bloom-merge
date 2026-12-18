@@ -80,6 +80,16 @@ export const STORY: Beat[] = [
   { id: 'w7-end', when: 'after', level: 70, emoji: '👵', pages: [
     { en: 'My golden terraces are full of fruit again! Even a little lizard has come to warm up in the sun.',
       ar: 'امتلأت مدرّجاتي الذهبية بالثمار من جديد! حتى سحلية صغيرة جاءت لتتدفأ في الشمس.' },
+    { en: 'The sun is setting... Have you ever seen my garden by moonlight? Bring a lantern!',
+      ar: 'الشمس تغرب... هل رأيت حديقتي في ضوء القمر؟ أحضر فانوسًا!' }
+  ] },
+  { id: 'w8-start', when: 'before', level: 71, emoji: '🌙', pages: [
+    { en: 'At night the dark squares hide their plants. Merge next to them and my fireflies will light them up, one by one.',
+      ar: 'في الليل تخفي المربعات المظلمة نباتاتها. ادمج بجانبها وستضيئها اليراعات واحدًا تلو الآخر.' }
+  ] },
+  { id: 'w8-end', when: 'after', level: 80, emoji: '👵', pages: [
+    { en: 'The whole garden glows! Listen... an owl has come to say goodnight.',
+      ar: 'الحديقة كلها تتوهج! اسمع... جاءت بومة لتقول تصبح على خير.' },
     { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
       ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }
