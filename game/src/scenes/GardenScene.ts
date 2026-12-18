@@ -7,6 +7,7 @@ import { VISITORS, unlockedIds } from '../album';
 import { Sfx, buzz } from '../audio';
 import { track } from '../quests';
 import { checkTrophies } from '../trophies';
+import { load } from '../save';
 
 const LAWN_TOP = 250;
 const LAWN_BOTTOM = 720;
@@ -42,6 +43,29 @@ export class GardenScene extends Phaser.Scene {
     for (let i = 0; i < 40; i++) lawn.fillEllipse(Phaser.Math.Between(40, w - 40), Phaser.Math.Between(LAWN_TOP, LAWN_BOTTOM), 26, 8);
     const zone = this.add.zone(w / 2, (LAWN_TOP + LAWN_BOTTOM) / 2, w - 32, LAWN_BOTTOM - LAWN_TOP + 40).setInteractive().setDepth(2);
     zone.on('pointerup', (p: Phaser.Input.Pointer) => this.plantAt(p.worldX, p.worldY));
+
+    // Garden Show ribbons hang on a little fence in the corner of the lawn
+    const ribbons = load().ribbons ?? 0;
+    if (ribbons > 0) {
+      const fx = isRTL() ? 40 : w - 40;
+      const fence = this.add.container(fx, LAWN_TOP - 2).setDepth(9);
+      const g = this.add.graphics();
+      g.fillStyle(0xb5835a, 1);
+      g.fillRect(-34, -6, 68, 7); g.fillRect(-34, 8, 68, 7);
+      [-30, 0, 30].forEach(x => { g.fillRoundedRect(x - 4, -20, 8, 42, 3); });
+      fence.add(g);
+      const shown = Math.min(ribbons, 3);
+      for (let k = 0; k < shown; k++) fence.add(this.add.text(-30 + k * 30, -14, '🎀', { fontSize: '22px' }).setOrigin(0.5));
+      if (ribbons > 3) fence.add(this.add.text(0, 30, `×${ribbons}`, ts(16, '#5a3b22', { fontStyle: 'bold', rtl: false })).setOrigin(0.5));
+      const hit = this.add.zone(fx, LAWN_TOP + 4, 80, 60).setInteractive({ useHandCursor: true }).setDepth(2001);
+      hit.on('pointerup', () => {
+        Sfx.pick();
+        const note = this.add.text(w / 2, LAWN_TOP + 40, s.gardenRibbons(ribbons), ts(18, '#2f5d2a', {
+          fontStyle: 'bold', align: 'center', wordWrap: { width: w - 80 }, backgroundColor: '#fff3c4', padding: { x: 12, y: 6 }
+        })).setOrigin(0.5).setDepth(2002);
+        this.tweens.add({ targets: note, alpha: 0, delay: 2200, duration: 500, onComplete: () => note.destroy() });
+      });
+    }
 
     this.list.forEach(p => this.addPlant(p, false));
     this.drawTray();

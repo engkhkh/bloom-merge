@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.17.1 (18 Dec 2026)
+- My Garden: your Garden Show ribbons hang on a little fence in the corner of the lawn (tap it to see how many)
+- Store kit: new menu (English and Arabic), Trophies and My Garden screenshots for World 7 and the Weekly show
+
 ## 1.17.0 (18 Dec 2026) – My Stats
 - New My Stats page: 18 garden numbers on one page, from stars and merges to ribbons and animals (📊 button on the Trophies page)
 - Fix: the Trophies page now scrolls (drag or mouse wheel), so the last trophies can be reached; Menu and My Stats stay on top

@@ -97,13 +97,13 @@ Plant your first seed today! 🌻
 ## Screenshots (in the `screenshots` folder, 1080×1920, v1.8)
 | File | Shows |
 |---|---|
-| `01-menu-en.png` | Menu: World 6 Windy Hills with star total, Daily streak, trophies |
+| `01-menu-en.png` | Menu: World 7 Golden Terrace, the Weekly Garden Show button, Daily streak, trophies |
 | `02-wind-en.png` | Level 55 just after a gust of wind (World 6) |
 | `03-ice-en.png` | Level 24: frozen plants (winter garden) |
 | `04-garden-en.png` | My Garden with animals |
-| `05-trophies-en.png` | Trophies (21) |
+| `05-trophies-en.png` | Trophies (23), with the My Stats button |
 | `06-story-en.png` | Granny Salma's Windy Hills chapter |
-| `07-menu-ar.png` | Arabic menu, Ramadan garden, World 6 |
+| `07-menu-ar.png` | Arabic menu, Ramadan garden, World 7 |
 | `08-editor-en.png` | Level Editor with wind and a share code |
 | `feature-graphic.png` | Google Play feature graphic (1024×500, "70 levels", v1.14) |
 | `icon-512.png` | Store icon (512×512) |
