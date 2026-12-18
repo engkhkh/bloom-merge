@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0 (18 Dec 2026) – World Map
+- New World Map: tap the world name on the menu (🗺️) to see all 8 worlds with their stars and progress
+- Tap an unlocked world to jump straight to its levels, no more tapping the arrows across 8 pages
+- 149 tests
+
 ## 1.19.0 (18 Dec 2026) – Night in the Level Editor
 - The obstacle painter has a sixth tile: a dark square, after the sunny patch. Plants on it stay hidden until you merge next to it, like World 8
 - Puzzle codes carry the dark squares, so friends get the same night

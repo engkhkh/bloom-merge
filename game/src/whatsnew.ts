@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.20.0',
+    en: [
+      '🗺️ World Map: tap the world name on the menu to see all 8 worlds',
+      '⭐ See your stars and progress in every world at a glance',
+      '👆 Tap a world to jump straight to its levels'
+    ],
+    ar: [
+      '🗺️ خريطة العوالم: المس اسم العالم في القائمة لترى العوالم الثمانية',
+      '⭐ شاهد نجومك وتقدمك في كل عالم بنظرة واحدة',
+      '👆 المس عالمًا لتنتقل مباشرة إلى مراحله'
+    ]
+  },
+  {
     version: '1.19.0',
     en: [
       '🌙 Dark squares in the Level Editor: tap a square past the sunny patch',

@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { LEVELS, LEVELS_PER_WORLD } from '../levels';
 
 let menuPage: number | null = null; // which world page the menu shows
+/** Used by the World Map to open the menu on a chosen world */
+export function setMenuPage(page: number) { menuPage = page; }
 import { ITEMS } from '../objects/MergeLogic';
 import { load, save } from '../save';
 import { drawBackground, button, ts, trophyToast } from '../art';
@@ -66,9 +68,11 @@ export class MenuScene extends Phaser.Scene {
     const page = menuPage;
     const worldLevels = LEVELS.slice(page * LEVELS_PER_WORLD, (page + 1) * LEVELS_PER_WORLD);
     const worldStars = worldLevels.reduce((n, l) => n + (data.stars[l.id] ?? 0), 0);
-    this.add.text(w / 2, 196, `${s.world(page + 1, s.worldNames[page] ?? '')}  ·  ⭐ ${worldStars}/${worldLevels.length * 3}`, ts(22, '#ffffff', {
+    // the world name opens the World Map
+    const worldLabel = this.add.text(w / 2, 196, `🗺️ ${s.world(page + 1, s.worldNames[page] ?? '')}  ·  ⭐ ${worldStars}/${worldLevels.length * 3}`, ts(22, '#ffffff', {
       fontStyle: 'bold', stroke: '#2f5d2a', strokeThickness: 5
-    })).setOrigin(0.5);
+    })).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    worldLabel.on('pointerup', () => this.scene.start('WorldMap'));
     const arrow = (dir: number, x: number) => {
       const target = page + dir;
       const ok = target >= 0 && target < worlds;
