@@ -172,6 +172,22 @@ export function drawCell(scene: Phaser.Scene, cx: number, cy: number, s: number)
   for (let i = 0; i < 5; i++) g.fillCircle(cx + Phaser.Math.Between(-30, 30), cy + Phaser.Math.Between(-30, 30), 2);
 }
 
+/** A fairy ring (World 9): a circle of little mushrooms on the soil, tinted by its pair */
+export const RING_COLORS = [0xd94f8a, 0x8a5bd9, 0x2f9fb0];
+export function drawFairyRing(scene: Phaser.Scene, cx: number, cy: number, s: number, pair: number) {
+  const g = scene.add.graphics().setDepth(-3);
+  const col = RING_COLORS[pair % RING_COLORS.length];
+  g.fillStyle(col, 0.18); g.fillRoundedRect(cx - s / 2 + 3, cy - s / 2 + 3, s - 6, s - 8, 12);
+  g.lineStyle(4, col, 0.85); g.strokeCircle(cx, cy, s * 0.4);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2;
+    const x = cx + Math.cos(a) * s * 0.4, y = cy + Math.sin(a) * s * 0.4;
+    g.fillStyle(0xfff4e6, 1); g.fillRect(x - 1.5, y, 3, 5);
+    g.fillStyle(col, 1); g.fillCircle(x, y, 4);
+  }
+  return g;
+}
+
 /** A sunny patch (World 7): a warm golden glow with little rays, drawn on the soil */
 export function drawSunPatch(scene: Phaser.Scene, cx: number, cy: number, s: number) {
   const g = scene.add.graphics().setDepth(-3);

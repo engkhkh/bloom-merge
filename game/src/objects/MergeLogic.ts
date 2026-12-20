@@ -20,6 +20,8 @@ export class Board {
   sunny = new Set<number>();
   /** Dark squares (World 8): the plant on one is hidden until a merge next to it lights the square */
   dark = new Set<number>();
+  /** Fairy rings (World 9): linked pairs of squares; a merge on one makes the plant on its twin grow a stage */
+  rings = new Map<number, number>();
   /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
   harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
@@ -204,6 +206,22 @@ export class Board {
       grew.push(i);
     });
     return grew.sort((a, b) => a - b);
+  }
+
+  /** Set the fairy-ring pairs (both directions) */
+  setRings(pairs: [number, number][]) {
+    this.rings = new Map();
+    for (const [a, b] of pairs) { this.rings.set(a, b); this.rings.set(b, a); }
+  }
+
+  /** A merge landed on square i: if it is a fairy ring, the plant on its twin grows a stage. Returns the twin that grew, or -1. */
+  echo(i: number): number {
+    const twin = this.rings.get(i);
+    if (twin === undefined) return -1;
+    const v = this.cells[twin];
+    if (v === null || this.frozen.has(twin) || v >= MAX_LEVEL) return -1;
+    this.cells[twin] = v + 1;
+    return twin;
   }
 
   /** Fireflies (World 8): light the merge square and the squares next to it, for good. Returns the lit squares. */

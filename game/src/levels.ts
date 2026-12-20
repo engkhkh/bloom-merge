@@ -16,6 +16,7 @@ export interface Level {
   sun?: number[];       // sunny patches (World 7)
   sunEvery?: number;    // the sun shines after this many moves
   dark?: number[];      // dark squares (World 8): plants on them are hidden until lit
+  rings?: [number, number][];  // fairy-ring pairs (World 9): a merge on one grows the plant on the other
 }
 
 export const LEVELS: Level[] = [
@@ -105,7 +106,18 @@ export const LEVELS: Level[] = [
   { id: 77, goalLevel: 4, goalCount: 2, moves: 42, startSeeds: 10, rocks: [6, 18], dark: [7, 11, 12, 13, 17, 0, 24] },
   { id: 78, goalLevel: 5, goalCount: 1, moves: 32, startSeeds: 10, windEvery: 4, windDirs: 'ud', dark: [10, 11, 12, 13, 14] },
   { id: 79, goalLevel: 4, goalCount: 3, moves: 63, startSeeds: 10, weeds: [0, 24], weedEvery: 5, dark: [2, 10, 14, 22, 6, 18] },
-  { id: 80, goalLevel: 5, goalCount: 2, moves: 86, startSeeds: 10, rocks: [12], dark: [0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24] }
+  { id: 80, goalLevel: 5, goalCount: 2, moves: 86, startSeeds: 10, rocks: [12], dark: [0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24] },
+  // World 9: Mushroom Woods – fairy rings come in pairs; a merge on one ring makes the plant on its twin grow a stage
+  { id: 81, goalLevel: 3, goalCount: 1, moves: 8, startSeeds: 8, rings: [[6, 18]] },
+  { id: 82, goalLevel: 3, goalCount: 2, moves: 16, startSeeds: 8, rings: [[0, 24], [4, 20]] },
+  { id: 83, goalLevel: 4, goalCount: 1, moves: 17, startSeeds: 10, rings: [[7, 17], [11, 13]] },
+  { id: 84, goalLevel: 3, goalCount: 3, moves: 31, startSeeds: 8, rocks: [12], rings: [[6, 8], [16, 18]] },
+  { id: 85, goalLevel: 4, goalCount: 2, moves: 28, startSeeds: 10, ice: [[0, 2], [24, 2]], rings: [[2, 22]] },
+  { id: 86, goalLevel: 4, goalCount: 2, moves: 61, startSeeds: 10, sun: [12], sunEvery: 4, rings: [[6, 18], [8, 16]] },
+  { id: 87, goalLevel: 5, goalCount: 1, moves: 35, startSeeds: 10, rings: [[1, 23], [5, 19], [3, 21]] },
+  { id: 88, goalLevel: 4, goalCount: 3, moves: 88, startSeeds: 10, windEvery: 4, windDirs: 'lr', rings: [[2, 22], [10, 14]] },
+  { id: 89, goalLevel: 5, goalCount: 1, moves: 36, startSeeds: 10, weeds: [0, 24], weedEvery: 5, rings: [[6, 18], [8, 16]] },
+  { id: 90, goalLevel: 5, goalCount: 2, moves: 64, startSeeds: 10, rocks: [12], rings: [[6, 18], [8, 16], [2, 22]] }
 ];
 
 export const LEVELS_PER_WORLD = 10;

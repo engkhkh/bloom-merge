@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Board, ITEMS, Wind } from '../objects/MergeLogic';
 import { LEVELS, Level, windDir } from '../levels';
 import { load, save } from '../save';
-import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, drawSunPatch, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
+import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, drawSunPatch, drawFairyRing, RING_COLORS, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
 import { Sfx, buzz, setMusicTheme } from '../audio';
 import { themeFor } from '../music';
 import { season } from '../season';
@@ -151,6 +151,16 @@ export class GameScene extends Phaser.Scene {
     // Sunny patches (World 7 levels)
     this.board.sunny = new Set(this.level.sun ?? []);
     this.board.sunny.forEach(i => { const { x, y } = this.cellPos(i); drawSunPatch(this, x, y, CELL); });
+    // Fairy rings (World 9 levels): matching colours show the pairs
+    this.board.setRings(this.level.rings ?? []);
+    (this.level.rings ?? []).forEach(([a, b], k) => [a, b].forEach(i => {
+      const { x, y } = this.cellPos(i);
+      drawFairyRing(this, x, y, CELL, k);
+      // a corner marker stays visible when a plant covers the ring
+      const mx = x - CELL / 2 + 13, my = y - CELL / 2 + 13;
+      this.add.circle(mx, my, 11, RING_COLORS[k % RING_COLORS.length], 1).setStrokeStyle(2, 0xffffff).setDepth(6);
+      this.add.text(mx, my, '🍄', { fontSize: '12px' }).setOrigin(0.5).setDepth(7);
+    }));
     // Dark squares (World 8 levels)
     this.board.dark = new Set(this.level.dark ?? []);
     this.darkSprites = new Map();
@@ -210,8 +220,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61, 71].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 71 ? t().darkTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61, 71, 81].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 81 ? t().ringTip : this.level.id === 71 ? t().darkTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -364,6 +374,7 @@ export class GameScene extends Phaser.Scene {
       this.floatText(to, combo ? `+${pts}  ${t().comboX2}` : `+${pts}`);
       this.board.thawAround(to).forEach(n => this.thaw(n));
       this.board.lightAround(to).forEach(n => this.light(n));
+      this.fairyEcho(to);
       this.board.pullWeedsAround(to).forEach(n => this.pullWeed(n));
       this.questDone(track('merge'));
       if (lvl === 3) this.questDone(track('grow3'));
@@ -610,6 +621,25 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Crack the ice on a plant: shards fly off and it becomes playable */
+  /** A merge on a fairy ring makes the plant on its twin grow a stage (World 9) */
+  private fairyEcho(at: number) {
+    const twin = this.board.echo(at);
+    if (twin < 0) return;
+    const from = this.cellPos(at), to = this.cellPos(twin);
+    const lvl = this.board.cells[twin]!;
+    this.score += 5 * (lvl + 1) * (lvl + 1);
+    this.toast(recordMerge(lvl));
+    if (motionOK()) for (let k = 0; k < 6; k++) {
+      const spark = this.add.text(from.x, from.y, '✨', { fontSize: '22px' }).setOrigin(0.5).setDepth(15);
+      this.tweens.add({ targets: spark, x: to.x, y: to.y, delay: k * 40, duration: 380, ease: 'Sine.InOut', onComplete: () => spark.destroy() });
+    }
+    this.time.delayedCall(motionOK() ? 420 : 60, () => {
+      this.makeTile(twin);
+      this.burst(twin, this.board.cells[twin] ?? 0);
+      this.floatText(twin, '🍄');
+    });
+  }
+
   /** Night overlays on every dark square (World 8) */
   private drawDark() {
     this.darkSprites.forEach(o => o.destroy());
@@ -790,6 +820,7 @@ export class GameScene extends Phaser.Scene {
     this.toast(recordMerge(lvl));
     this.board.thawAround(i).forEach(n => this.thaw(n));
     this.board.lightAround(i).forEach(n => this.light(n));
+    this.fairyEcho(i);
     this.board.pullWeedsAround(i).forEach(n => this.pullWeed(n));
     if (lvl === 3) this.questDone(track('grow3'));
     if (lvl >= 4) this.questDone(track('grow4'));

@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.21.0',
+    en: [
+      '🍄 World 9: Mushroom Woods, 10 new levels',
+      '✨ Fairy rings come in pairs: merge on one and the plant on its twin grows too',
+      '🦔 A new Album friend and a new trophy to find'
+    ],
+    ar: [
+      '🍄 العالم 9: غابة الفطر، 10 مراحل جديدة',
+      '✨ حلقات الجنيات أزواج: ادمج على واحدة وستكبر النبتة على توأمها',
+      '🦔 صديق جديد في الألبوم وكأس جديدة'
+    ]
+  },
+  {
     version: '1.20.0',
     en: [
       '🗺️ World Map: tap the world name on the menu to see all 8 worlds',

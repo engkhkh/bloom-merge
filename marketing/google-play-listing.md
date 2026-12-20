@@ -19,27 +19,27 @@ Short description (79/80):
 Merge seeds into flowers and trees, and help Granny Salma's garden bloom again!
 ```
 
-Full description (2028/4000):
+Full description (2094/4000):
 ```
 Grow a beautiful garden one merge at a time! 🌱
 
 Drag two matching plants together and watch them grow:
 🌰 Seed → 🌱 Sprout → 🌷 Tulip → 🌻 Sunflower → 🌳 Tree → 🍎 Apple Tree
 
-Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, thaw the plants frozen in her icy pond, clear the weeds from her orchard, make friends with the hamsters in her burrow, ride the breeze on the windy hills, grow fruit in the sunshine on her golden terraces, and light up her moonlit garden with fireflies.
+Granny Salma's garden has gone quiet. Help her bring the meadow back to life, grow trees between the rocks, thaw the plants frozen in her icy pond, clear the weeds from her orchard, make friends with the hamsters in her burrow, ride the breeze on the windy hills, grow fruit in the sunshine on her golden terraces, light up her moonlit garden with fireflies, and find the magic fairy rings in the mushroom woods.
 
 Bloom Merge is a relaxing puzzle game for everyone: children, parents and grandparents. Each level takes only a few minutes, so it is perfect for a short break.
 
 Features
 • Simple drag-and-drop play that anyone can learn in seconds
-• 80 levels in 8 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills, Golden Terrace and Moonlit Garden
+• 90 levels in 9 worlds: Sunny Meadow, Rocky Garden, Frozen Pond, Weedy Orchard, Busy Burrow, Windy Hills, Golden Terrace, Moonlit Garden and Mushroom Woods
 • ∞ Zen Garden: endless relaxing mode, beat your best score
-• 🏆 24 trophies to earn
+• 🏆 25 trophies to earn
 • 📅 Daily Challenge: a new puzzle every day, the same for every player. Build your streak and share your result! 🔥
 • 🎀 Weekly Garden Show: a new puzzle every week with a twist from another world
 • 📜 Daily Quests: earn 💧 Magic Water, which grows any plant in one tap
 • 🏡 My Garden: decorate your own garden with everything you grow
-• 📖 Garden Album: 21 animal friends to collect, who come to visit your garden
+• 📖 Garden Album: 22 animal friends to collect, who come to visit your garden
 • 👪 Family Garden: 2–4 players take turns on one device
 • ✏️ Level Editor: make your own puzzles, with rocks, weeds, ice, wind, sunshine and night, and share them with a code
 • 🌸❄️🌙🎉 Seasonal gardens: spring, summer, autumn, winter, Ramadan and Eid
@@ -65,27 +65,27 @@ Plant your first seed today! 🌻
 ادمج البذور لتصبح أزهارًا وأشجارًا، وساعد الجدة سلمى لتزهر حديقتها من جديد!
 ```
 
-الوصف الكامل (1731/4000):
+الوصف الكامل (1787/4000):
 ```
 ازرع حديقة جميلة خطوة بخطوة! 🌱
 
 اسحب نبتتين متشابهتين معًا وشاهدهما تكبران:
 🌰 بذرة ← 🌱 برعم ← 🌷 توليب ← 🌻 عباد الشمس ← 🌳 شجرة ← 🍎 شجرة تفاح
 
-حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة، وتقتلع الأعشاب من بستانها، وتصادق الهامستر في جحرها، وتستمتع بالنسيم فوق التلال العاصفة، وتزرع الثمار تحت الشمس في مدرّجاتها الذهبية، وتضيء حديقة القمر مع اليراعات.
+حديقة الجدة سلمى أصبحت هادئة وفارغة. ساعدها لتعيد الحياة إلى المرج، وتزرع الأشجار بين الصخور، وتذيب الجليد عن نباتات البركة المتجمدة، وتقتلع الأعشاب من بستانها، وتصادق الهامستر في جحرها، وتستمتع بالنسيم فوق التلال العاصفة، وتزرع الثمار تحت الشمس في مدرّجاتها الذهبية، وتضيء حديقة القمر مع اليراعات، وتكتشف حلقات الجنيات السحرية في غابة الفطر.
 
 حديقة الدمج لعبة ألغاز مريحة للجميع: الأطفال والآباء والأجداد. كل مرحلة تأخذ دقائق قليلة فقط، فهي مثالية لاستراحة قصيرة.
 
 المميزات
 • لعب سهل بالسحب والإفلات يتعلمه أي شخص في ثوانٍ
-• 80 مرحلة في 8 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية، حديقة القمر
+• 90 مرحلة في 9 عوالم: المرج المشمس، الحديقة الصخرية، البركة المتجمدة، البستان العشبي، الجحر المزدحم، التلال العاصفة، المدرّجات الذهبية، حديقة القمر، غابة الفطر
 • ∞ الحديقة الهادئة: وضع لا نهائي مريح، حاول تحطيم رقمك القياسي
-• 🏆 24 كأسًا لتجمعها
+• 🏆 25 كأسًا لتجمعها
 • 📅 تحدي اليوم: لغز جديد كل يوم، نفس اللغز لكل اللاعبين. حافظ على أيامك المتتالية وشارك نتيجتك! 🔥
 • 🎀 معرض الحديقة الأسبوعي: لغز جديد كل أسبوع مع فكرة من عالم آخر
 • 📜 المهام اليومية: اربح 💧 الماء السحري الذي يكبّر أي نبتة بلمسة
 • 🏡 حديقتي: زيّن حديقتك الخاصة بكل ما تزرعه
-• 📖 ألبوم الحديقة: 21 حيوانًا لتجمعها وتزور حديقتك
+• 📖 ألبوم الحديقة: 22 حيوانًا لتجمعها وتزور حديقتك
 • 👪 حديقة العائلة: من 2 إلى 4 لاعبين بالدور على جهاز واحد
 • ✏️ محرر المراحل: صمم ألغازك مع الصخور والأعشاب والجليد والرياح والشمس والليل وشاركها برمز
 • 🌸❄️🌙🎉 حدائق المواسم: الربيع والصيف والخريف والشتاء ورمضان والعيد

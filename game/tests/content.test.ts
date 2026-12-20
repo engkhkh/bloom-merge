@@ -40,6 +40,7 @@ describe('Levels', () => {
     const b = new Board(5, rng);
     b.blocked = new Set(l.rocks ?? []);
     b.sunny = new Set(l.sun ?? []);
+    b.setRings(l.rings ?? []);
     for (const [c, lv] of l.ice ?? []) { b.cells[c] = lv; b.frozen.add(c); }
     b.weeds = new Set(l.weeds ?? []);
     b.critters = new Set(l.critters ?? []);
@@ -51,7 +52,7 @@ describe('Levels', () => {
         if (idx.length < 2) continue;
         const to = idx.find(i => neighbours(i).some(n => b.frozen.has(n) || b.weeds.has(n))) ?? idx[1];
         const from = idx.find(i => i !== to)!;
-        b.move(from, to); b.thawAround(to); b.pullWeedsAround(to); b.spawn(0); if (rng() < 0.5) b.spawn(0);
+        b.move(from, to); b.echo(to); b.thawAround(to); b.pullWeedsAround(to); b.spawn(0); if (rng() < 0.5) b.spawn(0);
         done = true;
       }
       if (!done) {

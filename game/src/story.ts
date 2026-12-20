@@ -90,6 +90,16 @@ export const STORY: Beat[] = [
   { id: 'w8-end', when: 'after', level: 80, emoji: '👵', pages: [
     { en: 'The whole garden glows! Listen... an owl has come to say goodnight.',
       ar: 'الحديقة كلها تتوهج! اسمع... جاءت بومة لتقول تصبح على خير.' },
+    { en: 'Tomorrow I will show you the woods behind my house. Strange little mushrooms grow there in circles...',
+      ar: 'غدًا سأريك الغابة خلف بيتي. هناك فطر صغير غريب ينمو في دوائر...' }
+  ] },
+  { id: 'w9-start', when: 'before', level: 81, emoji: '🍄', pages: [
+    { en: 'These are fairy rings! Rings of the same colour are twins. Merge on one, and the plant on the other grows too.',
+      ar: 'هذه حلقات الجنيات! الحلقات ذات اللون نفسه توائم. ادمج على واحدة وستكبر النبتة على الأخرى أيضًا.' }
+  ] },
+  { id: 'w9-end', when: 'after', level: 90, emoji: '👵', pages: [
+    { en: 'The woods are blooming! A little hedgehog has come out to sniff the flowers.',
+      ar: 'الغابة تزهر! خرج قنفذ صغير ليشم الأزهار.' },
     { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
       ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }

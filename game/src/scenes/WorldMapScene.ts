@@ -6,8 +6,8 @@ import { LEVELS, LEVELS_PER_WORLD } from '../levels';
 import { Sfx } from '../audio';
 import { setMenuPage } from './MenuScene';
 
-const WORLD_ICONS = ['🌼', '🪨', '❄️', '🌿', '🐹', '🌬️', '☀️', '🌙'];
-const WORLD_COLORS = [0xfff3c4, 0xe3e6ea, 0xdff4ff, 0xd9f2c4, 0xf6e0c4, 0xe6f0ff, 0xffe9a8, 0x2c3266];
+const WORLD_ICONS = ['🌼', '🪨', '❄️', '🌿', '🐹', '🌬️', '☀️', '🌙', '🍄'];
+const WORLD_COLORS = [0xfff3c4, 0xe3e6ea, 0xdff4ff, 0xd9f2c4, 0xf6e0c4, 0xe6f0ff, 0xffe9a8, 0x2c3266, 0xf4d9e6];
 
 /** World Map: every world at a glance; tap one to jump to its levels */
 export class WorldMapScene extends Phaser.Scene {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.21.0 (20 Dec 2026) – World 9: Mushroom Woods
+- 10 new levels (81–90). Fairy rings come in pairs of the same colour: merge on one ring and the plant on its twin grows a stage too, with sparkles flying across
+- Later levels mix the rings with rocks, ice, sunshine, wind and weeds
+- Granny Salma has new story pages (the night now leads into the woods), and the woods have a playful tune
+- 🦔 Hedgehog joins the Album (22 visitors) and a new 🍄 Finish Mushroom Woods trophy (25 trophies)
+- World Map shows the 9th world; store text and banner say 90 levels in 9 worlds
+- 161 tests, including the bot check that all 90 levels are winnable
+
 ## 1.20.0 (18 Dec 2026) – World Map
 - New World Map: tap the world name on the menu (🗺️) to see all 8 worlds with their stars and progress
 - Tap an unlocked world to jump straight to its levels, no more tapping the arrows across 8 pages
