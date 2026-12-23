@@ -59,12 +59,12 @@ describe('Level Editor obstacles', () => {
     expect(fromCode('BM-3-2-40-8-1036')).toEqual({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036 });
     expect(toCode({ goalLevel: 3, goalCount: 2, moves: 40, startSeeds: 8, seed: 1036, tiles: '.'.repeat(25) })).toBe('BM-3-2-40-8-1036');
   });
-  it('cycles a tile: empty → rock → weed → ice → sun → dark → empty', async () => {
+  it('cycles a tile: empty → rock → weed → ice → sun → dark → ring → empty', async () => {
     const { cycleTile } = await import('../src/custom');
     let t = '.'.repeat(25);
     const seen: string[] = [];
-    for (let i = 0; i < 6; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
-    expect(seen).toEqual(['R', 'W', 'I', 'S', 'D', '.']);
+    for (let i = 0; i < 7; i++) { t = cycleTile(t, 3); seen.push(t[3]); }
+    expect(seen).toEqual(['R', 'W', 'I', 'S', 'D', 'F', '.']);
   });
 });
 
@@ -107,5 +107,17 @@ describe('Puzzle codes with dark squares', () => {
     const c = { goalLevel: 3, goalCount: 1, moves: 25, startSeeds: 8, seed: 7, tiles };
     expect(fromCode(toCode(c))).toEqual(c);
     expect(toLevel(c)).toMatchObject({ dark: [0, 2] });
+  });
+});
+
+describe('Puzzle codes with fairy rings', () => {
+  it('pairs rings in reading order and round-trips them', async () => {
+    const { toCode, fromCode, toLevel, ringPairs } = await import('../src/custom');
+    const tiles = 'F...F'.padEnd(20, '.') + 'F...F';
+    const c = { goalLevel: 4, goalCount: 1, moves: 30, startSeeds: 10, seed: 5, tiles };
+    expect(fromCode(toCode(c))).toEqual(c);
+    expect(toLevel(c).rings).toEqual([[0, 4], [20, 24]]);
+    expect(ringPairs('F'.padEnd(25, '.'))).toEqual([]);          // a lone ring has no twin
+    expect(toLevel({ ...c, tiles: 'F'.padEnd(25, '.') }).rings).toBeUndefined();
   });
 });

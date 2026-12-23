@@ -2,10 +2,10 @@ import Phaser from 'phaser';
 import { drawBackground, button, ts } from '../art';
 import { t, isRTL } from '../i18n';
 import { ITEMS } from '../objects/MergeLogic';
-import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES, WIND_PATTERNS, WIND_EVERY } from '../custom';
+import { Custom, LIMITS, newSeed, toCode, fromCode, difficulty, cycleTile, EMPTY_TILES, WIND_PATTERNS, WIND_EVERY, ringPairs, MAX_RINGS } from '../custom';
 
 const ARROWS: Record<string, string> = { r: '➡️', l: '⬅️', u: '⬆️', d: '⬇️' };
-import { drawRock, drawIce, drawSunPatch } from '../art';
+import { drawRock, drawIce, drawSunPatch, drawFairyRing, RING_COLORS } from '../art';
 import { startMusic, Sfx } from '../audio';
 
 const DIFF_COLORS = ['#2f9a3a', '#c99700', '#e0762b', '#c0392b'];
@@ -198,6 +198,13 @@ export class EditorScene extends Phaser.Scene {
         g.fillStyle(0x7a5232, 1); g.fillRoundedRect(cx - cell / 2, cy - cell / 2, cell, cell, 12);
         layer.push(g);
         const tile = tiles[i];
+        if (tile === 'F') {
+          // rings pair up in reading order; the colour shows which twin it belongs to, grey = no twin yet
+          const pairs = ringPairs(tiles);
+          const k = pairs.findIndex(p => p.includes(i));
+          const r = drawFairyRing(this, cx, cy, cell, Math.max(0, k)); r.setDepth(43); if (k < 0) r.setAlpha(0.45);
+          layer.push(r, this.add.text(cx, cy, k < 0 ? '❔' : '🍄', { fontSize: '26px' }).setOrigin(0.5).setDepth(43));
+        }
         if (tile === 'R') { const r = drawRock(this, cx, cy, cell); r.setDepth(43); layer.push(r); }
         if (tile === 'S') { const g2 = drawSunPatch(this, cx, cy, cell); g2.setDepth(43); layer.push(g2, this.add.text(cx, cy, '☀️', { fontSize: '30px' }).setOrigin(0.5).setDepth(43).setAlpha(0.8)); }
         if (tile === 'D') {
@@ -215,9 +222,11 @@ export class EditorScene extends Phaser.Scene {
         }
         const hit = this.add.rectangle(cx, cy, cell, cell, 0xffffff, 0.001).setDepth(44).setInteractive({ useHandCursor: true });
         hit.on('pointerup', () => {
-          const next = cycleTile(tiles, i);
+          let next = cycleTile(tiles, i);
           // keep at least 8 open cells so the puzzle can be played
-          if ([...next].filter(x => x === '.' || x === 'S' || x === 'D').length < 8) { Sfx.bad(); return; }
+          if ([...next].filter(x => x === '.' || x === 'S' || x === 'D' || x === 'F').length < 8) { Sfx.bad(); return; }
+          // at most 3 pairs of fairy rings: skip past the ring when the board already has 6
+          if (next[i] === 'F' && [...next].filter(x => x === 'F').length > MAX_RINGS) next = next.slice(0, i) + '.' + next.slice(i + 1);
           tiles = next; Sfx.pick(); draw();
         });
         layer.push(hit);
@@ -225,7 +234,7 @@ export class EditorScene extends Phaser.Scene {
     };
     draw();
     const done = button(this, w / 2 + 92, 750, s.edDone, () => {
-      this.c.tiles = /[RWISD]/.test(tiles) ? tiles : undefined;
+      this.c.tiles = /[RWISDF]/.test(tiles) ? tiles : undefined;
       layer.forEach(o => o.destroy()); objs.forEach(o => o.destroy());
       this.refresh();
     }, 170, 0x4e8a46);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22.0 (23 Dec 2026) – Fairy rings in the Level Editor
+- The obstacle painter has a seventh tile: a fairy ring, after the dark square. Rings pair up in reading order and share a colour (up to 3 pairs); a ring without a twin shows grey
+- Puzzle codes carry the rings, so friends get the same puzzle
+- 162 tests
+
 ## 1.21.0 (20 Dec 2026) – World 9: Mushroom Woods
 - 10 new levels (81–90). Fairy rings come in pairs of the same colour: merge on one ring and the plant on its twin grows a stage too, with sparkles flying across
 - Later levels mix the rings with rocks, ice, sunshine, wind and weeds

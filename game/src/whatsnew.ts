@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.22.0',
+    en: [
+      '🍄 Fairy rings in the Level Editor: tap a square past the dark square',
+      '✨ Rings pair up in order and share a colour, up to 3 pairs',
+      '🔑 Friends get the same fairy rings from your puzzle code'
+    ],
+    ar: [
+      '🍄 حلقات الجنيات في محرر المراحل: المس المربع بعد المربع المظلم',
+      '✨ تتزاوج الحلقات بالترتيب وبنفس اللون، حتى 3 أزواج',
+      '🔑 أصدقاؤك يحصلون على نفس الحلقات من رمز لغزك'
+    ]
+  },
+  {
     version: '1.21.0',
     en: [
       '🍄 World 9: Mushroom Woods, 10 new levels',
