@@ -31,6 +31,7 @@ export const TROPHIES: Trophy[] = [
   { id: 'ribbons3', icon: '🎀', en: 'Win 3 Weekly Garden Shows', ar: 'اربح 3 معارض حديقة أسبوعية', progress: d => [d.ribbons ?? 0, 3] },
   { id: 'world8', icon: '🌙', en: 'Finish Moonlit Garden', ar: 'أنهِ حديقة القمر', progress: d => [worldWins(d, 71, 80), 10] },
   { id: 'world9', icon: '🍄', en: 'Finish Mushroom Woods', ar: 'أنهِ غابة الفطر', progress: d => [worldWins(d, 81, 90), 10] },
+  { id: 'world10', icon: '🌊', en: 'Finish River Valley', ar: 'أنهِ وادي النهر', progress: d => [worldWins(d, 91, 100), 10] },
   { id: 'trap10', icon: '🌱', en: 'Box in 10 hamsters', ar: 'حاصر 10 هامسترات', progress: d => [ts(d).trapped ?? 0, 10] },
   { id: 'stars10', icon: '⭐', en: '3 stars on 10 levels', ar: '3 نجوم في 10 مراحل', progress: d => [threeStars(d), 10] },
   { id: 'starsAll', icon: '🌟', en: '3 stars on every level', ar: '3 نجوم في كل المراحل', progress: d => [threeStars(d), LEVELS.length] },

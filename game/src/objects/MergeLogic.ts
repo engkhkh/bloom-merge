@@ -22,6 +22,8 @@ export class Board {
   dark = new Set<number>();
   /** Fairy rings (World 9): linked pairs of squares; a merge on one makes the plant on its twin grow a stage */
   rings = new Map<number, number>();
+  /** The river (World 10): squares in flow order, upstream first */
+  river: number[] = [];
   /** Zen Garden: two Apple Trees can be harvested (both removed) to make room */
   harvest = false;
   constructor(public size: number, private rng: () => number = Math.random) {
@@ -206,6 +208,29 @@ export class Board {
       grew.push(i);
     });
     return grew.sort((a, b) => a - b);
+  }
+
+  /**
+   * The river flows (World 10): every plant in the river moves one square downstream if it can.
+   * A plant that bumps into an equal one merges with it (once per flow); at the river's end plants stay.
+   * Frozen plants, rocks, weeds and hamsters block the flow. Returns the slides and merge squares.
+   */
+  flow(): { slides: [number, number][]; merges: number[] } {
+    const slides: [number, number][] = [];
+    const merges: number[] = [];
+    const merged = new Set<number>();
+    const fixed = (i: number) => this.blocked.has(i) || this.frozen.has(i) || this.weeds.has(i) || this.critters.has(i);
+    for (let k = this.river.length - 2; k >= 0; k--) {
+      const i = this.river[k], next = this.river[k + 1];
+      const v = this.cells[i];
+      if (v === null || fixed(i) || fixed(next)) continue;
+      const w = this.cells[next];
+      if (w === null) { this.cells[next] = v; this.cells[i] = null; slides.push([i, next]); continue; }
+      if (w === v && v < MAX_LEVEL && !merged.has(next)) {
+        this.cells[next] = v + 1; this.cells[i] = null; slides.push([i, next]); merges.push(next); merged.add(next);
+      }
+    }
+    return { slides, merges };
   }
 
   /** Set the fairy-ring pairs (both directions) */

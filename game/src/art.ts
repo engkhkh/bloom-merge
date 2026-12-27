@@ -172,6 +172,25 @@ export function drawCell(scene: Phaser.Scene, cx: number, cy: number, s: number)
   for (let i = 0; i < 5; i++) g.fillCircle(cx + Phaser.Math.Between(-30, 30), cy + Phaser.Math.Between(-30, 30), 2);
 }
 
+/** A river square (World 10): water with a little arrow showing which way it flows; the last square gets a pool */
+export function drawRiver(scene: Phaser.Scene, cx: number, cy: number, s: number, dir: 'r' | 'l' | 'u' | 'd' | null) {
+  const g = scene.add.graphics().setDepth(-3);
+  g.fillStyle(0x5fb6e8, 0.75); g.fillRoundedRect(cx - s / 2 + 2, cy - s / 2 + 2, s - 4, s - 6, 10);
+  g.lineStyle(2, 0xd6f1ff, 0.8);
+  for (const dy of [-0.22, 0.05, 0.3]) {
+    g.beginPath();
+    for (let k = 0; k <= 8; k++) {
+      const x = cx - s * 0.36 + (s * 0.72 * k) / 8, y = cy + dy * s + Math.sin(k * 1.4) * 3;
+      if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.strokePath();
+  }
+  const arrow = dir ? { r: '➜', l: '⬅', u: '⬆', d: '⬇' }[dir] : '◎';
+  scene.add.text(cx + s * 0.3, cy - s * 0.3, arrow, { fontSize: '16px', color: '#ffffff', fontStyle: 'bold' })
+    .setOrigin(0.5).setDepth(6).setAlpha(0.95);
+  return g;
+}
+
 /** A fairy ring (World 9): a circle of little mushrooms on the soil, tinted by its pair */
 export const RING_COLORS = [0xd94f8a, 0x8a5bd9, 0x2f9fb0];
 export function drawFairyRing(scene: Phaser.Scene, cx: number, cy: number, s: number, pair: number) {

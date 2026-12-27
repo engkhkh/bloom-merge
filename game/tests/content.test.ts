@@ -41,6 +41,7 @@ describe('Levels', () => {
     b.blocked = new Set(l.rocks ?? []);
     b.sunny = new Set(l.sun ?? []);
     b.setRings(l.rings ?? []);
+    b.river = [...(l.river ?? [])];
     for (const [c, lv] of l.ice ?? []) { b.cells[c] = lv; b.frozen.add(c); }
     b.weeds = new Set(l.weeds ?? []);
     b.critters = new Set(l.critters ?? []);
@@ -63,6 +64,7 @@ describe('Levels', () => {
       }
       if (b.weeds.size && (m + 1) % (l.weedEvery ?? 4) === 0) b.spreadWeeds();
       if (b.critters.size) b.moveCritters();
+      if (b.river.length) b.flow();
       if (l.sunEvery && (m + 1) % l.sunEvery === 0) b.shine();
       if (l.windEvery && (m + 1) % l.windEvery === 0) b.blow(windDir(l, (m + 1) / l.windEvery - 1));
       if (b.count(l.goalLevel) >= l.goalCount) return true;

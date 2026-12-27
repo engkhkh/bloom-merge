@@ -5,6 +5,19 @@ export interface News { version: string; en: string[]; ar: string[]; }
 
 export const NEWS: News[] = [
   {
+    version: '1.23.0',
+    en: [
+      '🌊 World 10: River Valley, 10 new levels (100 in all!)',
+      '💧 After every move, plants in the river drift downstream, and twins that bump together merge',
+      '🦆 A new Album friend, a new trophy, and the end of Granny Salma\'s story'
+    ],
+    ar: [
+      '🌊 العالم 10: وادي النهر، 10 مراحل جديدة (100 مرحلة!)',
+      '💧 بعد كل حركة تنجرف النباتات في النهر مع التيار، والمتشابهة إذا تلامست تندمج',
+      '🦆 صديق جديد في الألبوم، وكأس جديدة، ونهاية حكاية الجدة سلمى'
+    ]
+  },
+  {
     version: '1.22.0',
     en: [
       '🍄 Fairy rings in the Level Editor: tap a square past the dark square',

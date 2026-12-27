@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 (27 Dec 2026) – World 10: River Valley (100 levels!)
+- 10 new levels (91–100). After every move, plants in the river drift one square downstream; two matching plants that bump together merge
+- Later levels mix the river with rocks, ice, sunshine, fairy rings and the night
+- Granny Salma's story reaches its happy ending on level 100, and the river has a flowing tune
+- 🦆 Duck joins the Album (23 visitors) and a new 🌊 Finish River Valley trophy (26 trophies)
+- World Map shows the 10th world; store text and banner say 100 levels in 10 worlds
+- 175 tests, including the bot check that all 100 levels are winnable
+
 ## 1.22.0 (23 Dec 2026) – Fairy rings in the Level Editor
 - The obstacle painter has a seventh tile: a fairy ring, after the dark square. Rings pair up in reading order and share a colour (up to 3 pairs); a ring without a twin shows grey
 - Puzzle codes carry the rings, so friends get the same puzzle

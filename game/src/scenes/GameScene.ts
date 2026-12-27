@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Board, ITEMS, Wind } from '../objects/MergeLogic';
 import { LEVELS, Level, windDir } from '../levels';
 import { load, save } from '../save';
-import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, drawSunPatch, drawFairyRing, RING_COLORS, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
+import { drawBackground, drawBoardBed, drawCell, drawRock, drawIce, drawSunPatch, drawFairyRing, RING_COLORS, drawRiver, makeBadge, button, ts, FONT, showStory, trophyToast } from '../art';
 import { Sfx, buzz, setMusicTheme } from '../audio';
 import { themeFor } from '../music';
 import { season } from '../season';
@@ -151,6 +151,14 @@ export class GameScene extends Phaser.Scene {
     // Sunny patches (World 7 levels)
     this.board.sunny = new Set(this.level.sun ?? []);
     this.board.sunny.forEach(i => { const { x, y } = this.cellPos(i); drawSunPatch(this, x, y, CELL); });
+    // The river (World 10 levels): water squares with arrows pointing downstream
+    this.board.river = [...(this.level.river ?? [])];
+    this.board.river.forEach((i, k) => {
+      const { x, y } = this.cellPos(i);
+      const next = this.board.river[k + 1];
+      const dir = next === undefined ? null : next === i + 1 ? 'r' : next === i - 1 ? 'l' : next > i ? 'd' : 'u';
+      drawRiver(this, x, y, CELL, dir);
+    });
     // Fairy rings (World 9 levels): matching colours show the pairs
     this.board.setRings(this.level.rings ?? []);
     (this.level.rings ?? []).forEach(([a, b], k) => [a, b].forEach(i => {
@@ -220,8 +228,8 @@ export class GameScene extends Phaser.Scene {
     this.withStory(intro, () => {
       if (this.level.id === 1 && !this.family && !load().tutorialDone) this.time.delayedCall(600, () => this.showTutorial());
     });
-    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61, 71, 81].includes(this.level.id)) {
-      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 81 ? t().ringTip : this.level.id === 71 ? t().darkTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
+    if (this.zen || this.weekly || [11, 21, 31, 41, 51, 61, 71, 81, 91].includes(this.level.id)) {
+      const tip = this.add.text(this.scale.width / 2, 238, this.zen ? t().zenTip : this.weekly ? t().weeklyTip(WEEKLY_DROPS) : this.level.id === 91 ? t().riverTip : this.level.id === 81 ? t().ringTip : this.level.id === 71 ? t().darkTip : this.level.id === 61 ? t().sunTip : this.level.id === 51 ? t().windTip : this.level.id === 41 ? t().critterTip : this.level.id === 31 ? t().weedTip : this.level.id === 21 ? t().iceTip : t().rockTip, ts(21, '#ffffff', {
         fontStyle: 'bold', backgroundColor: '#6b737b', padding: { x: 16, y: 8 },
         align: 'center', wordWrap: { width: this.scale.width - 70 }   // long tips wrap instead of running off screen
       })).setOrigin(0.5).setDepth(25);
@@ -402,6 +410,8 @@ export class GameScene extends Phaser.Scene {
     // Zen Garden gets busier over time: extra seeds become more likely
     const extra = this.zen ? Math.min(0.85, 0.35 + this.movesMade / 200) : 0.5;
     if ((result === 'merge' || result === 'harvest') && this.rng() < extra) this.spawnTile();
+    // River (World 10): plants in the river drift downstream after every move
+    if (this.board.river.length) this.flowRiver();
     // Sun (World 7): every few moves plants on sunny patches grow a stage
     const sunEvery = this.level.sunEvery;
     if (sunEvery && this.movesMade % sunEvery === 0) this.sunshine();
@@ -684,6 +694,17 @@ export class GameScene extends Phaser.Scene {
     const { slides, merges } = this.board.blow(dir);
     Sfx.whoosh();
     this.sweep(dir);
+    this.animateSlides(slides, merges, '🌬️');
+  }
+
+  /** The river flows (World 10): plants in it drift one square downstream; bumping twins merge */
+  private flowRiver() {
+    const { slides, merges } = this.board.flow();
+    this.animateSlides(slides, merges, '🌊');
+  }
+
+  /** Glide tiles to their new squares (wind and river share this), then remake them and score merges */
+  private animateSlides(slides: [number, number][], merges: number[], icon: string) {
     if (!slides.length) return;
     this.gusting = true;
     this.stopHint();
@@ -706,7 +727,7 @@ export class GameScene extends Phaser.Scene {
     this.time.delayedCall(220, () => {
       moving.forEach(m => m.destroy());
       for (const to of new Set(slides.map(sl => sl[1]))) this.makeTile(to);
-      merges.forEach(at => { this.burst(at, this.board.cells[at] ?? 0); this.floatText(at, `🌬️ +${10 * ((this.board.cells[at] ?? 0) + 1) ** 2}`); });
+      merges.forEach(at => { this.burst(at, this.board.cells[at] ?? 0); this.floatText(at, `${icon} +${10 * ((this.board.cells[at] ?? 0) + 1) ** 2}`); });
       if (merges.length) Sfx.merge(this.board.cells[merges[0]] ?? 0);
       this.gusting = false;
     });

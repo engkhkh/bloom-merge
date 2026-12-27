@@ -17,6 +17,7 @@ export interface Level {
   sunEvery?: number;    // the sun shines after this many moves
   dark?: number[];      // dark squares (World 8): plants on them are hidden until lit
   rings?: [number, number][];  // fairy-ring pairs (World 9): a merge on one grows the plant on the other
+  river?: number[];     // the river (World 10): squares in flow order; plants drift one square downstream after every move
 }
 
 export const LEVELS: Level[] = [
@@ -117,7 +118,18 @@ export const LEVELS: Level[] = [
   { id: 87, goalLevel: 5, goalCount: 1, moves: 35, startSeeds: 10, rings: [[1, 23], [5, 19], [3, 21]] },
   { id: 88, goalLevel: 4, goalCount: 3, moves: 88, startSeeds: 10, windEvery: 4, windDirs: 'lr', rings: [[2, 22], [10, 14]] },
   { id: 89, goalLevel: 5, goalCount: 1, moves: 36, startSeeds: 10, weeds: [0, 24], weedEvery: 5, rings: [[6, 18], [8, 16]] },
-  { id: 90, goalLevel: 5, goalCount: 2, moves: 64, startSeeds: 10, rocks: [12], rings: [[6, 18], [8, 16], [2, 22]] }
+  { id: 90, goalLevel: 5, goalCount: 2, moves: 64, startSeeds: 10, rocks: [12], rings: [[6, 18], [8, 16], [2, 22]] },
+  // World 10: River Valley – after every move, plants in the river drift one square downstream; twins that bump together merge
+  { id: 91, goalLevel: 3, goalCount: 1, moves: 8, startSeeds: 8, river: [10, 11, 12, 13, 14] },
+  { id: 92, goalLevel: 4, goalCount: 1, moves: 17, startSeeds: 8, river: [2, 7, 12, 17, 22] },
+  { id: 93, goalLevel: 4, goalCount: 1, moves: 17, startSeeds: 10, river: [0, 1, 2, 3, 4, 9, 14] },
+  { id: 94, goalLevel: 4, goalCount: 1, moves: 16, startSeeds: 10, rocks: [6, 8], river: [10, 11, 12, 13, 14] },
+  { id: 95, goalLevel: 5, goalCount: 1, moves: 30, startSeeds: 10, river: [0, 1, 2, 7, 12, 13, 14, 19, 24] },
+  { id: 96, goalLevel: 5, goalCount: 1, moves: 25, startSeeds: 10, ice: [[0, 2], [4, 2]], river: [20, 21, 22, 23, 24] },
+  { id: 97, goalLevel: 5, goalCount: 1, moves: 30, startSeeds: 10, sun: [12], sunEvery: 4, river: [2, 7, 17, 22] },
+  { id: 98, goalLevel: 5, goalCount: 1, moves: 31, startSeeds: 10, rings: [[6, 18]], river: [10, 11, 12, 13, 14] },
+  { id: 99, goalLevel: 5, goalCount: 1, moves: 29, startSeeds: 10, dark: [0, 4, 20, 24], river: [0, 1, 2, 3, 4, 9, 14, 19, 24, 23, 22, 21, 20] },
+  { id: 100, goalLevel: 5, goalCount: 2, moves: 54, startSeeds: 10, rocks: [12], river: [0, 1, 2, 7, 6, 5, 10, 15, 16, 17, 22, 23, 24] }
 ];
 
 export const LEVELS_PER_WORLD = 10;

@@ -49,7 +49,9 @@ export const VISITORS: Visitor[] = [
   // Added in 1.18
   { id: 'owl', emoji: '🦉', name: { en: 'Owl', ar: 'بومة' }, hint: { en: 'Finish Moonlit Garden', ar: 'أنهِ حديقة القمر' }, check: (_s, d) => worldDone(d, 71, 80) },
   // Added in 1.21
-  { id: 'hedgehog', emoji: '🦔', name: { en: 'Hedgehog', ar: 'قنفذ' }, hint: { en: 'Finish Mushroom Woods', ar: 'أنهِ غابة الفطر' }, check: (_s, d) => worldDone(d, 81, 90) }
+  { id: 'hedgehog', emoji: '🦔', name: { en: 'Hedgehog', ar: 'قنفذ' }, hint: { en: 'Finish Mushroom Woods', ar: 'أنهِ غابة الفطر' }, check: (_s, d) => worldDone(d, 81, 90) },
+  // Added in 1.23
+  { id: 'duck', emoji: '🦆', name: { en: 'Duck', ar: 'بطة' }, hint: { en: 'Finish River Valley', ar: 'أنهِ وادي النهر' }, check: (_s, d) => worldDone(d, 91, 100) }
 ];
 
 export function stats(d: SaveData = load()): Stats {

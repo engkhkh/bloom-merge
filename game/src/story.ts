@@ -100,8 +100,18 @@ export const STORY: Beat[] = [
   { id: 'w9-end', when: 'after', level: 90, emoji: '👵', pages: [
     { en: 'The woods are blooming! A little hedgehog has come out to sniff the flowers.',
       ar: 'الغابة تزهر! خرج قنفذ صغير ليشم الأزهار.' },
-    { en: 'Come and visit My Garden any time. I will always have tea ready. 💚',
-      ar: 'تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
+    { en: 'Can you hear water? Past the woods there is a valley with a river. Let us plant along its banks!',
+      ar: 'هل تسمع صوت الماء؟ بعد الغابة يوجد وادٍ فيه نهر. لنزرع على ضفافه!' }
+  ] },
+  { id: 'w10-start', when: 'before', level: 91, emoji: '🌊', pages: [
+    { en: 'The river never stops! After every move, plants in the water drift one square along. Let it carry matching plants together.',
+      ar: 'النهر لا يتوقف! بعد كل حركة تنجرف النباتات في الماء مربعًا واحدًا. دعه يحمل النباتات المتشابهة لتلتقي.' }
+  ] },
+  { id: 'w10-end', when: 'after', level: 100, emoji: '👵', pages: [
+    { en: 'One hundred gardens! The whole valley is green, and a duck family has come to swim in the river.',
+      ar: 'مئة حديقة! الوادي كله أخضر، وجاءت عائلة بط لتسبح في النهر.' },
+    { en: 'Thank you for helping me, my dear. Come and visit My Garden any time. I will always have tea ready. 💚',
+      ar: 'شكرًا لمساعدتي يا عزيزي. تعال وزر حديقتي في أي وقت. سيكون الشاي جاهزًا دائمًا. 💚' }
   ] }
 ];
 
